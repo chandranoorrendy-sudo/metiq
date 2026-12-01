@@ -1562,6 +1562,7 @@
       <div class="tabbar"><nav class="tabs tmain">${TAB_GROUPS.map(([id, label, pages]) => `<a href="#/guru/${pages[0][0]}" class="${grp && grp[0] === id ? 'on' : ''}">${label}</a>`).join('')}${admin.length ? `<span class="tsep" aria-hidden="true"></span>${admin.map(([k, l]) => `<a href="#/guru/${k}" class="adm ${k === tab || (k === 'analitik' && grp && grp[0] === 'riset') ? 'on' : ''}">${l}${k === 'tanpa' ? '<span class="tcount" data-ungc hidden></span>' : ''}</a>`).join('')}` : ''}</nav></div>
       ${grp && grp[2].length > 1 ? `<nav class="tsub" aria-label="Bagian ${grp[1]}">${grp[2].map(([k, l]) => `<a href="#/guru/${k}" class="${k === tab ? 'on' : ''}">${l}</a>`).join('')}</nav>` : ''}
       ${inner}
+      ${tab === 'kelola' ? '<p class="small muted center" style="margin:18px 0 4px"><a class="link" href="#/hapus-akun">Hapus akun</a></p>' : ''}
       ${session.get().demo && tab === 'ringkasan' ? realTeacherCard() : ''}`, { cls: 'wide', right: topRight() });
     loadUngCount(ctx);
     window.METIQ_JADWAL.refresh(ctx);
@@ -3697,7 +3698,32 @@ Ketik nama untuk konfirmasi: ${x.name}`);
       ${codeKids ? '' : demoKids ? `<section class="card"><h2>Tambah anak</h2><p class="muted small">Di mode coba, anak lain ditambahkan dengan mencoba sebagai siswa di perangkat ini (Keluar → Coba sebagai siswa → nama anak), lalu masuk lagi sebagai orang tua.</p></section>${realParentCard(kids[0] || {})}`
         : `<section class="card"><h2>Tambah anak</h2><p class="muted small">Masukkan kode orang tua dari guru.</p>
         <form data-form="plink" class="form inline"><input name="code" class="codein sm" maxlength="6" autocomplete="off" autocapitalize="characters" placeholder="ABC123" required><button class="btn">Tambah</button></form></section>`}
+      <p class="small muted center" style="margin:14px 0 0"><a class="link" href="#/hapus-akun">Hapus akun</a></p>
     `, { right: topRight() });
+  }
+  function viewDeleteAccount() {
+    const ses = session.get();
+    if (ses.role !== 'ortu' && ses.role !== 'guru') return go('#/');
+    const back = ses.role === 'ortu' ? '#/ortu/anak' : '#/guru/ringkasan';
+    const isAccount = ses.role === 'ortu' && ses.ptoken && cloudOn();
+    const isCode = ses.role === 'ortu' && !isAccount;
+    app.innerHTML = shell(`
+      <a class="back" href="${back}">← Kembali</a>
+      <section class="card">
+        <h1>Hapus akun</h1>
+        <p>Menghapus akun orang tua akan menghapus <b>akun, email, kata sandi, dan tautan ke anak</b>. <b>Data belajar anak tetap tersimpan</b> dan masih bisa dibuka guru atau orang tua lain yang tertaut ke anak yang sama.</p>
+        ${isAccount ? `<form data-form="delaccount" class="form">
+          <label for="delpass">Kata sandi akun</label>
+          <input id="delpass" name="password" type="password" autocomplete="current-password" placeholder="Kata sandi akun">
+          <p class="small muted">Akun yang masuk lewat Google: kosongkan kolom ini.</p>
+          <button class="btn bad" type="submit">Hapus akun saya</button>
+        </form>` : ''}
+        ${isCode ? '<p class="small muted">Kamu masuk dengan kode orang tua, bukan akun. Tidak ada akun yang perlu dihapus. Kode bisa dilepas oleh guru.</p>' : ''}
+        ${ses.role === 'guru' ? `<p>Akun guru terhubung ke kelas dan siswa. Agar data sekolah tidak hilang, penghapusan akun guru diproses manual agar kelas bisa dialihkan lebih dulu.</p>
+          <p><a class="btn" href="hapus-akun.html">Buka halaman hapus akun</a></p>
+          <p class="small muted">Atau kirim email dari alamat akun guru ke <a href="mailto:rendynoorchandra@gmail.com?subject=Hapus%20akun%20guru%20Metiq">rendynoorchandra@gmail.com</a>.</p>` : ''}
+        <p class="small muted">Bantuan lain: <a href="privasi.html">Kebijakan Privasi</a>.</p>
+      </section>`, { right: topRight() });
   }
   function viewParentReport(sid) {
     const ses = session.get();
@@ -4533,6 +4559,7 @@ Ketik nama untuk konfirmasi: ${x.name}`);
       case 'notifikasi': return viewNotifications();
       case 'panduan': return viewManual(b);
       case 'ortu': if (!PARENTS_ON && !(PARENT_CODE_ON && b !== 'daftar')) return go('#/'); return b === 'laporan' ? viewParentReport(c) : b === 'anak' ? viewParentHome() : b === 'daftar' ? (cloudOn() ? go('#/ajukan/ortu') : viewParentRegister()) : viewParentEnter();
+      case 'hapus-akun': return viewDeleteAccount();
       default: return viewHome();
     }
   }
@@ -4842,6 +4869,15 @@ Ketik nama untuk konfirmasi: ${x.name}`);
     if (kind === 'sgadd') return Cloud.rpc('school_teacher_add', { p_token: session.get().token, p_email: fd.get('email') }).then((r) => { toast(`${esc(r.name)} masuk ke sekolah ✔`); loadSchoolTeachers(); }).catch((er) => toast(er.status ? esc(er.message) : 'Tidak bisa terhubung ke server'));
     if (kind === 'schoolplan') return Cloud.rpc('super_school_plan', { p_token: session.get().token, p_school_id: f.dataset.id, p_plan: fd.get('plan'), p_until: fd.get('until') || null, p_students: +fd.get('students') || null, p_note: String(fd.get('note') || '').trim() || null }).then(() => { toast('Paket disimpan ✔'); route(); }).catch((er) => toast(er.status ? esc(er.message) : 'Tidak bisa terhubung ke server'));
     if (kind === 'trystart') return startDemo(f.dataset.r, fd.get('name'), fd.get('child'), fd.getAll('link'));
+    if (kind === 'delaccount') {
+      const ses = session.get();
+      if (!(ses.role === 'ortu' && ses.ptoken && cloudOn())) return go('#/hapus-akun');
+      if (!confirm('Hapus akun ini sekarang? Tindakan ini tidak bisa dibatalkan. Data belajar anak tetap tersimpan.')) return;
+      const b = f.querySelector('button'); if (b) b.disabled = true;
+      return Cloud.rpc('parent_delete_account', { p_token: ses.ptoken, p_password: String(fd.get('password') || '') })
+        .then(() => { session.set({}); loaded = { key: '', at: 0 }; toast('Akun dihapus. Data belajar anak tetap tersimpan.'); go('#/'); })
+        .catch((er) => { if (b) b.disabled = false; const m = String(er.message || ''); toast(er.status ? esc(/could not find the function|schema cache/i.test(m) ? 'Fitur hapus akun belum aktif di server.' : m) : 'Tidak bisa terhubung ke server'); });
+    }
     if (kind === 'fb') {
       const rating = +fd.get('rating'), comment = String(fd.get('comment') || '').trim(), { a, s: sid, by } = f.dataset;
       if (!rating) return toast('Pilih bintangnya dulu ya ⭐');

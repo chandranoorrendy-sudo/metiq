@@ -1,16 +1,20 @@
 {
+  "id": "/",
   "name": "Metiq — Matematika TK sampai SMA",
   "short_name": "Metiq",
   "description": "Latihan matematika TK, SD, SMP, dan SMA (TK A sampai Kalkulus) dalam bahasa Indonesia, dengan dasbor guru dan laporan orang tua.",
   "lang": "id",
-  "start_url": "./",
-  "scope": "./",
+  "dir": "ltr",
+  "start_url": "/",
+  "scope": "/",
   "display": "standalone",
+  "orientation": "any",
   "background_color": "#f1fbf8",
   "theme_color": "#66ffdb",
+  "categories": ["education", "kids"],
   "icons": [
-    { "src": "icons/icon-192.png?v=206", "sizes": "192x192", "type": "image/png", "purpose": "any" },
-    { "src": "icons/icon-512.png?v=206", "sizes": "512x512", "type": "image/png", "purpose": "any" },
-    { "src": "icons/icon-maskable-512.png?v=206", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+    { "src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "icons/icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
   ]
 }

@@ -1559,6 +1559,7 @@
       <div class="tabbar"><nav class="tabs tmain">${TAB_GROUPS.map(([id, label, pages]) => `<a href="#/guru/${pages[0][0]}" class="${grp && grp[0] === id ? 'on' : ''}">${label}</a>`).join('')}${admin.length ? `<span class="tsep" aria-hidden="true"></span>${admin.map(([k, l]) => `<a href="#/guru/${k}" class="adm ${k === tab || (k === 'analitik' && grp && grp[0] === 'riset') ? 'on' : ''}">${l}${k === 'tanpa' ? '<span class="tcount" data-ungc hidden></span>' : ''}</a>`).join('')}` : ''}</nav></div>
       ${grp && grp[2].length > 1 ? `<nav class="tsub" aria-label="Section ${grp[1]}">${grp[2].map(([k, l]) => `<a href="#/guru/${k}" class="${k === tab ? 'on' : ''}">${l}</a>`).join('')}</nav>` : ''}
       ${inner}
+      ${tab === 'kelola' ? '<p class="small muted center" style="margin:18px 0 4px"><a class="link" href="#/hapus-akun">Delete account</a></p>' : ''}
       ${session.get().demo && tab === 'ringkasan' ? realTeacherCard() : ''}`, { cls: 'wide', right: topRight() });
     loadUngCount(ctx);
     window.METIQ_JADWAL.refresh(ctx);
@@ -3682,7 +3683,32 @@
       ${codeKids ? '' : demoKids ? `<section class="card"><h2>Add a child</h2><p class="muted small">In demo mode, add another child by trying as a student on this device (Log out → Try as a student → child's name), then log in again as a parent.</p></section>${realParentCard(kids[0] || {})}`
         : `<section class="card"><h2>Add a child</h2><p class="muted small">Enter the parent code from the teacher.</p>
         <form data-form="plink" class="form inline"><input name="code" class="codein sm" maxlength="6" autocomplete="off" autocapitalize="characters" placeholder="ABC123" required><button class="btn">Add</button></form></section>`}
+      <p class="small muted center" style="margin:14px 0 0"><a class="link" href="#/hapus-akun">Hapus akun</a></p>
     `, { right: topRight() });
+  }
+  function viewDeleteAccount() {
+    const ses = session.get();
+    if (ses.role !== 'ortu' && ses.role !== 'guru') return go('#/');
+    const back = ses.role === 'ortu' ? '#/ortu/anak' : '#/guru/ringkasan';
+    const isAccount = ses.role === 'ortu' && ses.ptoken && cloudOn();
+    const isCode = ses.role === 'ortu' && !isAccount;
+    app.innerHTML = shell(`
+      <a class="back" href="${back}">← Back</a>
+      <section class="card">
+        <h1>Delete account</h1>
+        <p>Deleting a parent account removes the <b>account, email, password, and links to children</b>. <b>The child's learning data stays</b> and can still be opened by a teacher or another parent linked to the same child.</p>
+        ${isAccount ? `<form data-form="delaccount" class="form">
+          <label for="delpass">Account password</label>
+          <input id="delpass" name="password" type="password" autocomplete="current-password" placeholder="Account password">
+          <p class="small muted">Google accounts: leave this blank.</p>
+          <button class="btn bad" type="submit">Delete my account</button>
+        </form>` : ''}
+        ${isCode ? '<p class="small muted">You signed in with a parent code, not an account. There is no account to delete. A teacher can remove the code.</p>' : ''}
+        ${ses.role === 'guru' ? `<p>Teacher accounts own classes and students. To avoid losing school data, teacher deletion is handled manually so classes can be moved first.</p>
+          <p><a class="btn" href="hapus-akun.html">Open the account deletion page</a></p>
+          <p class="small muted">Or email from the teacher account address to <a href="mailto:rendynoorchandra@gmail.com?subject=Hapus%20akun%20guru%20Metiq">rendynoorchandra@gmail.com</a>.</p>` : ''}
+        <p class="small muted">More help: <a href="privasi.html">Privacy Policy</a>.</p>
+      </section>`, { right: topRight() });
   }
   function viewParentReport(sid) {
     const ses = session.get();
@@ -4518,6 +4544,7 @@
       case 'notifikasi': return viewNotifications();
       case 'panduan': return viewManual(b);
       case 'ortu': if (!PARENTS_ON && !(PARENT_CODE_ON && b !== 'daftar')) return go('#/'); return b === 'laporan' ? viewParentReport(c) : b === 'anak' ? viewParentHome() : b === 'daftar' ? (cloudOn() ? go('#/ajukan/ortu') : viewParentRegister()) : viewParentEnter();
+      case 'hapus-akun': return viewDeleteAccount();
       default: return viewHome();
     }
   }
@@ -4827,6 +4854,15 @@
     if (kind === 'sgadd') return Cloud.rpc('school_teacher_add', { p_token: session.get().token, p_email: fd.get('email') }).then((r) => { toast(`${esc(r.name)} joined the school ✔`); loadSchoolTeachers(); }).catch((er) => toast(er.status ? esc(er.message) : 'Can\'t connect to the server'));
     if (kind === 'schoolplan') return Cloud.rpc('super_school_plan', { p_token: session.get().token, p_school_id: f.dataset.id, p_plan: fd.get('plan'), p_until: fd.get('until') || null, p_students: +fd.get('students') || null, p_note: String(fd.get('note') || '').trim() || null }).then(() => { toast('Plan saved ✔'); route(); }).catch((er) => toast(er.status ? esc(er.message) : 'Can\'t connect to the server'));
     if (kind === 'trystart') return startDemo(f.dataset.r, fd.get('name'), fd.get('child'), fd.getAll('link'));
+    if (kind === 'delaccount') {
+      const ses = session.get();
+      if (!(ses.role === 'ortu' && ses.ptoken && cloudOn())) return go('#/hapus-akun');
+      if (!confirm('Delete this account now? This cannot be undone. The child\'s learning data stays.')) return;
+      const b = f.querySelector('button'); if (b) b.disabled = true;
+      return Cloud.rpc('parent_delete_account', { p_token: ses.ptoken, p_password: String(fd.get('password') || '') })
+        .then(() => { session.set({}); loaded = { key: '', at: 0 }; toast('Account deleted. The child\'s learning data stays.'); go('#/'); })
+        .catch((er) => { if (b) b.disabled = false; const m = String(er.message || ''); toast(er.status ? esc(/could not find the function|schema cache/i.test(m) ? 'Account deletion is not active on the server yet.' : m) : 'Can\'t connect to the server'); });
+    }
     if (kind === 'fb') {
       const rating = +fd.get('rating'), comment = String(fd.get('comment') || '').trim(), { a, s: sid, by } = f.dataset;
       if (!rating) return toast('Choose the stars first ⭐');

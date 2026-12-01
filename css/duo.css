@@ -1616,6 +1616,18 @@ input:focus, select:focus { border-color: #278e83; box-shadow: 0 0 0 3px rgba(39
 .mq-kidpop-foot a:hover, .mq-kidpop-foot button:hover { background: #f1fbf8; }
 @media (max-width: 560px) { .mq-kidchip { max-width: 150px; padding-right: 8px; } .mq-kidtxt b { max-width: 84px; font-size: .84rem; } .mq-kidtxt small { display: none; } }
 
+/* Layar sempit: logo beranda tidak boleh menabrak tombol kanan. */
+@media (max-width: 600px) {
+  .mq-land .mq-hero > p { max-width: 100%; }
+}
+@media (max-width: 400px) {
+  .mq-land .mq-logo { font-size: 1.25rem; gap: 6px; }
+  .mq-land .mq-logo img { width: 30px; height: 30px; }
+  .mq-land .mq-logo .alpha { display: none; }
+  .mq-land .mq-tlink { padding: 8px 10px; font-size: .8rem; }
+  .mq-land .mq-lang { height: 38px; padding: 0 10px; }
+}
+
 /* Keep fixed bottom actions in Meti's bright, friendly mint palette. */
 .mq-foot .mq-btn:not(.ghost):not(.bad):not(.warn):not([disabled]) { background: #8debd2; color: #04382e; box-shadow: 0 3px 0 #43c9ab; }
 .mq-foot .mq-btn:not(.ghost):not(.bad):not(.warn):not([disabled]):active { box-shadow: 0 1px 0 #43c9ab; }
@@ -2599,3 +2611,10 @@ input:focus, select:focus { border-color: #278e83; box-shadow: 0 0 0 3px rgba(39
 .mq-drawtools { display:flex; justify-content:center; flex-wrap:wrap; gap:10px; }
 .mq-drawadd,.mq-drawzero { min-height:48px; padding:8px 18px; border:0; border-radius:14px; background:#eaf0ff; color:#334b9c; font:inherit; font-weight:800; cursor:pointer; box-shadow:0 3px 0 #cbd7ff; }
 .mq-drawadd:disabled { opacity:.45; cursor:default; }
+
+/* Layar sempit: isi hero tidak boleh melebihi kartu (panggung 94vw, paragraf 34rem). */
+@media (max-width: 600px) {
+  .mq-land .mq-stage { width: 100%; }
+  .mq-land .mq-hero > p { max-width: 100%; }
+  .mq-land .mq-cta, .mq-land .mq-resume, .mq-land .mq-install, .mq-land .mq-role-links { width: 100%; }
+}
