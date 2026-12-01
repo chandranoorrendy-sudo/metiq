@@ -518,10 +518,17 @@
     const gradeSheet = `<div class="mq-modal" id="gsheet" hidden data-act="gclose"><div class="mq-sheet"><h2>Pilih kelas</h2><div class="mq-grades">${menuGrades().map((x) => { const sk = unitsOf(x.id).flatMap((u) => u.skills), pr = S.progressAll(st.id), dn = sk.filter((s) => ((pr[s.id] || {}).score || 0) >= 80).length; return `<button class="mq-g ${x.id === g ? 'on' : ''}" data-act="grade" data-g="${x.id}"><small>${x.stage || 'Kelas'}</small><b>${x.short || x.id}</b><span class="bar"><i style="width:${pct(dn, sk.length)}%"></i></span></button>`; }).join('')}</div><button class="mq-btn ghost" style="margin-top:16px" data-act="gclose">Tutup</button></div></div>`;
     app.innerHTML = mqPage(`
       <div class="mq-bar">
-        <button class="mq-chip grade" data-act="gsheet" aria-label="Pilih kelas">${gname(g)} <small>▾</small></button>
-        <button class="mq-chip" data-act="tip" data-t="🔥 ${streakOf(st.id)} hari belajar berturut-turut" aria-label="Hari beruntun"><span class="em">🔥</span>${streakOf(st.id)}</button>
-        <button class="mq-chip star" data-act="tip" data-t="⭐ Total bintangmu: dari latihan, ujian bab, dan permainan" aria-label="Bintang"><span class="em">⭐</span>${S.starsOf(st.id)}</button>
-        <button class="mq-ring ${mins >= goal ? 'done' : ''}" style="--p:${Math.min(100, (mins / goal) * 100)}" data-act="tip" data-t="🎯 Target hari ini: ${Math.min(goal, Math.floor(mins))} dari ${goal} menit" aria-label="Target harian"><span>🎯</span></button>
+        <div class="mq-bar-class"><button class="mq-chip grade" data-act="gsheet" aria-label="Pilih kelas">${gname(g)} <small>▾</small></button></div>
+        <div class="mq-bar-progress" aria-label="Kemajuan petualangan">
+          <button class="mq-metric streak" data-act="tip" data-t="🧭 Kamu sudah belajar ${streakOf(st.id)} hari berturut-turut" aria-label="Rangkaian belajar: ${streakOf(st.id)} hari"><span class="mq-metric-icon" aria-hidden="true">🧭</span><span class="mq-metric-copy"><small>Hari jelajah</small><b>${streakOf(st.id)} <i>hari</i></b></span></button>
+          <button class="mq-metric stars" data-act="tip" data-t="🏅 Bintang dari latihan, ujian bab, dan permainan" aria-label="Koleksi bintang: ${S.starsOf(st.id)}"><span class="mq-metric-icon" aria-hidden="true">🏅</span><span class="mq-metric-copy"><small>Koleksi bintang</small><b>${S.starsOf(st.id)} <i>terkumpul</i></b></span></button>
+          <button class="mq-ring ${mins >= goal ? 'done' : ''}" style="--p:${Math.min(100, (mins / goal) * 100)}" data-act="tip" data-t="🎯 Target hari ini: ${Math.min(goal, Math.floor(mins))} dari ${goal} menit" aria-label="Target harian"><span>🎯</span></button>
+        </div>
+        <div class="mq-account-tools">
+          <a class="mq-profile-link" href="#/aku" aria-label="Profil akun ${esc(st.name)}"><span class="av">${avHTML(st.avatar)}</span><span class="mq-profile-name">${esc(st.name)}</span></a>
+          <button class="mq-tool-btn mq-music-btn" data-act="musictoggle" aria-pressed="${window.MUSIC.enabled()}"><span class="em" aria-hidden="true">${window.MUSIC.enabled() ? '🎵' : '🔇'}</span><span class="t mq-visually-hidden">${window.MUSIC.label(window.MUSIC.enabled())}</span></button>
+          <button class="mq-tool-btn mq-lang-btn" data-act="lang" aria-label="Ganti bahasa">${window.METIQ_LANG === 'en' ? 'EN' : 'ID'}</button>
+        </div>
       </div>
       <section class="isle-hi"><div class="who">${MQ.svg('hello', { size: 76, who: buddy || undefined })}</div>
         <div class="grow"><h1>${sapaan(st.name)}</h1><p>Ayo lanjutkan petualangan matematika kita!</p></div>
@@ -4661,7 +4668,7 @@ Ketik nama untuk konfirmasi: ${x.name}`);
     }
     if (act === 'goal') { ls.set('metiq_goal_' + session.get().id, +el.dataset.m); return route(); }
     if (act === 'soundtoggle') { const on = window.SFX.toggle(); el.querySelector('.em').textContent = on ? 'ðŸ””' : 'ðŸ”•'; el.querySelector('.t').textContent = on ? 'Suara menyala' : 'Suara mati'; return; }
-    if (act === 'musictoggle') { const on = window.MUSIC.toggle(); el.setAttribute('aria-pressed', on); el.querySelector('.em').textContent = on ? '🎵' : '🔇'; el.querySelector('.t').textContent = window.MUSIC.label(on); return; }
+    if (act === 'musictoggle') { const on = window.MUSIC.toggle(), label = window.MUSIC.label(on); el.setAttribute('aria-pressed', on); el.setAttribute('aria-label', label); el.title = label; el.querySelector('.em').textContent = on ? '🎵' : '🔇'; el.querySelector('.t').textContent = label; return; }
     // Mengulang asesmen awal atau membuka asesmen akhir: khusus admin (peneliti) agar data pretest terjaga
     const adminDo = (msg, work) => { if (!isResearchNow()) return toast('Khusus super admin'); el.disabled = true; return work().then(() => { toast(msg); route(); }).catch((e) => { el.disabled = false; toast(e.status ? esc(e.message) : 'Tidak bisa terhubung ke server'); }); };
     if (act === 'diagreset') {

@@ -515,10 +515,17 @@
     const gradeSheet = `<div class="mq-modal" id="gsheet" hidden data-act="gclose"><div class="mq-sheet"><h2>Choose a grade</h2><div class="mq-grades">${menuGrades().map((x) => { const sk = unitsOf(x.id).flatMap((u) => u.skills), pr = S.progressAll(st.id), dn = sk.filter((s) => ((pr[s.id] || {}).score || 0) >= 80).length; return `<button class="mq-g ${x.id === g ? 'on' : ''}" data-act="grade" data-g="${x.id}"><small>${x.stage || 'Grade'}</small><b>${x.short || x.id}</b><span class="bar"><i style="width:${pct(dn, sk.length)}%"></i></span></button>`; }).join('')}</div><button class="mq-btn ghost" style="margin-top:16px" data-act="gclose">Close</button></div></div>`;
     app.innerHTML = mqPage(`
       <div class="mq-bar">
-        <button class="mq-chip grade" data-act="gsheet" aria-label="Choose a grade">${gname(g)} <small>▾</small></button>
-        <button class="mq-chip" data-act="tip" data-t="🔥 ${streakOf(st.id)}-day learning streak" aria-label="Day streak"><span class="em">🔥</span>${streakOf(st.id)}</button>
-        <button class="mq-chip star" data-act="tip" data-t="⭐ Your total stars: from practice, chapter tests, and games" aria-label="Stars"><span class="em">⭐</span>${S.starsOf(st.id)}</button>
-        <button class="mq-ring ${mins >= goal ? 'done' : ''}" style="--p:${Math.min(100, (mins / goal) * 100)}" data-act="tip" data-t="🎯 Today's goal: ${Math.min(goal, Math.floor(mins))} of ${goal} minutes" aria-label="Daily goal"><span>🎯</span></button>
+        <div class="mq-bar-class"><button class="mq-chip grade" data-act="gsheet" aria-label="Choose a grade">${gname(g)} <small>▾</small></button></div>
+        <div class="mq-bar-progress" aria-label="Adventure progress">
+          <button class="mq-metric streak" data-act="tip" data-t="🧭 You've learned ${streakOf(st.id)} days in a row" aria-label="Learning streak: ${streakOf(st.id)} days"><span class="mq-metric-icon" aria-hidden="true">🧭</span><span class="mq-metric-copy"><small>Adventure days</small><b>${streakOf(st.id)} <i>days</i></b></span></button>
+          <button class="mq-metric stars" data-act="tip" data-t="🏅 Stars from practice, chapter tests, and games" aria-label="Star collection: ${S.starsOf(st.id)}"><span class="mq-metric-icon" aria-hidden="true">🏅</span><span class="mq-metric-copy"><small>Star collection</small><b>${S.starsOf(st.id)} <i>collected</i></b></span></button>
+          <button class="mq-ring ${mins >= goal ? 'done' : ''}" style="--p:${Math.min(100, (mins / goal) * 100)}" data-act="tip" data-t="🎯 Today's goal: ${Math.min(goal, Math.floor(mins))} of ${goal} minutes" aria-label="Daily goal"><span>🎯</span></button>
+        </div>
+        <div class="mq-account-tools">
+          <a class="mq-profile-link" href="#/aku" aria-label="Account profile: ${esc(st.name)}"><span class="av">${avHTML(st.avatar)}</span><span class="mq-profile-name">${esc(st.name)}</span></a>
+          <button class="mq-tool-btn mq-music-btn" data-act="musictoggle" aria-pressed="${window.MUSIC.enabled()}"><span class="em" aria-hidden="true">${window.MUSIC.enabled() ? '🎵' : '🔇'}</span><span class="t mq-visually-hidden">${window.MUSIC.label(window.MUSIC.enabled())}</span></button>
+          <button class="mq-tool-btn mq-lang-btn" data-act="lang" aria-label="Change language">EN</button>
+        </div>
       </div>
       <section class="isle-hi"><div class="who">${MQ.svg('hello', { size: 76, who: buddy || undefined })}</div>
         <div class="grow"><h1>${sapaan(st.name)}</h1><p>Let's continue our math adventure!</p></div>

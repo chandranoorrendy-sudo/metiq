@@ -2639,3 +2639,46 @@ input:focus, select:focus { border-color: #278e83; box-shadow: 0 0 0 3px rgba(39
   .mq-land .mq-hero > p { max-width: 100%; }
   .mq-land .mq-cta, .mq-land .mq-resume, .mq-land .mq-install, .mq-land .mq-role-links { width: 100%; }
 }
+@media (max-width: 400px) {
+  .mq-land .mq-logo { font-size: 1.25rem; gap: 6px; }
+  .mq-land .mq-logo img { width: 30px; height: 30px; }
+  .mq-land .mq-tlink { padding: 8px 10px; font-size: .8rem; }
+  .mq-land .mq-lang { height: 38px; padding: 0 10px; }
+}
+
+/* Beranda siswa: kontrol akun dan indikator ekspedisi Metiq. */
+.mq-bar { display:grid; grid-template-columns:auto minmax(0,1fr) auto; align-items:center; gap:12px; }
+.mq-bar-class { min-width:0; }
+.mq-bar-progress { display:flex; align-items:center; justify-content:center; gap:9px; min-width:0; }
+.mq-metric { display:flex; align-items:center; gap:8px; min-width:112px; max-width:155px; min-height:50px; padding:5px 10px; border:1px solid #dce9e4; border-radius:15px; background:linear-gradient(145deg,#fff,#f5fbf8); color:#184b45; font:inherit; text-align:left; cursor:pointer; box-shadow:0 3px 9px rgba(29,79,68,.06); }
+.mq-metric-icon { display:grid; place-items:center; flex:none; width:34px; height:34px; border-radius:11px; background:#e4f6ef; font-size:1.18rem; }
+.mq-metric.streak .mq-metric-icon { background:#e3f5f5; }
+.mq-metric.stars .mq-metric-icon { background:#fff2d7; }
+.mq-metric-copy { display:grid; min-width:0; gap:1px; }
+.mq-metric-copy small { color:#71817b; font-size:.62rem; font-weight:800; line-height:1.15; white-space:nowrap; }
+.mq-metric-copy b { color:#234b44; font-size:.95rem; font-weight:950; line-height:1.15; white-space:nowrap; }
+.mq-metric-copy i { color:#71817b; font-size:.65rem; font-style:normal; font-weight:750; }
+.mq-account-tools { display:flex; align-items:center; justify-content:flex-end; gap:7px; }
+.mq-profile-link { display:flex; align-items:center; gap:7px; max-width:170px; min-height:42px; padding:3px 9px 3px 4px; border:1px solid #dce9e4; border-radius:999px; background:#fff; color:#21463f; text-decoration:none; font-weight:850; box-shadow:0 2px 7px rgba(23,43,59,.05); }
+.mq-profile-link .av { width:34px; height:34px; flex:none; }
+.mq-profile-name { overflow:hidden; text-overflow:ellipsis; white-space:nowrap; font-size:.82rem; }
+.mq-tool-btn { display:grid; place-items:center; width:42px; height:42px; padding:0; border:1px solid #dce9e4; border-radius:13px; background:#fff; color:#234b44; font:900 .76rem Nunito,sans-serif; cursor:pointer; box-shadow:0 2px 7px rgba(23,43,59,.05); }
+.mq-music-btn .em { font-size:1.1rem; }
+.mq-tool-btn:hover, .mq-profile-link:hover { border-color:#9edcca; background:#f5fffb; }
+.mq-visually-hidden { position:absolute!important; width:1px!important; height:1px!important; padding:0!important; margin:-1px!important; overflow:hidden!important; clip:rect(0,0,0,0)!important; white-space:nowrap!important; border:0!important; }
+@media (max-width:760px) {
+  .mq-bar { grid-template-columns:auto minmax(0,1fr); gap:8px; }
+  .mq-account-tools { grid-column:2; grid-row:1; }
+  .mq-bar-progress { grid-column:1/-1; grid-row:2; justify-content:center; }
+  .mq-profile-name { display:none; }
+  .mq-profile-link { width:42px; justify-content:center; padding:3px; }
+}
+@media (max-width:390px) {
+  .mq-bar { padding-inline:0; gap:6px; }
+  .mq-account-tools { gap:5px; }
+  .mq-metric { min-width:0; min-height:46px; gap:5px; padding:4px 6px; }
+  .mq-metric-icon { width:29px; height:29px; font-size:1rem; }
+  .mq-metric-copy small { font-size:.56rem; }
+  .mq-metric-copy b { font-size:.84rem; }
+  .mq-tool-btn, .mq-profile-link { width:38px; height:38px; }
+}
