@@ -2618,3 +2618,16 @@ input:focus, select:focus { border-color: #278e83; box-shadow: 0 0 0 3px rgba(39
   .mq-land .mq-hero > p { max-width: 100%; }
   .mq-land .mq-cta, .mq-land .mq-resume, .mq-land .mq-install, .mq-land .mq-role-links { width: 100%; }
 }
+
+/* Beranda: ringkasan harga keluarga */
+.mq-lprice { display: grid; justify-items: center; gap: 12px; margin: 6px 0 22px; padding: 22px 18px; border: 2px solid var(--mq-line); border-radius: 26px; background: linear-gradient(150deg, #f7fffc, #eafaf4); text-align: center; }
+.mq-lprice-head h2 { margin: 0 0 4px; font-size: 1.3rem; font-weight: 900; }
+.mq-lprice-head p { margin: 0; color: #4d625d; font-weight: 700; }
+.mq-prices { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; width: 100%; max-width: 620px; }
+.mq-price { display: grid; gap: 2px; padding: 14px 10px; border: 2px solid var(--mq-line); border-radius: 18px; background: #fff; color: var(--mq-ink); text-decoration: none; }
+.mq-price small { font-size: .74rem; font-weight: 800; letter-spacing: .05em; text-transform: uppercase; color: #6a7f7a; }
+.mq-price b { font-size: 1.25rem; font-weight: 900; }
+.mq-price em { font-style: normal; font-size: .72rem; font-weight: 800; color: #0d7a65; }
+.mq-price.best { border-color: #19b796; background: #f0fffb; box-shadow: 0 4px 0 #bfeee2; }
+.mq-lprice .mq-btn { width: auto; padding-inline: 24px; }
+@media (max-width: 560px) { .mq-prices { grid-template-columns: 1fr; } }

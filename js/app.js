@@ -189,6 +189,17 @@
     const card = (g) => { const us = unitsOf(g.id), nsk = us.reduce((t, u) => t + u.skills.length, 0); return `<a class="mq-gcard" href="#/kurikulum/${g.id}" style="--c:${(us[0] || {}).color || '#35e0bd'}"><span class="b">${g.short || g.id}</span><span class="t"><b>${g.name}</b><small>${nsk} keterampilan</small></span><span class="go" aria-hidden="true">›</span></a>`; };
     return `<div id="lgrades"><div class="mq-lstage" role="tablist">${LSTAGES.map((st) => `<button role="tab" aria-selected="${st === cur}" class="${st === cur ? 'on' : ''}" data-act="lstage" data-s="${st}">${st}</button>`).join('')}</div><div class="mq-gcards">${list.map(card).join('')}</div></div>`;
   }
+  function landPriceHTML() {
+    return `<section class="mq-lprice" aria-labelledby="mq-price-title">
+      <div class="mq-lprice-head"><h2 id="mq-price-title">Harga sederhana untuk keluarga</h2><p>Satu langganan untuk semua anak. Guru tetap gratis.</p></div>
+      <div class="mq-prices">
+        <a class="mq-price" href="#/harga"><small>Per pekan</small><b>Rp9.999</b></a>
+        <a class="mq-price" href="#/harga"><small>Per bulan</small><b>Rp29.999</b></a>
+        <a class="mq-price best" href="#/harga"><small>Per tahun</small><b>Rp299.999</b><em>paling hemat</em></a>
+      </div>
+      <a class="mq-btn ghost" href="#/harga">Lihat semua paket</a>
+    </section>`;
+  }
   function landTeachHTML() {
     const [who, role, text] = TESTI.find((x) => /Guru/.test(x[1])) || TESTI[0];
     return `<section class="mq-teach"><div class="tx"><small class="kick">Untuk guru</small><h2>Gratis untuk guru matematika</h2>
@@ -267,6 +278,7 @@
         <div style="--bg:#ffe3ec"><span class="em">${IC.gift}</span>Kumpulkan hadiah</div>
       </section>
       <section class="mq-lgr"><h2>Materi TK sampai SMA</h2>${landGradesHTML()}</section>
+      ${landPriceHTML()}
       <section class="mq-stats" id="landstats" hidden></section>
       ${landTeachHTML()}
       <section class="mq-testi"><h2>Kata mereka</h2>${marquee(TESTI.map(([who, role, text]) => `<figure><blockquote>${esc(text)}</blockquote><figcaption><b>${esc(who)}</b>${esc(role)}</figcaption></figure>`).join(''))}</section>
