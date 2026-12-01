@@ -190,15 +190,6 @@
     const card = (g) => { const us = unitsOf(g.id), nsk = us.reduce((t, u) => t + u.skills.length, 0); return `<a class="mq-gcard" href="#/kurikulum/${g.id}" style="--c:${(us[0] || {}).color || '#35e0bd'}"><span class="b">${g.short || g.id}</span><span class="t"><b>${g.name}</b><small>${nsk} skills</small></span><span class="go" aria-hidden="true">›</span></a>`; };
     return `<div id="lgrades"><div class="mq-lstage" role="tablist">${LSTAGES.map((st) => `<button role="tab" aria-selected="${st === cur}" class="${st === cur ? 'on' : ''}" data-act="lstage" data-s="${st}">${st}</button>`).join('')}</div><div class="mq-gcards">${list.map(card).join('')}</div></div>`;
   }
-  function landPriceHTML() {
-    return `<section class="mq-lprice" aria-labelledby="mq-price-title">
-      <div class="mq-lprice-head"><h2 id="mq-price-title">Simple pricing for families</h2><p>One subscription for all your children. Teachers stay free.</p></div>
-      <div class="mq-prices">
-        <a class="mq-price" href="#/harga"><small>Per week</small><b>Rp9,999</b></a> <a class="mq-price" href="#/harga"><small>Per month</small><b>Rp29,999</b></a> <a class="mq-price best" href="#/harga"><small>Per year</small><b>Rp299,999</b><em>best value</em></a>
-      </div>
-      <a class="mq-btn ghost" href="#/harga">See all plans</a>
-    </section>`;
-  }
   function landTeachHTML() {
     const [who, role, text] = TESTI.find((x) => /Guru/.test(x[1])) || TESTI[0];
     return `<section class="mq-teach"><div class="tx"><small class="kick">For teachers</small><h2>Free for math teachers</h2>
@@ -208,7 +199,7 @@
   }
   function landFaqHTML() {
     const faq = [
-      ['How much does it cost?', 'Family plans start at Rp9,999 per week, Rp29,999 per month, or Rp299,999 per year. Teachers are free and there are no ads.'],
+      ['Is Metiq free?', 'Yes, free for students and math teachers, with no ads.'],
       ['Which grades?', 'Pre-K to Calculus. A short placement test at the start matches questions to the child\'s level.'],
       ['Does it follow the Indonesian curriculum?', 'Yes. <a href="#/kurikulum">See the curriculum map</a>.'],
       ['How long should kids practice each day?', 'Just 5 to 20 minutes, based on the goal the child picks.'],
@@ -275,7 +266,6 @@
         <div style="--bg:#ffe3ec"><span class="em">${IC.gift}</span>Collect rewards</div>
       </section>
       <section class="mq-lgr"><h2>Math from Pre-K to high school</h2>${landGradesHTML()}</section>
-      ${landPriceHTML()}
       <section class="mq-stats" id="landstats" hidden></section>
       ${landTeachHTML()}
       <section class="mq-testi"><h2>What people say</h2>${marquee(TESTI.map(([who, role, text]) => `<figure><blockquote>${esc(text)}</blockquote><figcaption><b>${esc(who)}</b>${esc(role)}</figcaption></figure>`).join(''))}</section>
@@ -4254,7 +4244,7 @@
       <section class="daily-card"><span class="daily-kicker">10 QUESTIONS · 1 SKILL</span><h1>${esc(sk.name)}</h1><p>Short practice focused on your next step on the learning map. Complete one round to finish today's drill.</p>
         <button class="mq-btn pulse" data-act="dailystart" data-id="${esc(sid)}">Start 10 questions</button>
         <a class="mq-btn ghost" href="#/lembar/${esc(sid)}">Cetak lembar latihan topik ini</a>
-      </section><section class="card daily-free"><b>Everything in one subscription</b><p>Lessons, practice, daily drills, parent progress reports, and printable worksheets are included in the family subscription.</p></section>`, 'harian');
+      </section><section class="card daily-free"><b>All learning features are free</b><p>All lessons, regular practice, guided drills, parent progress reports, and printable worksheets are available without limits.</p></section>`, 'harian');
   }
   async function viewWorksheet(id) {
     const sk = SKILLS[id]; if (!sk) return go('#/belajar');
@@ -4285,28 +4275,22 @@
     ];
     const faq = [
       ['Is Metiq free for teachers?', 'Yes. Anyone who teaches math can sign up free and be active right away: create classes, add students, assign tasks, and see class reports.'],
-      ['What\'s in the School plan?', 'A school layer on top of the family plan: cross-class dashboards and reports, school admins managing teachers, plus training and support.'],
-      ['How much does it cost?', 'Family: Rp9,999 per week, Rp29,999 per month, or Rp299,999 per year (best value). Teachers are free. School plan: request a quote below.'],
+      ['What\'s in the School plan?', 'A school layer on top of the free app: cross-class dashboards and reports, school admins managing teachers, plus training and support.'],
+      ['How much does it cost?', 'All learning features are free for families and teachers right now. School plan pricing is not set yet; request a quote below.'],
       ['How do teachers join a school?', 'Teachers first sign up free. The school admin then adds them using their email in the 🏫 School tab → Manage teachers.'],
       ['How do we get started?', 'Fill out the form below. The Metiq team will contact you to discuss your school\'s needs.'],
       ['How is student data protected?', 'Metiq shows no ads and doesn\'t sell data. Other teachers can\'t see the names of students outside their class; teachers can only add students with a learning code from the child or parent.'],
     ];
     app.innerHTML = shell(`<a class="back" href="#/">← Back</a>
-      <section class="phero"><h1>Learn math with a family plan.</h1><p>Start at Rp9,999 per week. Teachers stay free; schools can request a quote.</p></section>
+      <section class="phero"><h1>Free math learning for families and teachers.</h1><p>All lessons, practice, guided drills, printable worksheets, parent reports, and classroom tools are free. Contact us about school plans.</p></section>
       <div class="plans">
-        <section class="plan hl"><small>At home</small><h2>Family</h2>
-          <div class="prices">
-            <div class="price-row"><span>Per week</span><b>Rp9,999</b></div>
-            <div class="price-row"><span>Per month</span><b>Rp29,999</b></div>
-            <div class="price-row best"><span>Per year <small>best value</small></span><b>Rp299,999</b></div>
-          </div>
-          <p>All lessons from kindergarten to calculus for every child in one parent account, plus progress reports.</p><a class="btn" href="mailto:rendynoorchandra@gmail.com?subject=Langganan%20Metiq">Subscribe now</a><p class="small muted">Payment through Google Play is coming soon.</p></section>
-        <section class="plan"><small>One class</small><h2>Teacher</h2><b class="price">Free</b><p>Complete class tools for assigning tasks and monitoring progress. Active right away.</p><a class="btn ghost" href="#/guru/daftar">Create a free teacher account</a></section>
+        <section class="plan"><small>At home</small><h2>Family</h2><b class="price">Free</b><p>All lessons, practice, guided drills, parent reports, and printable worksheets are unlimited and free.</p><a class="btn ghost" href="#/siswa-baru">Start learning</a></section>
+        <section class="plan hl"><small>One class</small><h2>Teacher</h2><b class="price">Free</b><p>Complete class tools for assigning tasks and monitoring progress. Active right away.</p><a class="btn" href="#/guru/daftar">Free teacher sign-up</a></section>
         <section class="plan"><small>Many classes</small><h2>School</h2><b class="price">Contact us</b><p>School dashboard, admins manage teachers, training.</p><a class="btn ghost" href="#quote" data-act="quotego">Request a quote</a></section>
       </div>
       <section class="card"><h2>Compare</h2><div class="tscroll"><table class="tbl pcompare"><thead><tr><th>Fitur</th><th>Family</th><th>Teacher</th><th>School</th></tr></thead><tbody>
         ${rows.map(([t, a, b, c]) => `<tr><td>${t}</td><td>${a}</td><td>${b}</td><td>${c}</td></tr>`).join('')}</tbody></table></div></section>
-      <section class="card"><h2>When does a school need this plan?</h2><p>Lessons, practice, and classroom tools are included in the family subscription; teachers stay free. The School plan adds what you need when Metiq is used across many classes: cross-class reports, teacher management, assessments to measure growth, training, and direct support.</p></section>
+      <section class="card"><h2>When does a school need this plan?</h2><p>Practice, lessons, and class tools are currently free for students and math teachers. The School plan adds the layer needed when Metiq is used in many classes: cross-class reports, teacher management, assessments to measure improvement, training, and direct support.</p></section>
       <section class="card" id="quote"><h2>📨 Request a quote for your school</h2>
         ${cloudOn() ? `<form data-form="quote" class="form"><label>School name<input name="school" required minlength="2" maxlength="120"></label><label>City<input name="city" maxlength="80"></label>
           <label>Estimated number of students<input name="students" type="number" min="1" max="100000" required inputmode="numeric"></label><label>Your name<input name="name" required minlength="2" maxlength="80"></label>

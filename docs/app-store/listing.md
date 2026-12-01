@@ -35,10 +35,12 @@ Apple menolak aplikasi yang hanya membungkus situs. Mitigasi:
 - Jangan tampilkan address bar/loader browser.
 
 ### 2. Guideline 3.1.1 — pembelian digital wajib **In-App Purchase**
-- Langganan di dalam aplikasi iOS **harus** memakai **Apple IAP** (auto-renewable subscription).
+Berlaku **nanti**, saat langganan diaktifkan. Untuk rilis pertama Metiq gratis tanpa pembelian, jadi bagian ini belum perlu.
+
+- Saat langganan aktif: semua pembelian digital di aplikasi iOS **harus** memakai **Apple IAP** (auto-renewable subscription).
 - **Midtrans tidak boleh** dipakai untuk langganan di dalam aplikasi iOS.
-- Halaman Harga saat ini menampilkan tombol “Langganan sekarang” yang membuka email. Untuk build iOS, tombol itu harus diganti tombol IAP, dan **tautan pembelian eksternal tidak boleh ada** (kecuali mengikuti program/region tertentu).
-- Harga di App Store: **Rp9.999/pekan, Rp29.999/bulan, Rp299.999/tahun**. Apple memakai *price point* terdekat; cek daftar harga Indonesia di App Store Connect.
+- Tombol pembelian eksternal (email/Midtrans) tidak boleh ada di build iOS.
+- Rencana harga: **Rp9.999/pekan, Rp29.999/bulan, Rp299.999/tahun** (price point terdekat di App Store Connect).
 
 ### 3. Guideline 4.8 — **Sign in with Apple**
 Karena Metiq menawarkan **masuk dengan Google** untuk orang tua, Apple mewajibkan opsi setara: **Sign in with Apple**. Perlu:
@@ -66,13 +68,15 @@ Sudah tersedia: `#/hapus-akun` (orang tua) dan `hapus-akun.html`. Pastikan jalur
 | Keywords (100) | `matematika,latihan,SD,SMP,SMA,TK,kurikulum merdeka,belajar,anak,guru,orang tua,olimpiade` |
 | Kategori | Education |
 | Rating | 4+ |
-| Harga | Gratis (dengan langganan IAP) |
+| Harga | Gratis (belum ada IAP) |
 | Support URL | https://metiqmath.com |
 | Privacy URL | https://metiqmath.com/privasi.html |
 | Hapus akun | https://metiqmath.com/hapus-akun.html |
 | Email | rendynoorchandra@gmail.com |
 
-Deskripsi panjang: pakai teks yang sama dengan Play, tambahkan:
+Deskripsi panjang: pakai teks yang sama dengan Play. **Belum ada bagian langganan** karena rilis pertama gratis.
+
+Saat langganan diaktifkan nanti, tambahkan:
 
 ```
 Langganan: Rp9.999 per pekan, Rp29.999 per bulan, atau Rp299.999 per tahun.
@@ -129,7 +133,7 @@ Metiq adalah aplikasi latihan matematika TK–SMA.
 
 - [ ] Apple Developer Program aktif
 - [ ] Sign in with Apple berfungsi (Supabase)
-- [ ] IAP tiga paket + Restore Purchases
+- [ ] IAP tiga paket + Restore Purchases (saat langganan diaktifkan)
 - [ ] Tombol langganan email/Midtrans disembunyikan di build iOS
 - [ ] Ikon 1024×1024
 - [ ] Screenshot iPad 13" (atau set iPhone-only)
