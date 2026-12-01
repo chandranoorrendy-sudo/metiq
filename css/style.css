@@ -1171,3 +1171,11 @@ b.big { font-size: 1.3rem; display: block; }
 
 /* Diagram soal SMP/SMA (js/kit-hs.js VH) */
 .vh { display: block; width: auto; max-width: 100%; height: auto; margin: 2px auto; }
+
+/* Harga: tiga pilihan durasi langganan keluarga */
+.prices { display: grid; gap: 8px; margin: 4px 0 10px; }
+.price-row { display: flex; align-items: baseline; justify-content: space-between; gap: 10px; padding: 10px 12px; border: 2px solid var(--line); border-radius: 14px; background: #fff; }
+.price-row span { font-weight: 800; color: #3f5650; }
+.price-row span small { display: inline; font-size: .74rem; font-weight: 800; color: var(--muted, #6b7c78); letter-spacing: 0; text-transform: none; }
+.price-row b { font-size: 1.15rem; font-weight: 900; color: var(--brand); }
+.price-row.best { border-color: var(--brand); background: #f2fffb; }

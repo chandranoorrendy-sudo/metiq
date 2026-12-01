@@ -9,19 +9,24 @@ Dokumen kerja untuk rilis Android (TWA). Isi bagian yang bertanda `TODO` sebelum
 | Nama di Play (maks 30) | `Metiq: Matematika TK–SMA` |
 | Package / applicationId | `com.metiq.math` |
 | Kategori | Education |
-| Gratis / berbayar | Gratis |
+| Model harga | **Berbayar (langganan): Rp10.000/pekan · Rp30.000/bulan · Rp299.000/tahun** |
+| Unduhan di Play | **Gratis** — wajib, karena Play hanya mengizinkan langganan pada aplikasi gratis |
 | Bahasa utama | Indonesia (`id`) |
 | Situs | https://metiqmath.com |
 | Kebijakan privasi | https://metiqmath.com/privasi.html |
 | Hapus akun (wajib) | https://metiqmath.com/hapus-akun.html |
 | Email dukungan | rendynoorchandra@gmail.com |
 | Iklan | Tidak ada |
-| Di dalam aplikasi ada pembelian? | Tidak (halaman Harga hanya informasi) |
+| Pembelian dalam aplikasi | **Ya** — langganan Google Play (Play Billing) |
+
+> **Penting:** kolom "Free or paid" di Play Console harus **Free**. Aplikasi berbayar (paid app) hanya punya satu harga sekali beli dan **tidak bisa** menawarkan paket pekan/bulan/tahun. Yang membuat Metiq berbayar adalah **langganan di dalam aplikasi**, bukan harga unduhan.
+>
+> Harga langganan dibuat di Play Console → **Monetize → Products → Subscriptions** dengan base plan pekanan, bulanan, dan tahunan. Harga yang tampil di Play mengikuti negara pembeli.
 
 ## Deskripsi singkat (maks 80 karakter)
 
 ```
-Latihan matematika TK–SMA dengan dasbor guru dan laporan orang tua.
+Latihan matematika TK–SMA. Mulai Rp10.000/pekan, dengan dasbor guru.
 ```
 
 ## Deskripsi lengkap (maks 4000 karakter)
@@ -51,13 +56,18 @@ AMAN DAN TANPA IKLAN
 • Anak tidak perlu email; akun siswa memakai kode dari guru.
 • Data belajar dipakai hanya untuk latihan dan laporan.
 
+HARGA
+• Keluarga: Rp10.000 per pekan, Rp30.000 per bulan, atau Rp299.000 per tahun (paling hemat).
+• Guru: gratis.
+• Sekolah dengan banyak kelas: hubungi kami untuk penawaran.
+
 Metiq bisa dipasang di HP, tablet, dan komputer. Dibuat untuk koneksi yang tidak selalu stabil: jawaban tetap tersimpan saat internet putus dan terkirim otomatis saat tersambung lagi.
 ```
 
 ## What's new (maks 500 karakter)
 
 ```
-Rilis pertama: latihan matematika TK–SMA, dasbor guru, laporan orang tua, permainan, dan Olimpiade. Bisa dipasang seperti aplikasi dan tetap menyimpan jawaban saat offline.
+Rilis pertama: latihan matematika TK–SMA, dasbor guru, laporan orang tua, permainan, dan Olimpiade. Langganan keluarga mulai Rp10.000/pekan. Bisa dipasang seperti aplikasi dan tetap menyimpan jawaban saat offline.
 ```
 
 ## App access (isi di Play Console)
@@ -92,13 +102,13 @@ Catatan: tidak ada iklan, tidak ada pelacakan lintas aplikasi, tidak ada lokasi,
 - Kekerasan, darah, seksual, obat, alkohol, perjudian: **tidak ada**
 - Bahasa kasar: **tidak ada**
 - Iklan: **tidak ada**
-- Pembelian dalam aplikasi: **tidak ada**
+- Pembelian dalam aplikasi: **ya — langganan (Play Billing)**
 - Berbagi lokasi: **tidak**
 - Perkiraan hasil: **Everyone / 3+**
 
 ## Target audience & Families
 
-- Target usia: **anak dan dewasa** (siswa TK–SMA, guru, orang tua).
+- Target usia: **anak dan dewasa** (siswa TK-SMA, guru, orang tua). Langganan dibeli oleh orang tua/wali melalui Play Billing; ajukan persetujuan orang tua untuk pembelian.
 - Ikuti **Families Policy**: tanpa iklan, tanpa ID iklan, tanpa pelacakan.
 - Data anak hanya nama panggilan, avatar ilustrasi, kelas, dan jawaban latihan. Tidak ada foto, lokasi, atau kontak anak.
 - Akun anak dibuat oleh guru atau orang tua; email hanya untuk guru/orang tua.
