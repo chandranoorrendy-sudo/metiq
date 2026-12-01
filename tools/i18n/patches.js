@@ -20,7 +20,7 @@ module.exports = {
     ['app.js', "{ ',': ',', '.': ','", "{ ',': '.', '.': '.'"],
     ['app.js', "['−', ',', '/'].map((k) => `<button class=\"mq-key\" data-act=\"jkey\"", "['−', '.', '/'].map((k) => `<button class=\"mq-key\" data-act=\"jkey\""],
     ['app.js', "/^id([-_]|$)/i.test(x.lang)", "/^en([-_]|$)/i.test(x.lang)"],
-    ['app.js', String.raw`.replace(/−/g, ' kurang ').replace(/\+/g, ' tambah ').replace(/=/g, ' sama dengan ').replace(/\?/g, ' berapa? ').replace(/×/g, ' kali ')`, String.raw`.replace(/−/g, ' minus ').replace(/\+/g, ' plus ').replace(/=/g, ' equals ').replace(/×/g, ' times ')`],
+    ['app.js', String.raw`.replace(/−/g, ' kurang ').replace(/\+/g, ' tambah ').replace(/=/g, ' sama dengan ').replace(/×/g, ' kali ')`, String.raw`.replace(/−/g, ' minus ').replace(/\+/g, ' plus ').replace(/=/g, ' equals ').replace(/×/g, ' times ')`],
     ['app.js', "`audio/kerja/${JM.m.key}-${part}.mp3`", "`audio/en/kerja/${JM.m.key}-${part}.mp3`"],
     ['stories-tk.js', "const A = (p) => `audio/${p}.mp3`;", "const A = (p) => `audio/en/${p}.mp3`;"],
     ['games.js', "big ? 'BESAR' : 'KECIL'", "big ? 'GREATER' : 'LESS'"],

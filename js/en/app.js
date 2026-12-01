@@ -98,7 +98,7 @@
   // Bacakan soal memakai suara bawaan perangkat. Jika perangkat tidak punya suara bahasa Indonesia, peramban akan membaca
   // dengan aksen Inggris, jadi dalam kasus itu tidak ada suara dan tombol speaker disembunyikan (kelas "has-tts" di <html>).
   const TTS_ON = true;
-  const idVoice = () => { try { return TTS_ON && 'speechSynthesis' in window ? speechSynthesis.getVoices().find((x) => x.lang && /^en([-_]|$)/i.test(x.lang)) || null : null; } catch (e) { return null; } };
+  const idVoice = () => { try { if (!TTS_ON || !('speechSynthesis' in window)) return null; const voices = speechSynthesis.getVoices().filter((x) => x.lang && /^en([-_]|$)/i.test(x.lang)); return voices.find((x) => /gadis|female|woman/i.test(x.name)) || voices[0] || null; } catch (e) { return null; } };
   const syncTTS = () => document.documentElement.classList.toggle('has-tts', !!idVoice());
   if ('speechSynthesis' in window) { syncTTS(); if (speechSynthesis.addEventListener) speechSynthesis.addEventListener('voiceschanged', syncTTS); else speechSynthesis.onvoiceschanged = syncTTS; }
   function speak(text) {
@@ -207,15 +207,40 @@
     ];
     return `<section class="mq-lfaq"><h2>Common questions</h2>${faq.map(([q, a]) => `<details><summary>${q}<span class="chev" aria-hidden="true">›</span></summary><p>${a}</p></details>`).join('')}</section>`;
   }
+  // Anak-anak di akun orang tua: dari sesi (kode keluarga) atau bundel server (akun orang tua).
+  function parentKidsOf(ses) {
+    if (ses.role !== 'ortu') return [];
+    const list = Array.isArray(ses.kids) ? ses.kids.map((id) => S.student(id)) : (S.db.students || []).slice();
+    return list.filter(Boolean);
+  }
+  // Profil anak aktif di kanan atas beranda, dengan menu "Ganti anak" untuk semua anak di akun yang sama.
+  function parentChipHTML(kids, active) {
+    const p = S.db.parent || {};
+    const item = (k) => `<button class="mq-kiditem ${k.id === active.id ? 'on' : ''}" data-act="pkid" data-id="${esc(k.id)}"><span class="av mq-kidav sm">${avHTML(k.avatar)}</span><span class="grow"><b>${esc(k.name)}</b><small>${esc((S.cls(k.classId) || {}).name || '')}</small></span>${k.id === active.id ? '<span class="tick" aria-hidden="true">✓</span>' : ''}</button>`;
+    return `<div class="mq-kidwrap">
+      <button class="mq-kidchip" data-act="kidmenu" aria-haspopup="true" aria-expanded="false" aria-label="Switch student">
+        <span class="av mq-kidav">${avHTML(active.avatar)}</span> <span class="mq-kidtxt"><small>Child</small><b>${esc(active.name)}</b></span>
+        <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M6 9h12l-6 7z"/></svg>
+      </button>
+      <div class="mq-kidpop" id="kidpop" hidden>
+        <div class="mq-kidpop-head"><small>Parent account</small><b>${esc(p.name || 'Parent')}</b></div>
+        <div class="mq-kidpop-lab">Switch student</div>
+        ${kids.map(item).join('')}
+        <div class="mq-kidpop-foot"><a href="#/ortu/anak">All children</a><a href="#/ortu/laporan/${esc(active.id)}">View report</a><button class="link" data-act="logout">Log out</button></div>
+      </div>
+    </div>`;
+  }
   function viewHome() {
     const ses = session.get();
     // Kembalikan setiap peran yang sudah masuk ke halaman utamanya.
     if (ses.role === 'guru' && (cloudOn() ? ses.token : S.teacher(ses.id))) return go('#/guru/ringkasan');
-    if (ses.role === 'ortu' && (ses.ptoken || ses.pcode || ses.demo)) return go('#/ortu/anak');
     if (ses.role === 'siswa' && S.student(ses.id)) return go('#/belajar');
     const kid = ses.role === 'siswa' && S.student(ses.id);
+    // Orang tua tetap di beranda; anak aktif dan daftar anak tampil di kanan atas.
+    const pKids = parentKidsOf(ses), pKid = pKids.find((k) => k.id === ses.kid) || pKids[0] || null;
+    const tlink = '<a class="mq-tlink" href="#/guru">I\'m a teacher<svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 3 1 9l11 6 9-4.9V17h2V9L12 3zm-6 9.7V16c0 1.7 2.7 3.5 6 3.5s6-1.8 6-3.5v-3.3l-6 3.3-6-3.3z"/></svg></a>';
     app.innerHTML = `<div class="mq-land">
-      <header class="mq-lhead"><a class="mq-logo" href="#/"><img src="icons/icon.svg?v=${window.METIQ_ASSET_VERSION}" alt="">Metiq<span class="alpha">Beta</span></a><nav class="mq-lnav" aria-label="Navigasi utama"><a href="#/permainan">Permainan</a><a href="#/profesi">Profesi</a><a href="#/olimpiade">Olimpiade</a><a href="#/harga">Harga</a></nav><span class="mq-lright"><a class="mq-tlink" href="#/guru">Saya guru<svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 3 1 9l11 6 9-4.9V17h2V9L12 3zm-6 9.7V16c0 1.7 2.7 3.5 6 3.5s6-1.8 6-3.5v-3.3l-6 3.3-6-3.3z"/></svg></a><button class="mq-lang" data-act="lang" aria-label="Switch language">${window.METIQ_LANG === 'en' ? 'EN' : 'ID'}<svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M6 9h12l-6 7z"/></svg></button></span></header>
+      <header class="mq-lhead"><a class="mq-logo" href="#/"><img src="icons/icon.svg?v=${window.METIQ_ASSET_VERSION}" alt="">Metiq<span class="alpha">Beta</span></a><nav class="mq-lnav" aria-label="Navigasi utama"><a href="#/permainan">Games</a><a href="#/profesi">Careers</a><a href="#/olimpiade">Olympiad</a></nav><span class="mq-lright">${pKid ? parentChipHTML(pKids, pKid) : tlink}<button class="mq-lang" data-act="lang" aria-label="Switch language">${window.METIQ_LANG === 'en' ? 'EN' : 'ID'}<svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M6 9h12l-6 7z"/></svg></button></span></header>
       <section class="mq-hero">
         <div class="mq-stage" aria-label="Meti and friends"><span class="mq-sym a">+</span><span class="mq-sym b">×</span><span class="mq-sym c">=</span><span class="mq-sym d">7</span>
           <div class="st st-meti">${MQ.svg('hello', { size: 190 })}</div>
@@ -224,29 +249,28 @@
           <div class="st st-lumo"><div class="jump">${MQ.svg('happy', { size: 92, who: 'lumo', enter: false })}</div><svg class="wave" viewBox="0 0 240 30" preserveAspectRatio="none" aria-hidden="true"><path d="M0 15 Q15 3 30 15 T60 15 T90 15 T120 15 T150 15 T180 15 T210 15 T240 15 V30 H0Z"/></svg></div></div>
         <h1>Learning math is <span>fun!</span></h1>
         <p>Short practice, level up, and collect rewards with Meti.</p>
-        <div class="mq-role-label">Pilih jalur masuk</div>
         ${kid ? `<a class="mq-resume" href="#/belajar"><span class="av">${avHTML(kid.avatar)}</span><span class="grow">${esc(kid.name)}<small style="display:block;font-weight:700;color:#6a7f7a">Continue learning</small></span>›</a>` : ''}
         <div class="mq-cta">${kid
-    ? '<a class="mq-btn pulse" href="#/belajar"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M7 4.5v15a1 1 0 0 0 1.5.86l12.4-7.5a1 1 0 0 0 0-1.72L8.5 3.64A1 1 0 0 0 7 4.5z"/></svg>Keep learning</a><a class="mq-btn ghost" href="#/kode"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round" d="M3 7.5A1.5 1.5 0 0 1 4.5 6h15A1.5 1.5 0 0 1 21 7.5V10a2 2 0 0 0 0 4v2.5a1.5 1.5 0 0 1-1.5 1.5h-15A1.5 1.5 0 0 1 3 16.5V14a2 2 0 0 0 0-4z"/><path fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" d="M9.5 12.5l2 2 3.5-4"/></svg>Learning code</a>'
-    : '<a class="mq-btn pulse" href="#/siswa-baru"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M7 4.5v15a1 1 0 0 0 1.5.86l12.4-7.5a1 1 0 0 0 0-1.72L8.5 3.64A1 1 0 0 0 7 4.5z"/></svg>Start learning</a><a class="mq-btn ghost" href="#/kode"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round" d="M3 7.5A1.5 1.5 0 0 1 4.5 6h15A1.5 1.5 0 0 1 21 7.5V10a2 2 0 0 0 0 4v2.5a1.5 1.5 0 0 1-1.5 1.5h-15A1.5 1.5 0 0 1 3 16.5V14a2 2 0 0 0 0-4z"/><path fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" d="M9.5 12.5l2 2 3.5-4"/></svg>I already have a code</a>'}</div>
+    ? '<a class="mq-btn pulse" href="#/belajar"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M7 4.5v15a1 1 0 0 0 1.5.86l12.4-7.5a1 1 0 0 0 0-1.72L8.5 3.64A1 1 0 0 0 7 4.5z"/></svg>Keep learning</a><a class="mq-cta-link" href="#/kode"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round" d="M3 7.5A1.5 1.5 0 0 1 4.5 6h15A1.5 1.5 0 0 1 21 7.5V10a2 2 0 0 0 0 4v2.5a1.5 1.5 0 0 1-1.5 1.5h-15A1.5 1.5 0 0 1 3 16.5V14a2 2 0 0 0 0-4z"/><path fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" d="M9.5 12.5l2 2 3.5-4"/></svg>Learning code</a>'
+    : '<a class="mq-btn pulse" href="#/siswa-baru"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M7 4.5v15a1 1 0 0 0 1.5.86l12.4-7.5a1 1 0 0 0 0-1.72L8.5 3.64A1 1 0 0 0 7 4.5z"/></svg>Start learning</a><a class="mq-cta-link" href="#/kode"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round" d="M3 7.5A1.5 1.5 0 0 1 4.5 6h15A1.5 1.5 0 0 1 21 7.5V10a2 2 0 0 0 0 4v2.5a1.5 1.5 0 0 1-1.5 1.5h-15A1.5 1.5 0 0 1 3 16.5V14a2 2 0 0 0 0-4z"/><path fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" d="M9.5 12.5l2 2 3.5-4"/></svg>I already have a code</a>'}</div>
         ${kid ? '' : '<p class="mq-land-alt"><a class="mq-link" href="#/mulai/siswa">Try it first with sample data</a></p><p class="mq-land-alt gshow" hidden><button class="mq-link" data-act="gkids">🔑 Continue learning with a parent\'s Gmail<span class="chev" aria-hidden="true">›</span></button></p>'}
+        <div class="mq-role-label">Choose how to start</div>
         <div class="mq-role-links" aria-label="Masuk sebagai orang tua atau guru">
-          <a class="mq-role-card mq-role-parent" href="#/ortu"><span aria-hidden="true">👪</span><span class="grow"><b>Orang tua</b><small>Lihat laporan anak dengan kode dari guru</small></span><span aria-hidden="true">›</span></a>
-          <a class="mq-role-card mq-role-teacher" href="#/guru"><span aria-hidden="true">🎓</span><span class="grow"><b>Guru</b><small>Masuk atau buat akun guru gratis</small></span><span aria-hidden="true">›</span></a>
+          <a class="mq-role-card mq-role-parent" href="#/ortu"><span aria-hidden="true">👪</span><span class="grow"><b>Parent</b><small>See your child's report with a code from the teacher</small></span><span aria-hidden="true">›</span></a> <a class="mq-role-card mq-role-teacher" href="#/guru"><span aria-hidden="true">🎓</span><span class="grow"><b>Teacher</b><small>Sign in or create a free teacher account</small></span><span aria-hidden="true">›</span></a>
         </div>
-        ${installGuideHTML()}
       </section>
+      ${installGuideHTML()}
       <section class="mq-feat">
-        <div style="--bg:#e6fffa"><span class="em">${IC.target}</span>Soal pas dengan levelmu</div>
-        <div style="--bg:#fff3c4"><span class="em">${IC.film}</span>Pelajaran beranimasi</div>
-        <div style="--bg:#ffe3ec"><span class="em">${IC.gift}</span>Kumpulkan hadiah</div>
+        <div style="--bg:#e6fffa"><span class="em">${IC.target}</span>Questions that match your level</div>
+        <div style="--bg:#fff3c4"><span class="em">${IC.film}</span>Animated lessons</div>
+        <div style="--bg:#ffe3ec"><span class="em">${IC.gift}</span>Collect rewards</div>
       </section>
       <section class="mq-lgr"><h2>Math from Pre-K to high school</h2>${landGradesHTML()}</section>
       <section class="mq-stats" id="landstats" hidden></section>
       ${landTeachHTML()}
       <section class="mq-testi"><h2>What people say</h2>${marquee(TESTI.map(([who, role, text]) => `<figure><blockquote>${esc(text)}</blockquote><figcaption><b>${esc(who)}</b>${esc(role)}</figcaption></figure>`).join(''))}</section>
       ${landFaqHTML()}
-      <footer class="mq-lfoot"><nav aria-label="Tautan bantuan dan kebijakan"><a href="#/panduan/siswa">Bantuan</a><a href="#/ajukan/status">Cek status</a><a href="privasi.html">Privasi</a></nav><small>© 2026 Metiq · Belajar matematika jadi seru</small></footer>
+      <footer class="mq-lfoot"><nav aria-label="Tautan bantuan dan kebijakan"><a href="#/panduan/siswa">Help</a><a href="#/ajukan/status">Check status</a><a href="#/harga">Pricing</a><a href="privasi.html">Privacy</a></nav><small>© 2026 Metiq · Math made fun</small></footer>
     </div>`;
     loadLandingStats(); gReveal();
   }
@@ -960,7 +984,7 @@
 
   /* ---------- Latihan: satu soal per layar, pilih dulu lalu Periksa; benar, hampir benar, atau salah ---------- */
   let P = null;
-  const ROUND = 20; // questions per practice round
+  const ROUND = 20; // soal per putaran latihan
   const mmss = (ms) => { const s = Math.round(ms / 1000); return `${Math.floor(s / 60)}:${String(s % 60).padStart(2, '0')}`; };
   const lessonShell = (pct, quit, diag) => `<div class="mq-top"><button class="mq-ico" data-act="${quit}" aria-label="Log out">${IC.x}</button>
       <div class="mq-prog" id="mqprog" ${diag ? 'data-diag="1"' : ''}><i id="sbar" style="width:${pct}%"></i></div>
@@ -1163,7 +1187,7 @@
       } else if (requested === 'slide' && q.options.length > 1) {
         P.mode = 'slideChoice';
       } else if (requested === 'type' || requested === 'slide' || requested === 'draw') {
-        // Text answers also become typed input so nonnumeric questions do not stay multiple choice.
+        // Jawaban kata juga berubah menjadi isian agar soal nonangka tidak terjebak pilihan ganda.
         q.type = 'input'; delete q.options; P.mode = 'type';
       } else if (requested === 'drag') P.mode = 'dragChoice';
       else if (requested === 'hold') P.mode = 'hold';
@@ -1189,11 +1213,11 @@
   function practiceGiven() { return P.q.type === 'choice' ? P.q.options[P.sel] : P.mode === 'slide' ? String(P.sliderValue) : P.mode === 'digits' ? P.tileSlots.map((i) => P.tiles.find((t) => t.id === i).digit).join('') : P.mode === 'draw' ? String(P.drawCount) : P.input; }
   function renderDrawInput() {
     const root = document.getElementById('mqdraw'); if (!root) return;
-    root.innerHTML = `<p class="mq-interact-hint">Draw your answer by adding dots. Tap a dot to remove it.</p><div class="mq-drawboard" aria-label="Answer drawing area">${Array.from({ length: P.drawCount }, (_, i) => `<button class="mq-drawdot on" data-act="drawdot" data-i="${i}" aria-label="Remove dot ${i + 1}">●</button>`).join('')}</div><div class="mq-drawcount">Dots: <b>${P.drawCount}</b></div><div class="mq-drawtools"><button class="mq-drawadd" data-act="drawadd" ${P.drawCount >= 20 ? 'disabled' : ''}>＋ Add a dot</button><button class="mq-drawzero" data-act="drawzero">Start from zero</button></div>`;
+    root.innerHTML = `<p class="mq-interact-hint">Gambar jawaban dengan menambahkan titik. Ketuk titik untuk menghapus.</p><div class="mq-drawboard" aria-label="Area gambar jawaban">${Array.from({ length: P.drawCount }, (_, i) => `<button class="mq-drawdot on" data-act="drawdot" data-i="${i}" aria-label="Hapus titik ${i + 1}">●</button>`).join('')}</div><div class="mq-drawcount">Titik: <b>${P.drawCount}</b></div><div class="mq-drawtools"><button class="mq-drawadd" data-act="drawadd" ${P.drawCount >= 20 ? 'disabled' : ''}>＋ Tambah titik</button><button class="mq-drawzero" data-act="drawzero">Mulai dari nol</button></div>`;
   }
   function renderDigitInput() {
     const root = document.getElementById('mqdigits'); if (!root) return;
-    root.innerHTML = `<p class="mq-interact-hint">Arrange the digits from left to right. Tap a digit to place it.</p><div class="mq-dropslots">${P.tileSlots.map((id, i) => `<button class="mq-dropslot" data-act="tileslot" data-i="${i}" aria-label="Digit slot ${i + 1}">${id == null ? '·' : P.tiles.find((t) => t.id === id).digit}</button>`).join('')}</div><div class="mq-tilebank">${P.tiles.map((t) => `<button class="mq-tile ${P.tileSlots.includes(t.id) ? 'used' : ''}" draggable="${!P.tileSlots.includes(t.id)}" data-act="tile" data-i="${t.id}" ${P.tileSlots.includes(t.id) ? 'disabled' : ''}>${t.digit}</button>`).join('')}</div>`;
+    root.innerHTML = `<p class="mq-interact-hint">Susun angka dari kiri ke kanan. Ketuk angka untuk menaruhnya.</p><div class="mq-dropslots">${P.tileSlots.map((id, i) => `<button class="mq-dropslot" data-act="tileslot" data-i="${i}" aria-label="Tempat angka ${i + 1}">${id == null ? '·' : P.tiles.find((t) => t.id === id).digit}</button>`).join('')}</div><div class="mq-tilebank">${P.tiles.map((t) => `<button class="mq-tile ${P.tileSlots.includes(t.id) ? 'used' : ''}" draggable="${!P.tileSlots.includes(t.id)}" data-act="tile" data-i="${t.id}" ${P.tileSlots.includes(t.id) ? 'disabled' : ''}>${t.digit}</button>`).join('')}</div>`;
     root.querySelectorAll('.mq-tile:not(:disabled)').forEach((b) => b.addEventListener('dragstart', (e) => e.dataTransfer.setData('text/plain', b.dataset.i)));
     root.querySelectorAll('.mq-dropslot').forEach((b) => { b.addEventListener('dragover', (e) => e.preventDefault()); b.addEventListener('drop', (e) => { e.preventDefault(); const id = +e.dataTransfer.getData('text/plain'), i = +b.dataset.i; P.tileSlots = P.tileSlots.map((x) => x === id ? null : x); P.tileSlots[i] = id; renderDigitInput(); refreshCheck(); }); });
   }
@@ -1209,17 +1233,17 @@
     const canCoret = coretOn(P.sk) || /class="(stack|pgap)/.test(q.vis || '');
     closeCoret(true); { const cb = document.getElementById('mqcoret'); if (cb) cb.hidden = !canCoret; }
     const choice = q.type === 'choice', box = document.getElementById('pq');
-    const opts = choice && P.mode !== 'slideChoice' ? `<div class="mq-opts ${q.options.every((o) => strip(o).length <= 4) ? 'short' : ''} ${P.mode === 'hold' ? 'hold-mode' : ''} ${P.mode === 'dragChoice' ? 'drag-mode' : ''}">${q.options.map((o, i) => `<button class="mq-opt" data-act="choose" data-i="${i}" ${P.mode === 'dragChoice' ? 'draggable="true"' : ''}>${o}${P.mode === 'hold' ? '<i class="mq-holdfill"></i>' : ''}</button>`).join('')}</div>${P.mode === 'hold' ? '<p class="mq-interact-hint">Press and hold an answer, or select one and tap Check.</p>' : P.mode === 'dragChoice' ? `<div class="mq-dropchoice" data-dropchoice>${P.sel >= 0 ? q.options[P.sel] : 'Drop an answer here · or tap a choice'}</div>` : ''}` : P.mode === 'slideChoice'
-      ? `<div class="mq-sliderbox"><div class="mq-sliderread"><span>Slide to choose</span><b id="mqslideval">${q.options[0]}</b></div><input class="mq-slider" type="range" min="0" max="${q.options.length - 1}" step="1" value="0" aria-label="Slide to choose an answer"><div class="mq-sliderends"><span>${q.options[0]}</span><span>${q.options[q.options.length - 1]}</span></div></div>` : P.mode === 'slide'
-      ? `<div class="mq-sliderbox"><div class="mq-sliderread"><span>Choose the result</span><b id="mqslideval">${P.sliderValue}</b></div><input class="mq-slider" type="range" min="${P.sliderMin}" max="${P.sliderMax}" step="1" value="${P.sliderValue}" aria-label="Slide to choose the result"><div class="mq-sliderends"><span>${P.sliderMin}</span><span>${P.sliderMax}</span></div></div>`
+    const opts = choice && P.mode !== 'slideChoice' ? `<div class="mq-opts ${q.options.every((o) => strip(o).length <= 4) ? 'short' : ''} ${P.mode === 'hold' ? 'hold-mode' : ''} ${P.mode === 'dragChoice' ? 'drag-mode' : ''}">${q.options.map((o, i) => `<button class="mq-opt" data-act="choose" data-i="${i}" ${P.mode === 'dragChoice' ? 'draggable="true"' : ''}>${o}${P.mode === 'hold' ? '<i class="mq-holdfill"></i>' : ''}</button>`).join('')}</div>${P.mode === 'hold' ? '<p class="mq-interact-hint">Tekan dan tahan jawaban sebentar, atau pilih lalu tekan Periksa.</p>' : P.mode === 'dragChoice' ? `<div class="mq-dropchoice" data-dropchoice>${P.sel >= 0 ? q.options[P.sel] : 'Lepaskan jawaban di sini · atau ketuk pilihan'}</div>` : ''}` : P.mode === 'slideChoice'
+      ? `<div class="mq-sliderbox"><div class="mq-sliderread"><span>Geser untuk memilih</span><b id="mqslideval">${q.options[0]}</b></div><input class="mq-slider" type="range" min="0" max="${q.options.length - 1}" step="1" value="0" aria-label="Geser untuk memilih jawaban"><div class="mq-sliderends"><span>${q.options[0]}</span><span>${q.options[q.options.length - 1]}</span></div></div>` : P.mode === 'slide'
+      ? `<div class="mq-sliderbox"><div class="mq-sliderread"><span>Pilih hasilnya</span><b id="mqslideval">${P.sliderValue}</b></div><input class="mq-slider" type="range" min="${P.sliderMin}" max="${P.sliderMax}" step="1" value="${P.sliderValue}" aria-label="Geser untuk memilih hasil"><div class="mq-sliderends"><span>${P.sliderMin}</span><span>${P.sliderMax}</span></div></div>`
       : P.mode === 'digits' ? '<div id="mqdigits" class="mq-digits"></div>'
       : P.mode === 'draw' ? '<div id="mqdraw" class="mq-draw"></div>'
-      : `<div class="mq-ans">${q.unit ? `<span class="u">${q.unit}</span>` : ''}<input class="mq-disp mq-entry" id="indisp" type="text" inputmode="${practiceInteger(q.answer) === null ? 'text' : 'numeric'}" autocomplete="off" spellcheck="false" aria-label="Type your answer" value="${P.input}"></div>`;
-    box.innerHTML = `<h2 class="mq-title">${P.mode === 'choice' ? 'Choose an answer' : P.mode === 'slide' || P.mode === 'slideChoice' ? 'Slide to answer' : P.mode === 'digits' ? 'Arrange the digits' : P.mode === 'draw' ? 'Draw your answer' : P.mode === 'hold' ? 'Press and hold' : P.mode === 'dragChoice' ? 'Drag an answer' : 'Type your answer'}</h2>
-      ${P.diag && D && D.n === 0 ? '<p class="mq-hint">Tidak apa-apa kalau belum tahu. Tebak saja ya!</p>' : ''}
-      <div class="mq-say"><div id="mqm">${MQ.svg('normal', { size: choice ? 92 : 76, enter: false })}</div><div class="mq-bubble"><button class="mq-spk${q.audio ? ' aud' : ''}" data-act="say" aria-label="Dengarkan soal">${IC.spk}</button><span>${q.text}</span></div></div>
+      : `<div class="mq-ans">${q.unit ? `<span class="u">${q.unit}</span>` : ''}<input class="mq-disp mq-entry" id="indisp" type="text" inputmode="${practiceInteger(q.answer) === null ? 'text' : 'numeric'}" autocomplete="off" spellcheck="false" aria-label="Ketik jawaban" value="${P.input}"></div>`;
+    box.innerHTML = `<h2 class="mq-title">${P.mode === 'choice' ? 'Choose the answer' : P.mode === 'slide' || P.mode === 'slideChoice' ? 'Geser untuk menjawab' : P.mode === 'digits' ? 'Susun angka' : P.mode === 'draw' ? 'Gambar jawaban' : P.mode === 'hold' ? 'Tekan dan tahan' : P.mode === 'dragChoice' ? 'Seret jawaban' : 'Ketik jawaban'}</h2>
+      ${P.diag && D && D.n === 0 ? '<p class="mq-hint">It\'s okay if you don\'t know yet. Just take a guess!</p>' : ''}
+      <div class="mq-say"><div id="mqm">${MQ.svg('normal', { size: choice ? 92 : 76, enter: false })}</div><div class="mq-bubble"><button class="mq-spk${q.audio ? ' aud' : ''}" data-act="say" aria-label="Listen to the question">${IC.spk}</button><span>${q.text}</span></div></div>
       ${q.vis ? `<div class="mq-vis">${q.vis}</div>` : ''}
-      ${canCoret ? '<button class="mq-coretcta" data-act="coret">✏️ Kertas coret</button>' : ''}
+      ${canCoret ? '<button class="mq-coretcta" data-act="coret">✏️ Scratch paper</button>' : ''}
       ${opts}`;
     if (P.mode === 'digits') renderDigitInput();
     if (P.mode === 'draw') renderDrawInput();
@@ -3940,13 +3964,13 @@
     return s === '' || s === '-' ? NaN : Number(s);
   };
   const jFmt = (v) => (Math.round(v * 1e4) / 1e4).toLocaleString('en-US', { maximumFractionDigits: 4 });
-  const J_PHASES = { orientation: 'Orientation', conceptualization: 'Prediction', investigation: 'Investigation', conclusion: 'Conclusion', discussion: 'Explain' };
+  const J_PHASES = { orientation: 'Orientasi', conceptualization: 'Prediksi', investigation: 'Investigasi', conclusion: 'Kesimpulan', discussion: 'Jelaskan' };
   function jHintText(st) {
     const levels = st.hintLevels || (st.hint ? [st.hint] : []), idx = Math.min(Math.max(0, (JM.tries || 0) + ((JM.hints && JM.hints[JM.i]) || 0) - 1), Math.max(0, levels.length - 1));
     let tip = levels[idx] || st.hint || '';
     if (st.type === 'investigate' && JM.explore) {
-      const a = JM.explore.length * JM.explore.width, p = 2 * (JM.explore.length + JM.explore.width);
-      tip += ' Current design: area ' + a + ' m², perimeter ' + p + ' m.';
+      const c = st.config, a = JM.explore.length * JM.explore.width, p = 2 * (JM.explore.length + JM.explore.width);
+      tip += ' Saat ini: luas ' + a + ' m², keliling ' + p + ' m.';
     }
     return tip;
   }
@@ -4008,7 +4032,7 @@
     } else if (st.type === 'investigate') {
       const c = st.config, x = JM.explore || (JM.explore = { length: c.length, width: c.width });
       const area = x.length * x.width, perimeter = 2 * (x.length + x.width);
-      body.innerHTML = `<section class="jinvest"><label>Length <b><span data-jlength>${x.length}</span> m</b><input type="range" min="${c.min}" max="${c.max}" value="${x.length}" data-dim="length" aria-label="Garden length, meters"></label><label>Width <b><span data-jwidth>${x.width}</span> m</b><input type="range" min="${c.min}" max="${c.max}" value="${x.width}" data-dim="width" aria-label="Garden width, meters"></label><div class="jmetrics"><span>Garden area <b><span data-jarea>${area}</span> m²</b><small data-jarea-ok>${area >= c.minArea ? 'Area requirement met' : 'Need at least ' + c.minArea + ' m²'}</small></span><span>Fence length <b><span data-jperimeter>${perimeter}</span> m</b><small data-jperimeter-ok>${perimeter <= c.maxPerimeter ? 'Fence requirement met' : 'Maximum ' + c.maxPerimeter + ' m'}</small></span></div><p class="jexplore-status" data-jstatus>${area >= c.minArea && perimeter <= c.maxPerimeter ? 'This design meets both constraints.' : 'Change the dimensions and check both constraints.'}</p></section>`;
+      body.innerHTML = `<section class="jinvest"><label>Panjang <b><span data-jlength>${x.length}</span> m</b><input type="range" min="${c.min}" max="${c.max}" value="${x.length}" data-dim="length" aria-label="Panjang taman, meter"></label><label>Lebar <b><span data-jwidth>${x.width}</span> m</b><input type="range" min="${c.min}" max="${c.max}" value="${x.width}" data-dim="width" aria-label="Lebar taman, meter"></label><div class="jmetrics"><span>Luas taman <b><span data-jarea>${area}</span> m²</b><small data-jarea-ok>${area >= c.minArea ? 'Syarat luas terpenuhi' : 'Butuh minimal ' + c.minArea + ' m²'}</small></span><span>Panjang pagar <b><span data-jperimeter>${perimeter}</span> m</b><small data-jperimeter-ok>${perimeter <= c.maxPerimeter ? 'Syarat pagar terpenuhi' : 'Maksimal ' + c.maxPerimeter + ' m'}</small></span></div><p class="jexplore-status" data-jstatus>${area >= c.minArea && perimeter <= c.maxPerimeter ? 'Desain ini memenuhi kedua syarat.' : 'Ubah ukuran dan periksa kedua syarat.'}</p></section>`;
       ready = true;
     } else if (st.type === 'drag') {
       const placed = new Set(Object.values(JM.place).flat());
@@ -4035,9 +4059,9 @@
       const c = st.config, a = JM.explore.length * JM.explore.width, per = 2 * (JM.explore.length + JM.explore.width), okA = a >= c.minArea, okP = per <= c.maxPerimeter;
       body.querySelector('[data-jlength]').textContent = JM.explore.length; body.querySelector('[data-jwidth]').textContent = JM.explore.width;
       body.querySelector('[data-jarea]').textContent = a; body.querySelector('[data-jperimeter]').textContent = per;
-      body.querySelector('[data-jarea-ok]').textContent = okA ? 'Area requirement met' : 'Need at least ' + c.minArea + ' m²';
-      body.querySelector('[data-jperimeter-ok]').textContent = okP ? 'Fence requirement met' : 'Maximum ' + c.maxPerimeter + ' m';
-      body.querySelector('[data-jstatus]').textContent = okA && okP ? 'This design meets both constraints.' : 'Change the dimensions and check both constraints.';
+      body.querySelector('[data-jarea-ok]').textContent = okA ? 'Syarat luas terpenuhi' : 'Butuh minimal ' + c.minArea + ' m²';
+      body.querySelector('[data-jperimeter-ok]').textContent = okP ? 'Syarat pagar terpenuhi' : 'Maksimal ' + c.maxPerimeter + ' m';
+      body.querySelector('[data-jstatus]').textContent = okA && okP ? 'Desain ini memenuhi kedua syarat.' : 'Ubah ukuran dan periksa kedua syarat.';
       JM.events.push({ length: JM.explore.length, width: JM.explore.width, area: a, perimeter: per }); if (JM.events.length > 100) JM.events.shift();
     }));
     { const d2 = document.getElementById('indisp2'); if (d2) d2.textContent = JM.input || '–'; }
@@ -4050,7 +4074,7 @@
     if (st.mode === 'order') return (JM.place.seq || []).join() === st.answer.join();
     return st.items.every((it) => (JM.place[it.bin] || []).includes(it.id));
   }
-  const jAnswerText = (st) => (st.type === 'number' ? `${jFmt(st.answer)}${st.unit ? ' ' + st.unit : ''}` : st.type === 'choice' ? st.answer : st.type === 'investigate' ? `${JM.explore.length} m × ${JM.explore.width} m (area ${JM.explore.length * JM.explore.width} m², perimeter ${2 * (JM.explore.length + JM.explore.width)} m)` : st.mode === 'order' ? st.answer.map((id) => st.items.find((x) => x.id === id).html).join(' ') : st.bins.map((b) => `${b.label}: ${st.items.filter((x) => x.bin === b.id).map((x) => x.html).join(' ')}`).join(' · '));
+  const jAnswerText = (st) => (st.type === 'number' ? `${jFmt(st.answer)}${st.unit ? ' ' + st.unit : ''}` : st.type === 'choice' ? st.answer : st.type === 'investigate' ? `${JM.explore.length} m × ${JM.explore.width} m (luas ${JM.explore.length * JM.explore.width} m², keliling ${2 * (JM.explore.length + JM.explore.width)} m)` : st.mode === 'order' ? st.answer.map((id) => st.items.find((x) => x.id === id).html).join(' ') : st.bins.map((b) => `${b.label}: ${st.items.filter((x) => x.bin === b.id).map((x) => x.html).join(' ')}`).join(' · '));
   function jCheck() {
     const st = JM.m.steps[JM.i], ok = jCorrect(st), fb = document.getElementById('fb'), m = document.getElementById('mqm');
     // Umpan balik butuh ruang; kertas coret disimpan dengan isinya dan kembali saat "Coba lagi"
@@ -4100,10 +4124,10 @@
     const others = J.MISSIONS.filter((x) => x.level === m.level && x.profession !== m.profession && !missionDone(kid, x));
     const nextM = others[0] || J.MISSIONS.find((x) => x.level === m.level && x.id !== m.id);
     document.getElementById('pq').innerHTML = `<div class="jresult" style="--c:${p.color}"><div class="jmedal" aria-hidden="true"><span>${m.art}</span></div>${MQ.svg(stars >= 2 ? 'cheer' : 'happy', { size: 110 })}<p class="jbadge">A day as a <b>${esc(p.name)}</b></p>
-        <div class="mq-gstars">${[0, 1, 2].map((i) => gStar(i < stars)).join('')}</div><h1>Mission complete!</h1><p class="jwrap">${esc(m.wrapUp)}</p>${m.inquiry ? `<section class="jcard jscore"><h2>🔎 Evidence of understanding</h2><p>Mission completed: <b>${stars} stars</b></p><p>Independent evidence from prediction, investigation, and explanation: <b>${understanding}%</b></p></section>` : ''}
+        <div class="mq-gstars">${[0, 1, 2].map((i) => gStar(i < stars)).join('')}</div><h1>Mission complete!</h1><p class="jwrap">${esc(m.wrapUp)}</p>${m.inquiry ? `<section class="jcard jscore"><h2>🔎 Bukti pemahaman</h2><p>Misi selesai: <b>${stars} bintang</b></p><p>Bukti mandiri dari prediksi, investigasi, dan penjelasan: <b>${understanding}%</b></p></section>` : ''}
         <section class="jcard"><h2>✅ Answers and explanations</h2><ol>${JM.log.map((x) => `<li><small>${esc(x.q)}</small><b>${x.a}</b> ${x.first ? '⭐' : ''}<p>${esc(x.ex)}</p></li>`).join('')}</ol></section>
         <section class="jcard"><h2>🧮 The math you used</h2><div class="jtopics">${m.units.map(unitLink).join('')}</div></section>
-        <section class="jcard"><h2>🚀 What's next?</h2><p>At higher levels, ${esc(p.name.toLowerCase())} uses: <b>${m.nextMath.map(esc).join(', ')}</b>.</p>
+        <section class="jcard"><h2>🚀 What's next?</h2><p>Di jenjang yang lebih tinggi, ${esc(p.name.toLowerCase())} memakai: <b>${m.nextMath.map(esc).join(', ')}</b>.</p>
           ${higher.length ? `<div class="jmissions">${higher.map((x) => `<a class="jmis" href="#/misi/${x.id}" style="--c:${p.color}"><span class="lv">${(J.BANDS.find((b) => b.id === x.level) || {}).name}</span><span class="grow"><b>${esc(x.title)}</b></span><span class="go">›</span></a>`).join('')}</div>` : ''}</section></div>`;
     const fb = document.getElementById('fb'); fb.className = 'mq-foot';
     fb.innerHTML = `<div class="mq-foot-in jfoot">${nextM ? `<a class="mq-btn" href="#/misi/${nextM.id}">Another mission: ${esc(J.prof(nextM.profession).name)}</a>` : ''}<a class="mq-btn ghost" href="#/profesi/${p.id}">Back to ${esc(p.name)}</a></div>`;
@@ -4447,7 +4471,7 @@
     const seq = ++routeSeq;
     S.setMode(cloudOn());
     if (session.get().demo) tlog('view', { p: a === 'guru' ? 'guru/' + (b || '') : a || 'beranda', ...(a === 'latihan' || a === 'main' || a === 'pelajaran' ? { s: b } : {}) });
-    const needsData = a === 'kelas' || a === 'sesi' || a === 'belajar' || a === 'asesmen' || a === 'permainan' || a === 'main' || a === 'hadiah' || a === 'laporanku' || a === 'latihan' || (a === 'ortu' && (b === 'laporan' || b === 'anak')) || (a === 'guru' && b && b !== 'masuk' && b !== 'daftar') || a === 'avatar' || a === 'notifikasi' || a === 'tugas' || a === 'aku' || a === 'ujian' || a === 'profesi' || a === 'misi' || (a === 'harga' && session.get().role === 'ortu' && session.get().ptoken);
+    const needsData = a === 'kelas' || a === 'sesi' || a === 'belajar' || a === 'asesmen' || a === 'permainan' || a === 'main' || a === 'hadiah' || a === 'laporanku' || a === 'latihan' || (a === 'ortu' && (b === 'laporan' || b === 'anak')) || (a === 'guru' && b && b !== 'masuk' && b !== 'daftar') || a === 'avatar' || a === 'notifikasi' || a === 'tugas' || a === 'aku' || a === 'ujian' || a === 'profesi' || a === 'misi' || (a === 'harga' && session.get().role === 'ortu' && session.get().ptoken) || (!a && session.get().role === 'ortu' && !session.get().demo && !!(session.get().ptoken || session.get().pcode));
     if (needsData && !(await ensure())) return;
     if (seq !== routeSeq) return;
     // Anak tanpa kelas: Ayah/Bunda masuk dengan Gmail sekali di HP ini sebelum lanjut belajar
@@ -4500,6 +4524,8 @@
 
   /* ---------- Interaksi ---------- */
   document.addEventListener('click', (e) => {
+    const kp = document.getElementById('kidpop');
+    if (kp && !kp.hidden && !e.target.closest('.mq-kidwrap')) kp.hidden = true;
     const el = e.target.closest('[data-act]');
     const row = e.target.closest('[data-href]');
     if (!el && row && !e.target.closest('a')) return go(row.dataset.href);
@@ -4688,7 +4714,15 @@
     else if (act === 'tdays') { ss.set('tdays', +el.dataset.d); return route(); }
     else if (act === 'famset') famSet();
     else if (act === 'famdel') famDel(el.dataset.id);
-    else if (act === 'askid') {
+    else if (act === 'kidmenu') {
+      const pop = document.getElementById('kidpop');
+      if (pop) { pop.hidden = !pop.hidden; el.setAttribute('aria-expanded', String(!pop.hidden)); }
+    } else if (act === 'pkid') {
+      const ses = session.get();
+      session.set(Object.assign({}, ses, { kid: el.dataset.id }));
+      const pop = document.getElementById('kidpop'); if (pop) pop.hidden = true;
+      viewHome();
+    } else if (act === 'askid') {
       const ses = session.get(), k = S.student(el.dataset.id), c = k && S.cls(k.classId);
       if (!k || !c) return;
       session.set({ role: 'siswa', id: k.id, code: c.code, demo: ses.demo || undefined, back: ses.demo ? { role: 'ortu', id: ses.id, kids: ses.kids, demo: true } : { role: 'ortu', ptoken: ses.ptoken, pid: ses.pid } });
