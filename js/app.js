@@ -1128,6 +1128,13 @@
       pen = t.dataset.c; setCur(); pad.querySelectorAll('[data-c]').forEach((x) => x.classList.toggle('on', x === t));
     });
   }
+  /* Anti-ulang: soal yang sama tidak muncul dua kali dalam satu putaran, dan 24 soal terakhir
+     per siswa + keterampilan diingat supaya sesi berikutnya tidak langsung mengulang. */
+  const QHIST_N = 24, qHash = (s) => { let h = 0; for (let i = 0; i < s.length; i++) h = (h * 31 + s.charCodeAt(i)) | 0; return h.toString(36); };
+  const qKey = (q) => qHash(strip(String(q.text || '') + '|' + String(q.vis || '')) + '|' + strip(String(q.answer == null ? '' : q.answer)));
+  const qHistKey = (sid, skill) => 'metiq_qh_' + sid + '_' + skill;
+  function qHistGet(sid, skill) { try { return new Set(JSON.parse(localStorage.getItem(qHistKey(sid, skill)) || '[]')); } catch (e) { return new Set(); } }
+  function qHistPush(sid, skill, h) { try { const k = qHistKey(sid, skill), a = JSON.parse(localStorage.getItem(k) || '[]'); a.push(h); while (a.length > QHIST_N) a.shift(); localStorage.setItem(k, JSON.stringify(a)); } catch (e) {} }
   function viewPractice(id, again) {
     const ses = session.get(); const st = S.student(ses.id);
     if (ses.role !== 'siswa' || !st) return go('#/siswa');
@@ -1137,7 +1144,7 @@
     const p = S.progress(st.id, id);
     let daily = null; try { daily = JSON.parse(sessionStorage.getItem('metiq_daily_run') || 'null'); } catch (e) {}
     const dailyRun = !!(daily && daily.sid === st.id && daily.skill === id && daily.day === isoDay(Date.now()));
-    P = { sid: st.id, sk, rid: 'r' + Date.now().toString(36) + Math.random().toString(36).slice(2, 6), score: p.score, score0: p.score, count: 0, correct: 0, combo: 0, start: Date.now(), msSum: 0, q: null, input: '', sel: -1, locked: false, daily: dailyRun, formatQueue: sk.grade === 1 ? mixedPracticeFormats() : null };
+    P = { sid: st.id, sk, rid: 'r' + Date.now().toString(36) + Math.random().toString(36).slice(2, 6), score: p.score, score0: p.score, count: 0, correct: 0, combo: 0, start: Date.now(), msSum: 0, q: null, input: '', sel: -1, locked: false, daily: dailyRun, formatQueue: mixedPracticeFormats() };
     if (P.score >= 100 && !again && !P.daily) return renderMastered(true);
     app.innerHTML = lessonShell(0, 'quit', false);
     nextQ();
@@ -1166,9 +1173,11 @@
   }
   function setPracticeFormat(q) {
     q = Object.assign({}, q);
-    const requested = !P.test && !P.diag && P.formatQueue ? P.formatQueue[P.count % P.formatQueue.length] : (q.type === 'choice' ? 'choice' : 'type');
     const answerNum = practiceInteger(q.answer);
     const optionNums = q.type === 'choice' && Array.isArray(q.options) && q.options.every((x) => practiceInteger(x) !== null);
+    // Semua kelas memakai campuran cara menjawab; soal dengan jawaban bukan angka tetap
+    // memakai bentuk aslinya supaya tidak memaksa mengetik kata.
+    const requested = !P.test && !P.diag && P.formatQueue && answerNum !== null ? P.formatQueue[P.count % P.formatQueue.length] : (q.type === 'choice' ? 'choice' : 'type');
     P.mode = requested;
     P.sliderValue = null; P.tilePick = null; P.tileSlots = []; P.tiles = []; P.drawCount = 0; P.drawTouched = false;
     if (q.type === 'input' && answerNum !== null) {
@@ -1242,7 +1251,13 @@
     let q, guard = 0;
     // latihan fakta berpola (urut, acak, bentuk lain); asesmen dan ujian bab tetap acak
     if (!P.test && !P.diag && window.METIQ_POLA && window.METIQ_POLA.has(P.sk.id)) q = window.METIQ_POLA.next(P.sid, P.sk.id);
-    else do { q = P.sk.gen(); } while (P.q && strip(q.text + (q.vis || '')) === strip(P.q.text + (P.q.vis || '')) && guard++ < 5);
+    else {
+      if (!P.seen) P.seen = new Set();
+      const hist = qHistGet(P.sid, P.sk.id);
+      let h;
+      do { q = P.sk.gen(); h = qKey(q); } while ((P.seen.has(h) || hist.has(h)) && guard++ < 12);
+      P.seen.add(h); qHistPush(P.sid, P.sk.id, h);
+    }
     q = setPracticeFormat(q);
     P.q = q; P.input = ''; P.sel = -1; P.locked = false; P.qStart = Date.now();
     const canCoret = coretOn(P.sk) || /class="(stack|pgap)/.test(q.vis || '');
