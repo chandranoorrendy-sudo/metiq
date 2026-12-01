@@ -119,10 +119,10 @@ Catatan: tidak ada iklan, tidak ada pelacakan lintas aplikasi, tidak ada lokasi,
 | Aset | Ukuran | Status |
 |---|---|---|
 | Ikon aplikasi | 512×512 PNG 32-bit | `icons/icon-512.png` (siap) |
-| Feature graphic | 1024×500 PNG/JPEG | `TODO` |
-| Screenshot ponsel | 1080×1920, minimal 2 | `docs/play-store/screenshots/` |
-| Screenshot tablet 7" | 1200×1920 (disarankan) | `TODO` |
-| Screenshot tablet 10" | 1600×2560 (disarankan) | `TODO` |
+| Feature graphic | 1024×500 PNG/JPEG | `docs/play-store/feature-graphic.png` (siap) |
+| Screenshot ponsel | 1080×1920, minimal 2 | `docs/play-store/screenshots/` (4) |
+| Screenshot tablet 7" | 1200×1920 | `docs/play-store/screenshots-7in/` (4) |
+| Screenshot tablet 10" | 1600×2560 | `docs/play-store/screenshots-10in/` (4) |
 
 ## TWA / Bubblewrap
 

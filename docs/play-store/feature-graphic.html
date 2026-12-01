@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<base href="/">
+<title>Metiq — Feature Graphic</title>
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@700;800;900&display=swap" rel="stylesheet">
+<style>
+  * { box-sizing: border-box; }
+  html, body { margin: 0; width: 1024px; height: 500px; overflow: hidden; }
+  body { font-family: Nunito, system-ui, -apple-system, "Segoe UI", sans-serif; }
+  #fg { position: relative; width: 1024px; height: 500px; overflow: hidden; background: linear-gradient(135deg, #35e0bd 0%, #7ef0d6 46%, #e9fff9 100%); }
+  #fg::before { content: ''; position: absolute; width: 520px; height: 520px; border-radius: 50%; left: -170px; top: -120px; background: rgba(255,255,255,.28); }
+  #fg::after { content: ''; position: absolute; width: 360px; height: 360px; border-radius: 50%; right: -90px; bottom: -140px; background: rgba(4,56,46,.07); }
+  .sym { position: absolute; display: grid; place-items: center; width: 56px; height: 56px; border-radius: 18px; color: #fff; font-weight: 900; font-size: 2rem; box-shadow: 0 6px 0 rgba(4,56,46,.16); }
+  .sym.a { left: 46px; top: 44px; background: #ff8a65; }
+  .sym.b { left: 372px; top: 26px; background: #5fa8ff; }
+  .sym.c { left: 20px; top: 250px; background: #ffc800; color: #5a3d00; }
+  .sym.d { left: 398px; top: 300px; background: #b88cff; }
+  .stage { position: absolute; left: 0; top: 0; width: 470px; height: 500px; }
+  .m { position: absolute; }
+  .m-meti { left: 92px; top: 116px; }
+  .m-tito { left: 322px; top: 92px; }
+  .m-nahla { left: 26px; top: 96px; }
+  .m-lumo { left: 286px; top: 296px; }
+  .right { position: absolute; left: 486px; top: 0; width: 512px; height: 500px; padding: 54px 44px 0 0; color: #04382e; }
+  .brand { display: flex; align-items: center; gap: 12px; font-size: 1.5rem; font-weight: 900; letter-spacing: -.02em; }
+  .brand i { display: grid; place-items: center; width: 42px; height: 42px; border-radius: 12px; background: #04382e; color: #8debd2; font-style: normal; font-weight: 900; }
+  .brand small { padding: 3px 9px; border-radius: 99px; background: rgba(255,255,255,.75); color: #0b6b59; font-size: .62rem; letter-spacing: .06em; }
+  h1 { margin: 26px 0 12px; font-size: 3.05rem; line-height: 1.03; letter-spacing: -.035em; font-weight: 900; }
+  h1 span { color: #0b7a66; }
+  p.lead { margin: 0 0 22px; font-size: 1.18rem; font-weight: 800; color: #29544b; }
+  .chips { display: flex; flex-wrap: wrap; gap: 9px; }
+  .chips span { padding: 9px 15px; border-radius: 999px; background: #fff; color: #0b5a4b; font-weight: 900; font-size: .92rem; box-shadow: 0 3px 0 rgba(4,56,46,.14); }
+  .chips span.hot { background: #04382e; color: #8debd2; box-shadow: 0 3px 0 #02241d; }
+</style>
+</head>
+<body>
+<div id="fg">
+  <span class="sym a">+</span><span class="sym b">×</span><span class="sym c">=</span><span class="sym d">7</span>
+  <div class="stage" id="stage"></div>
+  <div class="right">
+    <div class="brand"><i>M</i>Metiq<small>BETA</small></div>
+    <h1>Belajar matematika jadi <span>seru!</span></h1>
+    <p class="lead">TK–SMA · Kurikulum Merdeka · Laporan guru &amp; orang tua</p>
+    <div class="chips"><span>Latihan adaptif</span><span>Dasbor guru</span><span class="hot">Mulai Rp9.999/pekan</span></div>
+  </div>
+</div>
+<script src="/js/mascot.js"></script>
+<script src="/js/mascot-friends.js"></script>
+<script>
+  (function () {
+    var M = window.METIQ_MASCOT;
+    var stage = document.getElementById('stage');
+    var items = [
+      ['m-meti', M.svg('hello', { size: 230 })],
+      ['m-tito', M.svg('happy', { size: 104, who: 'tito', enter: false })],
+      ['m-nahla', M.svg('cheer', { size: 96, who: 'nahla', enter: false })],
+      ['m-lumo', M.svg('happy', { size: 100, who: 'lumo', enter: false })]
+    ];
+    items.forEach(function (x) {
+      var d = document.createElement('div');
+      d.className = 'm ' + x[0];
+      d.innerHTML = x[1];
+      stage.appendChild(d);
+    });
+    document.body.dataset.ready = '1';
+  })();
+</script>
+</body>
+</html>
