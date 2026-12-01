@@ -833,7 +833,7 @@
       app.innerHTML = mqPage(`${top('Preferensi', '#/pengaturan')}
         <section class="mq-card"><h3>🎯 Target belajar tiap hari</h3><div class="mq-goalchips">${[[5, 'Santai'], [10, 'Biasa'], [15, 'Serius'], [20, 'Hebat']].map(([m, l]) => `<button class="${m === goal ? 'on' : ''}" data-act="goal" data-m="${m}">${m} mnt<small>${l}</small></button>`).join('')}</div></section>
         <div class="mq-list"><button data-act="soundtoggle"><span class="em">${window.SFX.enabled() ? '🔔' : '🔕'}</span><span class="t">${window.SFX.enabled() ? 'Efek suara menyala' : 'Efek suara mati'}</span></button>
-          <button data-act="musictoggle"><span class="em">${window.MUSIC.enabled() ? '🎵' : '🔇'}</span><span class="t">${window.MUSIC.label(window.MUSIC.enabled())}</span></button>
+          <button data-act="musictoggle" aria-pressed="${window.MUSIC.enabled()}"><span class="em">${window.MUSIC.enabled() ? '🎵' : '🔇'}</span><span class="t">${window.MUSIC.label(window.MUSIC.enabled())}</span></button>
           <a href="#/avatar/saya"><span class="em">🖼️</span>Ganti gambar profil<span class="go">›</span></a></div>`, 'aku');
       return;
     }
@@ -1237,6 +1237,7 @@
     root.querySelectorAll('.mq-dropslot').forEach((b) => { b.addEventListener('dragover', (e) => e.preventDefault()); b.addEventListener('drop', (e) => { e.preventDefault(); const id = +e.dataTransfer.getData('text/plain'), i = +b.dataset.i; P.tileSlots = P.tileSlots.map((x) => x === id ? null : x); P.tileSlots[i] = id; renderDigitInput(); refreshCheck(); }); });
   }
   function nextQ() {
+    if ('speechSynthesis' in window) speechSynthesis.cancel();
     if (P.test) { if (P.count >= TEST_N) return renderChest(); P.sk = SKILLS[P.test.queue[P.count]]; }
     else if (!P.diag && P.count >= ROUND) return renderRound();
     let q, guard = 0;
@@ -1260,9 +1261,10 @@
       : P.mode === 'digits' ? '<div id="mqdigits" class="mq-digits"></div>'
       : P.mode === 'draw' ? '<div id="mqdraw" class="mq-draw"></div>'
       : `<div class="mq-ans">${q.unit ? `<span class="u">${q.unit}</span>` : ''}<input class="mq-disp mq-entry" id="indisp" type="text" inputmode="${practiceInteger(q.answer) === null ? 'text' : 'numeric'}" autocomplete="off" spellcheck="false" aria-label="Ketik jawaban" value="${P.input}"></div>`;
+    const buddy = unitBuddy(UNITS.find((u) => u.id === P.sk.unit)) || 'meti';
     box.innerHTML = `<h2 class="mq-title">${P.mode === 'choice' ? 'Pilih jawaban' : P.mode === 'slide' || P.mode === 'slideChoice' ? 'Geser untuk menjawab' : P.mode === 'digits' ? 'Susun angka' : P.mode === 'draw' ? 'Gambar jawaban' : P.mode === 'hold' ? 'Tekan dan tahan' : P.mode === 'dragChoice' ? 'Seret jawaban' : 'Ketik jawaban'}</h2>
       ${P.diag && D && D.n === 0 ? '<p class="mq-hint">Tidak apa-apa kalau belum tahu. Tebak saja ya!</p>' : ''}
-      <div class="mq-say"><div id="mqm">${MQ.svg('normal', { size: choice ? 92 : 76, enter: false })}</div><div class="mq-bubble"><button class="mq-spk${q.audio ? ' aud' : ''}" data-act="say" aria-label="Dengarkan soal">${IC.spk}</button><span>${q.text}</span></div></div>
+      <div class="mq-say"><div id="mqm"${buddy === 'lumo' ? ' class="mq-water-stage"' : ''}>${MQ.svg('ask', { size: choice ? 92 : 76, who: buddy === 'meti' ? undefined : buddy, motion: 'question' })}</div><div class="mq-bubble"><button class="mq-spk${q.audio ? ' aud' : ''}" data-act="say" aria-label="Dengarkan soal">${IC.spk}</button><span>${q.text}</span></div></div>
       ${q.vis ? `<div class="mq-vis">${q.vis}</div>` : ''}
       ${canCoret ? '<button class="mq-coretcta" data-act="coret">✏️ Kertas coret</button>' : ''}
       ${opts}`;
@@ -1332,7 +1334,12 @@
     document.getElementById('mqcombo').textContent = P.combo >= 3 ? `BERUNTUN ×${P.combo}` : '';
     document.querySelectorAll('.mq-opt').forEach((b) => { const v = q.options[+b.dataset.i]; b.classList.remove('sel'); if (v === q.answer) b.classList.add('right'); else if (v === given) b.classList.add('wrong'); b.disabled = true; });
     document.querySelectorAll('.mq-key').forEach((b) => { b.disabled = true; });
-    const m = document.getElementById('mqm'); m.innerHTML = MQ.svg(ok ? 'happy' : 'oops', { size: 92, enter: false }); m.firstChild.classList.add('mq-react');
+    const m = document.getElementById('mqm');
+    const buddy = unitBuddy(UNITS.find((u) => u.id === P.sk.unit)) || 'meti';
+    m.innerHTML = MQ.svg(ok ? 'cheer' : 'think', { size: 92, who: buddy === 'meti' ? undefined : buddy, motion: ok ? 'correct' : 'try-again' });
+    const reply = document.querySelector('.mq-bubble');
+    const buddyLine = ok ? ['Hebat! Kamu berhasil!', 'Yuk, lanjut ke tantangan berikutnya!', 'Wah, makin jago!'][P.count % 3] : 'Tidak apa-apa, kita coba lagi bersama!';
+    if (reply) { const spk = reply.querySelector('.mq-spk'); if (spk) spk.remove(); reply.innerHTML = `<span class="mq-buddy-line" role="status">${buddyLine}</span>`; }
     const finished = ok ? myAsg.filter(asgDone) : [];
     if (!adabOn() && prizeBoard(P.sid, P.sk.grade).open > pzBefore) setTimeout(() => toast('🧩 Dapat keping puzzle baru!'), 1200);
     finished.forEach((a) => markDone(a.id, P.sid, 'siswa'));
@@ -1359,7 +1366,9 @@
     pq.style.paddingBottom = fb.offsetHeight + 24 + 'px';
     window.scrollTo({ top: 0, behavior: 'smooth' });
     // Cerita TK: pujian saat benar, penjelasan dibacakan saat belum tepat
-    if (q.audio) playClips(ok ? [q.audioOk] : q.audioExplain, ok ? 450 : 700);
+    const feedbackAudio = ok ? q.audioOk : q.audioExplain;
+    if (feedbackAudio) playClips([feedbackAudio], ok ? 450 : 700);
+    else if (MQ.sayText) MQ.sayText(buddy, buddyLine);
   }
   /* ---------- Bintang, ujian bab (peti harta karun), dan logo bab ---------- */
   // Aturan bintang (dasar hadiah nyata, jadi dibuat sulit "dikebut"):
@@ -4650,9 +4659,9 @@ Ketik nama untuk konfirmasi: ${x.name}`);
       if (!had) { slot.innerHTML = nodePop(el.dataset.id, +el.dataset.x); slot.scrollIntoView({ behavior: 'smooth', block: 'nearest' }); }
       return;
     }
-    if (act === 'musictoggle') { const on = window.MUSIC.toggle(); el.querySelector('.em').textContent = on ? '🎵' : '🔇'; el.querySelector('.t').textContent = window.MUSIC.label(on); return; }
     if (act === 'goal') { ls.set('metiq_goal_' + session.get().id, +el.dataset.m); return route(); }
     if (act === 'soundtoggle') { const on = window.SFX.toggle(); el.querySelector('.em').textContent = on ? 'ðŸ””' : 'ðŸ”•'; el.querySelector('.t').textContent = on ? 'Suara menyala' : 'Suara mati'; return; }
+    if (act === 'musictoggle') { const on = window.MUSIC.toggle(); el.setAttribute('aria-pressed', on); el.querySelector('.em').textContent = on ? '🎵' : '🔇'; el.querySelector('.t').textContent = window.MUSIC.label(on); return; }
     // Mengulang asesmen awal atau membuka asesmen akhir: khusus admin (peneliti) agar data pretest terjaga
     const adminDo = (msg, work) => { if (!isResearchNow()) return toast('Khusus super admin'); el.disabled = true; return work().then(() => { toast(msg); route(); }).catch((e) => { el.disabled = false; toast(e.status ? esc(e.message) : 'Tidak bisa terhubung ke server'); }); };
     if (act === 'diagreset') {

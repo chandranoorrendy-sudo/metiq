@@ -115,7 +115,7 @@
   // enter: false = tanpa animasi muncul (dipakai saat maskot diganti pose di tengah soal)
   function svg(pose = 'normal', o = {}) {
     const p = POSES[pose] || POSES.normal, size = o.size || 140, enter = o.enter !== false, f = pick(o.who);
-    const cls = `mq-mascot mq-illustrated mq-p-${pose}${f ? ' mq-who-' + f.id : ''}${enter ? ' mq-enter' : ''}${o.float ? ' mq-float' : ''}${o.cls ? ' ' + o.cls : ''}`;
+    const cls = `mq-mascot mq-illustrated mq-p-${pose}${f ? ' mq-who-' + f.id : ''}${enter ? ' mq-enter' : ''}${o.float ? ' mq-float' : ''}${o.motion ? ' mq-motion-' + (f ? f.id : 'meti') + '-' + o.motion : ''}${o.cls ? ' ' + o.cls : ''}`;
     const id = f ? f.id : 'meti', label = f ? f.label : 'Meti si gurita';
     const voiceAttrs = `data-mq-voice="${id}" role="button" tabindex="0" aria-label="Dengarkan suara ${f ? f.name : 'Meti'}" title="Ketuk untuk mendengar suara ${f ? f.name : 'Meti'}"`;
     if (o.art !== false) return `<svg class="${cls}" ${voiceAttrs} viewBox="0 0 200 200" width="${size}" height="${size}">${art(id, 0, 0, 200)}${enter ? (f && f.effects === 'bubbles' ? BUBBLES : SPARKLES) : ''}</svg>`;
@@ -138,14 +138,14 @@
     tito: { line: 'Halo! Aku Tito. Yuk, berhitung dan selesaikan tantangan bersama!', gender: 'male', pitch: 1.2 },
     lumo: { line: 'Hai, aku Lumo! Ayo jelajahi angka, waktu, dan bentuk bersama!', gender: 'male', pitch: 1.18 },
   };
-  function say(id, retrying) {
+  function say(id, retrying, line) {
     const cfg = VOICE_LINES[id] || VOICE_LINES.meti;
     if (!('speechSynthesis' in window) || typeof SpeechSynthesisUtterance === 'undefined') return;
     const synth = window.speechSynthesis;
     const voices = synth.getVoices().filter((v) => v.lang && /^id([-_]|$)/i.test(v.lang));
     if (!voices.length && !retrying && synth.addEventListener) {
       let finished = false;
-      const retry = () => { if (finished) return; finished = true; clearTimeout(timer); synth.removeEventListener('voiceschanged', retry); say(id, true); };
+      const retry = () => { if (finished) return; finished = true; clearTimeout(timer); synth.removeEventListener('voiceschanged', retry); say(id, true, line); };
       const timer = setTimeout(retry, 900);
       synth.addEventListener('voiceschanged', retry, { once: true });
       return;
@@ -156,7 +156,7 @@
     const voice = voices.find((v) => match.test(v.name)) || voices[0];
     if (!voice) return;
     synth.cancel();
-    const utterance = new SpeechSynthesisUtterance(cfg.line);
+    const utterance = new SpeechSynthesisUtterance(line || cfg.line);
     utterance.lang = voice.lang || 'id-ID'; utterance.voice = voice;
     utterance.rate = 1.04; utterance.pitch = Math.max(cfg.pitch, 1.48);
     synth.speak(utterance);
@@ -175,5 +175,5 @@
     const icon = mascotFromTarget(event.target);
     if (icon) { event.preventDefault(); say(icon.dataset.mqVoice); }
   });
-  window.METIQ_MASCOT = { name: 'Meti', svg, face, poses: Object.keys(POSES), friends: [], register, who: (id) => (id ? FRIENDS[id] || null : META), KIT };
+  window.METIQ_MASCOT = { name: 'Meti', svg, face, poses: Object.keys(POSES), friends: [], register, sayText: (id, line) => say(id, false, line), who: (id) => (id ? FRIENDS[id] || null : META), KIT };
 })();

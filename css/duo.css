@@ -39,9 +39,30 @@
 .mq-illustrated.mq-enter { animation: mq-pop .85s cubic-bezier(.3, 1.3, .5, 1) both, mq-art-idle 4.4s ease-in-out .9s infinite; }
 .mq-illustrated:not(.mq-enter) { animation: mq-art-idle 4.4s ease-in-out infinite; }
 @keyframes mq-art-idle { 0%,100% { transform: translateY(0) rotate(0); } 50% { transform: translateY(-5px) rotate(1deg); } }
+/* Gerakan cerita yang singkat di sela soal dan saat maskot memberi semangat. */
+.mq-motion-meti-question { animation: mq-pop .55s cubic-bezier(.3,1.3,.5,1) both, mq-meti-turn 1.05s ease-in-out .45s both !important; }
+.mq-motion-meti-correct { animation: mq-meti-turn .85s ease-in-out both !important; }
+@keyframes mq-meti-turn { 0% { transform: rotate(0) scale(1); } 35% { transform: rotate(-16deg) scale(1.08); } 75% { transform: rotate(370deg) scale(1.08); } 100% { transform: rotate(360deg) scale(1); } }
+.mq-motion-tito-question { animation: mq-pop .55s cubic-bezier(.3,1.3,.5,1) both, mq-tito-peek 1.15s ease-in-out .45s both !important; }
+.mq-motion-tito-correct { animation: mq-tito-peek .9s ease-in-out both !important; }
+@keyframes mq-tito-peek { 0%,100% { transform: translateY(0); } 35% { transform: translateY(22px) scale(.94,.9); } 70% { transform: translateY(-12px) scale(1.04); } }
+.mq-motion-nahla-question { animation: mq-pop .55s cubic-bezier(.3,1.3,.5,1) both, mq-nahla-fly 1.4s ease-in-out .45s both !important; }
+.mq-motion-nahla-correct { animation: mq-nahla-fly 1s ease-in-out both !important; }
+@keyframes mq-nahla-fly { 0%,100% { transform: translateY(0) rotate(0); } 25% { transform: translate(7px,-15px) rotate(8deg); } 60% { transform: translate(-5px,-9px) rotate(-7deg); } }
+.mq-motion-lumo-question { animation: mq-pop .55s cubic-bezier(.3,1.3,.5,1) both, mq-lumo-leap 1.35s ease-in-out .45s both !important; }
+.mq-motion-lumo-correct { animation: mq-lumo-leap 1s ease-in-out both !important; }
+@keyframes mq-lumo-leap { 0%,100% { transform: translateY(0) rotate(0); } 35% { transform: translateY(-22px) rotate(-9deg); } 65% { transform: translateY(-10px) rotate(7deg); } }
+#mqm.mq-water-stage { position: relative; display: flex; align-items: flex-end; justify-content: center; }
+#mqm.mq-water-stage::after { content: ''; position: absolute; z-index: 0; left: -4px; right: -4px; bottom: 3px; height: 8px; border-radius: 50%; background: repeating-linear-gradient(170deg, #83dcf2 0 8px, #c3f3fb 8px 15px); animation: mq-water-ripple 1s ease-in-out infinite alternate; }
+#mqm.mq-water-stage .mq-mascot { position: relative; z-index: 1; }
+@keyframes mq-water-ripple { to { transform: scaleX(.82); opacity: .65; } }
+.mq-motion-meti-try-again, .mq-motion-tito-try-again, .mq-motion-nahla-try-again, .mq-motion-lumo-try-again { animation: mq-gentle-nod .7s ease-in-out both !important; }
+@keyframes mq-gentle-nod { 0%,100% { transform: translateY(0) rotate(0); } 35% { transform: translateY(-7px) rotate(-5deg); } 70% { transform: translateY(0) rotate(4deg); } }
+.mq-buddy-line { display: block; animation: mq-buddy-talk .3s ease-out both; }
+@keyframes mq-buddy-talk { from { opacity: 0; transform: translateY(5px); } }
 .mq-bubble { animation: mq-bpop .45s cubic-bezier(.3, 1.4, .5, 1) .55s both; transform-origin: 0 70%; }
 @keyframes mq-bpop { from { opacity: 0; transform: scale(.6); } }
-@media (prefers-reduced-motion: reduce) { .mq-mascot, .mq-mascot *, .mq-bubble, .mq-bub-node, .mq-label { animation: none !important; } }
+@media (prefers-reduced-motion: reduce) { .mq-mascot, .mq-mascot *, .mq-bubble, .mq-bub-node, .mq-label, .mq-buddy-line, #mqm.mq-water-stage::after { animation: none !important; } }
 
 /* ---------- Tombol besar (satu tombol utama per layar) ---------- */
 .mq-btn { display: flex; align-items: center; justify-content: center; gap: 8px; width: 100%; min-height: 54px; padding: 14px 20px; border: 0; border-radius: 16px; font: inherit; font-weight: 900; font-size: 1.02rem; letter-spacing: .06em; text-transform: uppercase; text-decoration: none; text-align: center; cursor: pointer; background: var(--mq-l); color: var(--mq-ink); box-shadow: 0 5px 0 var(--mq); touch-action: manipulation; transition: transform .08s, box-shadow .08s; }

@@ -78,7 +78,7 @@
 
   window.MUSIC = {
     enabled: musicEnabled,
-    label(on) { return window.METIQ_LANG === 'en' ? (on ? 'Background music on' : 'Background music off') : (on ? 'Musik latar menyala' : 'Musik latar mati'); },
+    label(on) { return window.METIQ_LANG === 'en' ? (on ? 'Mute background music' : 'Unmute background music') : (on ? 'Mute musik latar' : 'Unmute musik latar'); },
     toggle() {
       const on = !musicEnabled();
       try { localStorage.setItem(MUSIC_KEY, on ? '1' : '0'); } catch (e) {}
