@@ -829,6 +829,7 @@
       app.innerHTML = mqPage(`${top('Preferences', '#/pengaturan')}
         <section class="mq-card"><h3>🎯 Daily learning goal</h3><div class="mq-goalchips">${[[5, 'Relaxed'], [10, 'Regular'], [15, 'Serious'], [20, 'Amazing']].map(([m, l]) => `<button class="${m === goal ? 'on' : ''}" data-act="goal" data-m="${m}">${m} min<small>${l}</small></button>`).join('')}</div></section>
         <div class="mq-list"><button data-act="soundtoggle"><span class="em">${window.SFX.enabled() ? '🔔' : '🔕'}</span><span class="t">${window.SFX.enabled() ? 'Sound effects on' : 'Sound effects off'}</span></button>
+          <button data-act="musictoggle"><span class="em">${window.MUSIC.enabled() ? '🎵' : '🔇'}</span><span class="t">${window.MUSIC.label(window.MUSIC.enabled())}</span></button>
           <a href="#/avatar/saya"><span class="em">🖼️</span>Change profile picture<span class="go">›</span></a></div>`, 'aku');
       return;
     }
@@ -4509,6 +4510,7 @@
     stopClips();
     const parts = location.hash.replace(/^#\/?/, '').split('/');
     const [a, b, c] = parts;
+    window.MUSIC.setQuestionMode(['latihan', 'ujian', 'asesmen', 'lab', 'main', 'misi', 'harian', 'sesi'].includes(a));
     const seq = ++routeSeq;
     S.setMode(cloudOn());
     if (session.get().demo) tlog('view', { p: a === 'guru' ? 'guru/' + (b || '') : a || 'beranda', ...(a === 'latihan' || a === 'main' || a === 'pelajaran' ? { s: b } : {}) });
@@ -4631,6 +4633,7 @@
       if (!had) { slot.innerHTML = nodePop(el.dataset.id, +el.dataset.x); slot.scrollIntoView({ behavior: 'smooth', block: 'nearest' }); }
       return;
     }
+    if (act === 'musictoggle') { const on = window.MUSIC.toggle(); el.querySelector('.em').textContent = on ? '🎵' : '🔇'; el.querySelector('.t').textContent = window.MUSIC.label(on); return; }
     if (act === 'goal') { ls.set('metiq_goal_' + session.get().id, +el.dataset.m); return route(); }
     if (act === 'soundtoggle') { const on = window.SFX.toggle(); el.querySelector('.em').textContent = on ? 'ðŸ””' : 'ðŸ”•'; el.querySelector('.t').textContent = on ? 'Sound on' : 'Sound off'; return; }
     // Mengulang asesmen awal atau membuka asesmen akhir: khusus admin (peneliti) agar data pretest terjaga
