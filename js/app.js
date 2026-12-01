@@ -198,7 +198,7 @@
   }
   function landFaqHTML() {
     const faq = [
-      ['Berapa biayanya?', 'Keluarga mulai Rp10.000 per pekan, Rp30.000 per bulan, atau Rp299.000 per tahun. Guru gratis dan tanpa iklan.'],
+      ['Berapa biayanya?', 'Keluarga mulai Rp9.999 per pekan, Rp29.999 per bulan, atau Rp299.999 per tahun. Guru gratis dan tanpa iklan.'],
       ['Untuk kelas berapa?', 'TK A sampai Kalkulus SMA. Asesmen singkat di awal menyesuaikan soal dengan kemampuan anak.'],
       ['Apakah sesuai Kurikulum Merdeka?', 'Ya. <a href="#/kurikulum">Lihat peta kurikulumnya</a>.'],
       ['Berapa lama belajar setiap hari?', 'Cukup 5 sampai 20 menit, sesuai target yang dipilih anak.'],
@@ -4276,19 +4276,19 @@ Ketik nama untuk konfirmasi: ${x.name}`);
     const faq = [
       ['Apakah Metiq gratis untuk guru?', 'Ya. Siapa pun yang mengajar matematika bisa mendaftar gratis dan langsung aktif: membuat kelas, menambah siswa, memberi tugas, dan melihat laporan kelas.'],
       ['Apa isi paket Sekolah?', 'Lapisan sekolah di atas paket keluarga: dasbor dan laporan lintas kelas, admin sekolah yang mengelola guru, serta pelatihan dan pendampingan.'],
-      ['Berapa biayanya?', 'Keluarga: Rp10.000 per pekan, Rp30.000 per bulan, atau Rp299.000 per tahun (paling hemat). Guru gratis. Paket Sekolah: minta penawaran di bawah.'],
+      ['Berapa biayanya?', 'Keluarga: Rp9.999 per pekan, Rp29.999 per bulan, atau Rp299.999 per tahun (paling hemat). Guru gratis. Paket Sekolah: minta penawaran di bawah.'],
       ['Bagaimana guru masuk ke sekolah?', 'Guru mendaftar gratis dulu. Admin sekolah lalu menambahkan guru ke sekolahnya lewat email guru di tab 🏫 Sekolah → Kelola guru.'],
       ['Bagaimana cara memulai?', 'Isi formulir di bawah. Tim Metiq akan menghubungi Anda untuk membahas kebutuhan sekolah.'],
       ['Bagaimana data siswa dijaga?', 'Metiq tidak menampilkan iklan dan tidak menjual data. Guru lain tidak bisa melihat nama siswa yang belum masuk kelasnya; guru hanya bisa menambah siswa dengan kode belajar dari anak atau orang tuanya.'],
     ];
     app.innerHTML = shell(`<a class="back" href="#/">← Kembali</a>
-      <section class="phero"><h1>Belajar matematika dengan paket keluarga.</h1><p>Mulai Rp10.000 per pekan. Guru tetap gratis; sekolah bisa meminta penawaran.</p></section>
+      <section class="phero"><h1>Belajar matematika dengan paket keluarga.</h1><p>Mulai Rp9.999 per pekan. Guru tetap gratis; sekolah bisa meminta penawaran.</p></section>
       <div class="plans">
         <section class="plan hl"><small>Di rumah</small><h2>Keluarga</h2>
           <div class="prices">
-            <div class="price-row"><span>Per pekan</span><b>Rp10.000</b></div>
-            <div class="price-row"><span>Per bulan</span><b>Rp30.000</b></div>
-            <div class="price-row best"><span>Per tahun <small>paling hemat</small></span><b>Rp299.000</b></div>
+            <div class="price-row"><span>Per pekan</span><b>Rp9.999</b></div>
+            <div class="price-row"><span>Per bulan</span><b>Rp29.999</b></div>
+            <div class="price-row best"><span>Per tahun <small>paling hemat</small></span><b>Rp299.999</b></div>
           </div>
           <p>Semua materi TK sampai Kalkulus untuk seluruh anak dalam satu akun orang tua, plus laporan kemajuan.</p><a class="btn" href="mailto:rendynoorchandra@gmail.com?subject=Langganan%20Metiq">Langganan sekarang</a><p class="small muted">Pembayaran lewat Google Play segera tersedia.</p></section>
         <section class="plan"><small>Satu kelas</small><h2>Guru</h2><b class="price">Gratis</b><p>Alat kelas lengkap untuk memberi tugas dan memantau kemajuan. Langsung aktif.</p><a class="btn ghost" href="#/guru/daftar">Daftar guru gratis</a></section>

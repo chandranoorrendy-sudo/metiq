@@ -9,7 +9,7 @@ Dokumen kerja untuk rilis Android (TWA). Isi bagian yang bertanda `TODO` sebelum
 | Nama di Play (maks 30) | `Metiq: Matematika TK–SMA` |
 | Package / applicationId | `com.metiq.math` |
 | Kategori | Education |
-| Model harga | **Berbayar (langganan): Rp10.000/pekan · Rp30.000/bulan · Rp299.000/tahun** |
+| Model harga | **Berbayar (langganan): Rp9.999/pekan · Rp29.999/bulan · Rp299.999/tahun** |
 | Unduhan di Play | **Gratis** — wajib, karena Play hanya mengizinkan langganan pada aplikasi gratis |
 | Bahasa utama | Indonesia (`id`) |
 | Situs | https://metiqmath.com |
@@ -26,7 +26,7 @@ Dokumen kerja untuk rilis Android (TWA). Isi bagian yang bertanda `TODO` sebelum
 ## Deskripsi singkat (maks 80 karakter)
 
 ```
-Latihan matematika TK–SMA. Mulai Rp10.000/pekan, dengan dasbor guru.
+Latihan matematika TK–SMA. Mulai Rp9.999/pekan, dengan dasbor guru.
 ```
 
 ## Deskripsi lengkap (maks 4000 karakter)
@@ -57,7 +57,7 @@ AMAN DAN TANPA IKLAN
 • Data belajar dipakai hanya untuk latihan dan laporan.
 
 HARGA
-• Keluarga: Rp10.000 per pekan, Rp30.000 per bulan, atau Rp299.000 per tahun (paling hemat).
+• Keluarga: Rp9.999 per pekan, Rp29.999 per bulan, atau Rp299.999 per tahun (paling hemat).
 • Guru: gratis.
 • Sekolah dengan banyak kelas: hubungi kami untuk penawaran.
 
@@ -67,7 +67,7 @@ Metiq bisa dipasang di HP, tablet, dan komputer. Dibuat untuk koneksi yang tidak
 ## What's new (maks 500 karakter)
 
 ```
-Rilis pertama: latihan matematika TK–SMA, dasbor guru, laporan orang tua, permainan, dan Olimpiade. Langganan keluarga mulai Rp10.000/pekan. Bisa dipasang seperti aplikasi dan tetap menyimpan jawaban saat offline.
+Rilis pertama: latihan matematika TK–SMA, dasbor guru, laporan orang tua, permainan, dan Olimpiade. Langganan keluarga mulai Rp9.999/pekan. Bisa dipasang seperti aplikasi dan tetap menyimpan jawaban saat offline.
 ```
 
 ## App access (isi di Play Console)

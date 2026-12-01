@@ -199,7 +199,7 @@
   }
   function landFaqHTML() {
     const faq = [
-      ['How much does it cost?', 'Family plans start at Rp10,000 per week, Rp30,000 per month, or Rp299,000 per year. Teachers are free and there are no ads.'],
+      ['How much does it cost?', 'Family plans start at Rp9,999 per week, Rp29,999 per month, or Rp299,999 per year. Teachers are free and there are no ads.'],
       ['Which grades?', 'Pre-K to Calculus. A short placement test at the start matches questions to the child\'s level.'],
       ['Does it follow the Indonesian curriculum?', 'Yes. <a href="#/kurikulum">See the curriculum map</a>.'],
       ['How long should kids practice each day?', 'Just 5 to 20 minutes, based on the goal the child picks.'],
@@ -4261,19 +4261,19 @@
     const faq = [
       ['Is Metiq free for teachers?', 'Yes. Anyone who teaches math can sign up free and be active right away: create classes, add students, assign tasks, and see class reports.'],
       ['What\'s in the School plan?', 'A school layer on top of the family plan: cross-class dashboards and reports, school admins managing teachers, plus training and support.'],
-      ['How much does it cost?', 'Family: Rp10,000 per week, Rp30,000 per month, or Rp299,000 per year (best value). Teachers are free. School plan: request a quote below.'],
+      ['How much does it cost?', 'Family: Rp9,999 per week, Rp29,999 per month, or Rp299,999 per year (best value). Teachers are free. School plan: request a quote below.'],
       ['How do teachers join a school?', 'Teachers first sign up free. The school admin then adds them using their email in the 🏫 School tab → Manage teachers.'],
       ['How do we get started?', 'Fill out the form below. The Metiq team will contact you to discuss your school\'s needs.'],
       ['How is student data protected?', 'Metiq shows no ads and doesn\'t sell data. Other teachers can\'t see the names of students outside their class; teachers can only add students with a learning code from the child or parent.'],
     ];
     app.innerHTML = shell(`<a class="back" href="#/">← Back</a>
-      <section class="phero"><h1>Learn math with a family plan.</h1><p>Start at Rp10,000 per week. Teachers stay free; schools can request a quote.</p></section>
+      <section class="phero"><h1>Learn math with a family plan.</h1><p>Start at Rp9,999 per week. Teachers stay free; schools can request a quote.</p></section>
       <div class="plans">
         <section class="plan hl"><small>At home</small><h2>Family</h2>
           <div class="prices">
-            <div class="price-row"><span>Per week</span><b>Rp10,000</b></div>
-            <div class="price-row"><span>Per month</span><b>Rp30,000</b></div>
-            <div class="price-row best"><span>Per year <small>best value</small></span><b>Rp299,000</b></div>
+            <div class="price-row"><span>Per week</span><b>Rp9,999</b></div>
+            <div class="price-row"><span>Per month</span><b>Rp29,999</b></div>
+            <div class="price-row best"><span>Per year <small>best value</small></span><b>Rp299,999</b></div>
           </div>
           <p>All lessons from kindergarten to calculus for every child in one parent account, plus progress reports.</p><a class="btn" href="mailto:rendynoorchandra@gmail.com?subject=Langganan%20Metiq">Subscribe now</a><p class="small muted">Payment through Google Play is coming soon.</p></section>
         <section class="plan"><small>One class</small><h2>Teacher</h2><b class="price">Free</b><p>Complete class tools for assigning tasks and monitoring progress. Active right away.</p><a class="btn ghost" href="#/guru/daftar">Create a free teacher account</a></section>
