@@ -116,9 +116,11 @@
   function svg(pose = 'normal', o = {}) {
     const p = POSES[pose] || POSES.normal, size = o.size || 140, enter = o.enter !== false, f = pick(o.who);
     const cls = `mq-mascot mq-illustrated mq-p-${pose}${f ? ' mq-who-' + f.id : ''}${enter ? ' mq-enter' : ''}${o.float ? ' mq-float' : ''}${o.cls ? ' ' + o.cls : ''}`;
-    if (o.art !== false) return `<svg class="${cls}" viewBox="0 0 200 200" width="${size}" height="${size}" role="img" aria-label="${f ? f.label : 'Meti si gurita'}">${art(f ? f.id : 'meti', 0, 0, 200)}${enter ? (f && f.effects === 'bubbles' ? BUBBLES : SPARKLES) : ''}</svg>`;
-    if (f) return `<svg class="${cls}" viewBox="0 0 200 200" width="${size}" height="${size}" role="img" aria-label="${f.label}">${enter ? (f.effects === 'bubbles' ? BUBBLES : SPARKLES) : ''}${f.limbs(p.arms, 'back')}${f.body(pose)}${f.limbs(p.arms, 'front')}</svg>`;
-    return `<svg class="${cls}" viewBox="0 0 200 200" width="${size}" height="${size}" role="img" aria-label="Meti si gurita">${enter ? BUBBLES : ''}${arms(p.arms)}${head(pose)}</svg>`;
+    const id = f ? f.id : 'meti', label = f ? f.label : 'Meti si gurita';
+    const voiceAttrs = `data-mq-voice="${id}" role="button" tabindex="0" aria-label="Dengarkan suara ${f ? f.name : 'Meti'}" title="Ketuk untuk mendengar suara ${f ? f.name : 'Meti'}"`;
+    if (o.art !== false) return `<svg class="${cls}" ${voiceAttrs} viewBox="0 0 200 200" width="${size}" height="${size}">${art(id, 0, 0, 200)}${enter ? (f && f.effects === 'bubbles' ? BUBBLES : SPARKLES) : ''}</svg>`;
+    if (f) return `<svg class="${cls}" ${voiceAttrs} viewBox="0 0 200 200" width="${size}" height="${size}">${enter ? (f.effects === 'bubbles' ? BUBBLES : SPARKLES) : ''}${f.limbs(p.arms, 'back')}${f.body(pose)}${f.limbs(p.arms, 'front')}</svg>`;
+    return `<svg class="${cls}" ${voiceAttrs} viewBox="0 0 200 200" width="${size}" height="${size}">${enter ? BUBBLES : ''}${arms(p.arms)}${head(pose)}</svg>`;
   }
   // Hanya kepala (untuk ikon kecil dan avatar)
   function face(size = 48, pose = 'normal', who) {
@@ -130,5 +132,48 @@
   function register(def) { FRIENDS[def.id] = def; if (!window.METIQ_MASCOT.friends.includes(def.id)) window.METIQ_MASCOT.friends.push(def.id); }
 
   const KIT = { INK, CHEEK, POSES, tent, star, eye, mouth, features, BUBBLES, SPARKLES };
+  const VOICE_LINES = {
+    meti: { line: 'Halo, teman-teman! Aku Meti. Yuk, belajar matematika sambil bermain!', gender: 'female', pitch: 1.32 },
+    nahla: { line: 'Hai! Aku Nahla. Ayo temukan pola dan pecahkan teka-teki bersama!', gender: 'female', pitch: 1.3 },
+    tito: { line: 'Halo! Aku Tito. Yuk, berhitung dan selesaikan tantangan bersama!', gender: 'male', pitch: 1.2 },
+    lumo: { line: 'Hai, aku Lumo! Ayo jelajahi angka, waktu, dan bentuk bersama!', gender: 'male', pitch: 1.18 },
+  };
+  function say(id, retrying) {
+    const cfg = VOICE_LINES[id] || VOICE_LINES.meti;
+    if (!('speechSynthesis' in window) || typeof SpeechSynthesisUtterance === 'undefined') return;
+    const synth = window.speechSynthesis;
+    const voices = synth.getVoices().filter((v) => v.lang && /^id([-_]|$)/i.test(v.lang));
+    if (!voices.length && !retrying && synth.addEventListener) {
+      let finished = false;
+      const retry = () => { if (finished) return; finished = true; clearTimeout(timer); synth.removeEventListener('voiceschanged', retry); say(id, true); };
+      const timer = setTimeout(retry, 900);
+      synth.addEventListener('voiceschanged', retry, { once: true });
+      return;
+    }
+    const match = cfg.gender === 'female'
+      ? /gadis|female|woman|zira|aria|jenny/i
+      : /ardi|male|man|david|guy|andrew|mark/i;
+    const voice = voices.find((v) => match.test(v.name)) || voices[0];
+    if (!voice) return;
+    synth.cancel();
+    const utterance = new SpeechSynthesisUtterance(cfg.line);
+    utterance.lang = voice.lang || 'id-ID'; utterance.voice = voice;
+    utterance.rate = 1.04; utterance.pitch = Math.max(cfg.pitch, 1.48);
+    synth.speak(utterance);
+  }
+  function mascotFromTarget(target) {
+    const icon = target && target.closest && target.closest('[data-mq-voice]');
+    if (!icon || !icon.closest('#app') || icon.closest('a,button,[role="link"],[role="menuitem"]')) return null;
+    return icon;
+  }
+  document.addEventListener('click', (event) => {
+    const icon = mascotFromTarget(event.target);
+    if (icon) say(icon.dataset.mqVoice);
+  });
+  document.addEventListener('keydown', (event) => {
+    if (event.key !== 'Enter' && event.key !== ' ') return;
+    const icon = mascotFromTarget(event.target);
+    if (icon) { event.preventDefault(); say(icon.dataset.mqVoice); }
+  });
   window.METIQ_MASCOT = { name: 'Meti', svg, face, poses: Object.keys(POSES), friends: [], register, who: (id) => (id ? FRIENDS[id] || null : META), KIT };
 })();

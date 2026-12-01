@@ -104,7 +104,9 @@
     const voice = idVoice(); if (!voice) return;
     const t = strip(text).replace(/−/g, ' kurang ').replace(/\+/g, ' tambah ').replace(/=/g, ' sama dengan ').replace(/×/g, ' kali ');
     speechSynthesis.cancel();
-    const u = new SpeechSynthesisUtterance(t); u.lang = 'id-ID'; u.rate = 0.9; u.pitch = 1.1;
+    // Browser TTS biasanya memakai suara dewasa. Pitch dan tempo yang lebih tinggi
+    // memberi karakter lebih muda untuk bacaan soal (suara tetap bergantung perangkat).
+    const u = new SpeechSynthesisUtterance(t); u.lang = 'id-ID'; u.rate = 1.02; u.pitch = 1.48;
     u.voice = voice; u.lang = voice.lang;
     speechSynthesis.speak(u);
   }  // Audio rekaman (cerita TK): diputar berurutan dan tidak bergantung pada suara bawaan perangkat
@@ -113,7 +115,7 @@
   function playClips(list, delay) {
     stopClips(); if ('speechSynthesis' in window) speechSynthesis.cancel();
     clipQ = (list || []).filter(Boolean);
-    const next = () => { const src = clipQ.shift(); if (!src) { clipEl = null; return; } const a = new Audio(src); clipEl = a; a.onended = next; a.onerror = next; const p = a.play(); if (p && p.catch) p.catch(() => { if (clipEl === a) clipEl = null; }); };
+    const next = () => { const src = clipQ.shift(); if (!src) { clipEl = null; return; } const a = new Audio(src); a.playbackRate = 1.12; if ('preservesPitch' in a) a.preservesPitch = false; else if ('webkitPreservesPitch' in a) a.webkitPreservesPitch = false; a.onended = next; a.onerror = next; const p = a.play(); if (p && p.catch) p.catch(() => { if (clipEl === a) clipEl = null; }); };
     if (delay) clipT = setTimeout(next, delay); else next();
   }
 
