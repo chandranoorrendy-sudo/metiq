@@ -1584,6 +1584,13 @@ input:focus, select:focus { border-color: #278e83; box-shadow: 0 0 0 3px rgba(39
   .mq-lnav a { padding-block: 5px; }
 }
 
+/* Beranda: satu tombol utama yang tegas, aksi kedua sebagai tautan, panduan pasang di luar hero */
+.mq-land > .mq-install { max-width: 560px; margin: 0 auto 20px; }
+.mq-cta-link { display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 44px; padding: 0 12px; border-radius: 14px; color: #0b6b59; font-weight: 900; font-size: .98rem; text-decoration: none; }
+.mq-cta-link:hover { background: #ecfbf7; }
+.mq-cta-link .ic { width: 20px; height: 20px; flex: none; }
+@media (min-width: 860px) { .mq-hero > .mq-stage { align-self: center; } }
+
 /* Keep fixed bottom actions in Meti's bright, friendly mint palette. */
 .mq-foot .mq-btn:not(.ghost):not(.bad):not(.warn):not([disabled]) { background: #8debd2; color: #04382e; box-shadow: 0 3px 0 #43c9ab; }
 .mq-foot .mq-btn:not(.ghost):not(.bad):not(.warn):not([disabled]):active { box-shadow: 0 1px 0 #43c9ab; }
