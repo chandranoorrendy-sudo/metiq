@@ -190,10 +190,11 @@
   const strandUnits = (st, g) => UNITS.filter((u) => (g ? u.grade === g : true) && st.re.test(u.km || ''));
   /* Beranda: kartu kelas per jenjang (jumlah keterampilan nyata), bagian guru dengan komentar guru sungguhan, dan tanya jawab singkat */
   const LSTAGES = ['TK', 'SD', 'SMP', 'SMA'];
+  const stageLabel = (st) => window.METIQ_LANG === 'en' ? ({ TK: 'Pre-K', SD: 'Elementary', SMP: 'Middle', SMA: 'High' }[st] || st) : st;
   function landGradesHTML() {
     const cur = ss.get('lstage', 'SD'), list = menuGrades().filter((g) => (g.stage || 'SD') === cur);
     const card = (g) => { const us = unitsOf(g.id), nsk = us.reduce((t, u) => t + u.skills.length, 0); return `<a class="mq-gcard" href="#/kurikulum/${g.id}" style="--c:${(us[0] || {}).color || '#35e0bd'}"><span class="b">${g.short || g.id}</span><span class="t"><b>${g.name}</b><small>${nsk} keterampilan</small></span><span class="go" aria-hidden="true">›</span></a>`; };
-    return `<div id="lgrades"><div class="mq-lstage" role="tablist">${LSTAGES.map((st) => `<button role="tab" aria-selected="${st === cur}" class="${st === cur ? 'on' : ''}" data-act="lstage" data-s="${st}">${st}</button>`).join('')}</div><div class="mq-gcards">${list.map(card).join('')}</div></div>`;
+    return `<div id="lgrades"><div class="mq-lstage" role="tablist">${LSTAGES.map((st) => `<button role="tab" aria-selected="${st === cur}" class="${st === cur ? 'on' : ''}" data-act="lstage" data-s="${st}">${stageLabel(st)}</button>`).join('')}</div><div class="mq-gcards">${list.map(card).join('')}</div></div>`;
   }
   function landTeachHTML() {
     const [who, role, text] = TESTI.find((x) => /Guru/.test(x[1])) || TESTI[0];

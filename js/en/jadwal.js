@@ -21,9 +21,9 @@
   const rid = () => Math.random().toString(36).slice(2, 8);
   const unitOf = (id) => D.UNITS.find((u) => u.id === id);
   const LES = () => window.METIQ_LESSONS || {};
-  const ST = { rencana: ['📅', 'Rencana', ''], berlangsung: ['▶', 'Berlangsung', 'live'], selesai: ['✅', 'Done', 'done'], batal: ['🚫', 'Dibatalkan', 'off'] };
-  const TUNTAS = [['tuntas', '✅ Tuntas'], ['sebagian', '🟡 Sebagian'], ['belum', '🔴 Belum']];
-  const errMsg = (e) => (e && (e.status === 404 || /could not find the function|schema cache/i.test(e.message || '')) ? 'Jadwal belum aktif di server. Jalankan supabase/031_jadwal_pertemuan.sql di Supabase.' : e && e.status ? e.message : 'Can\'t connect to the server');
+  const ST = { rencana: ['📅', 'Planned', ''], berlangsung: ['▶', 'In progress', 'live'], selesai: ['✅', 'Done', 'done'], batal: ['🚫', 'Canceled', 'off'] };
+  const TUNTAS = [['tuntas', '✅ Complete'], ['sebagian', '🟡 Partly'], ['belum', '🔴 Not yet']];
+  const errMsg = (e) => (e && (e.status === 404 || /could not find the function|schema cache/i.test(e.message || '')) ? 'The schedule feature is not active on the server. Run supabase/031_jadwal_pertemuan.sql in Supabase.' : e && e.status ? e.message : 'Can\'t connect to the server');
 
   /* ---------- Data ---------- */
   const LK = 'metiq_meet';
@@ -51,7 +51,7 @@
     },
     async status(id, status, summary, note) {
       if (cloud()) return D.Cloud.rpc('meet_status', { p_token: ses().token, p_id: id, p_status: status, p_summary: summary || null, p_note: note == null ? null : note });
-      const a = local.load(), m = a.find((x) => x.id === id); if (!m) throw new Error('Pertemuan tidak ditemukan');
+      const a = local.load(), m = a.find((x) => x.id === id); if (!m) throw new Error('Meeting not found');
       const t = D.S.teacher(ses().id);
       m.status = status;
       if (status === 'berlangsung' || status === 'selesai') { m.taughtBy = ses().id; m.taughtByName = t ? t.name : ''; m.startedAt = m.startedAt || Date.now(); }
@@ -66,14 +66,14 @@
     },
     async handover(id, tid, reason) {
       if (cloud()) return D.Cloud.rpc('meet_handover', { p_token: ses().token, p_id: id, p_teacher_id: tid || '', p_reason: reason || '' });
-      const a = local.load(), m = a.find((x) => x.id === id); if (!m) throw new Error('Pertemuan tidak ditemukan');
+      const a = local.load(), m = a.find((x) => x.id === id); if (!m) throw new Error('Meeting not found');
       m.subTeacher = tid || null; m.subTeacherName = tid ? (D.S.teacher(tid) || {}).name || '' : ''; m.subReason = tid ? reason : null;
       local.save(a); return m;
     },
   };
   // pertemuan yang diserahkan ke saya sebagai guru pengganti (bukan kelas saya)
   const isSub = (ctx, m) => m.subTeacher === ctx.t.id && !ctx.classes.some((c) => c.id === m.classId && c.teacherId === ctx.t.id);
-  const REASONS = ['Sakit', 'Dinas atau tugas sekolah lain', 'Urusan keluarga', 'Pelatihan guru', 'Other'];
+  const REASONS = ['Sick leave', 'School duty or another assignment', 'Family matter', 'Teacher training', 'Other'];
 
   /* ---------- Pengingat: H-2, H-1, hari H ---------- */
   const CK = () => 'metiq_meet_cache_' + (ses().id || '');
@@ -106,14 +106,14 @@
     return (c.items || []).filter((m) => (m.status === 'rencana' || m.status === 'berlangsung') && m.date >= t && diffDays(m.date, t) <= (m.sub ? 14 : 2))
       .map((m) => Object.assign({}, m, { left: diffDays(m.date, t), at: m.sub ? Math.min(m.createdAt || 0, Date.now()) + 1 : Math.max(parse(m.date).getTime() - 2 * DAY, Math.min(m.createdAt || 0, Date.now())) }));
   }
-  const whenTxt = (n) => (n <= 0 ? 'Today' : n === 1 ? 'Besok' : n === 2 ? 'Lusa' : n + ' hari lagi');
-  const unitTxt = (m) => (m.units || []).map(unitOf).filter(Boolean).map((u) => `${u.icon} ${esc(u.name)}`).join(', ') || esc(m.title || 'Pengulangan');
+  const whenTxt = (n) => (n <= 0 ? 'Today' : n === 1 ? 'Tomorrow' : n === 2 ? 'In 2 days' : n + ' days left');
+  const unitTxt = (m) => (m.units || []).map(unitOf).filter(Boolean).map((u) => `${u.icon} ${esc(u.name)}`).join(', ') || esc(m.title || 'Review');
   async function remindCard(el, ctx) {
     if (!el) return;
     await refresh(ctx);
     if (!el.isConnected) return;
     const list = reminders();
-    el.innerHTML = list.length ? `<section class="card jd-remind"><h2>🔔 Persiapan mengajar</h2>${list.map((m) => `<a class="jd-rrow" href="#/guru/jadwal/${m.id}"><span class="jd-when ${m.left <= 0 ? 'now' : ''}">${whenTxt(m.left)}</span><span class="grow"><b>${esc(m.className)}</b> · ${unitTxt(m)}<small>${fmtD(m.date, true)}${m.sub ? ` · 🤝 menggantikan ${esc(m.classTeacherName)}${m.subReason ? ' (' + esc(m.subReason) + ')' : ''}` : ''}</small></span><span class="jd-go">Lihat persiapan ▶</span></a>`).join('')}</section>` : '';
+    el.innerHTML = list.length ? `<section class="card jd-remind"><h2>🔔 Lesson preparation</h2>${list.map((m) => `<a class="jd-rrow" href="#/guru/jadwal/${m.id}"><span class="jd-when ${m.left <= 0 ? 'now' : ''}">${whenTxt(m.left)}</span><span class="grow"><b>${esc(m.className)}</b> · ${unitTxt(m)}<small>${fmtD(m.date, true)}${m.sub ? ` · 🤝 substituting for ${esc(m.classTeacherName)}${m.subReason ? ' (' + esc(m.subReason) + ')' : ''}` : ''}</small></span><span class="jd-go">See preparation ▶</span></a>`).join('')}</section>` : '';
   }
 
   /* ---------- Halaman guru ---------- */
@@ -124,7 +124,7 @@
     return detail(box, ctx, arg);
   }
   const myClasses = (ctx) => { const own = ctx.classes.filter((c) => c.teacherId === ctx.t.id); return own.length ? own : [ctx.c]; };
-  const statPill = (m) => { const s = ST[m.status] || ST.rencana; const late = m.status === 'rencana' && m.date < today(); return `<span class="jd-st ${late ? 'late' : s[2]}">${late ? '⚠️ Terlewat' : `${s[0]} ${s[1]}`}</span>`; };
+  const statPill = (m) => { const s = ST[m.status] || ST.rencana; const late = m.status === 'rencana' && m.date < today(); return `<span class="jd-st ${late ? 'late' : s[2]}">${late ? '⚠️ Missed' : `${s[0]} ${s[1]}`}</span>`; };
   function stats(list) {
     const t = today(), due = list.filter((m) => m.date <= t && m.status !== 'batal');
     const done = list.filter((m) => m.status === 'selesai'), missed = list.filter((m) => m.status === 'rencana' && m.date < t);
@@ -145,16 +145,15 @@
       const shown = LV.view === 'next' ? list.filter((m) => m.date >= t || m.status === 'berlangsung' || (m.status === 'rencana' && m.date < t)) : list.filter((m) => m.date < t).reverse();
       const months = {}; shown.forEach((m) => { const k = m.date.slice(0, 7); (months[k] = months[k] || []).push(m); });
       const row = (m) => `<a class="jd-row ${m.date === t ? 'today' : ''}" href="#/guru/jadwal/${m.id}"><span class="jd-date"><b>${parse(m.date).getDate()}</b><small>${HARI[parse(m.date).getDay()].slice(0, 3)}</small></span>
-        <span class="grow"><b>${unitTxt(m)}</b><small>${esc(cname(m.classId))}${isSub(ctx, m) ? ` · <span class="jd-sub">🤝 menggantikan ${esc(m.classTeacherName || '')}</span>` : m.subTeacher ? ` · <span class="jd-sub">🤝 diserahkan ke ${esc(m.subTeacherName || '')}</span>` : ''}${m.title && (m.units || []).length ? ' · ' + esc(m.title) : ''}${m.status === 'selesai' && m.summary && m.summary.tuntas ? ' · ' + (TUNTAS.find((x) => x[0] === m.summary.tuntas) || ['', ''])[1] : ''}</small></span>${statPill(m)}</a>`;
+        <span class="grow"><b>${unitTxt(m)}</b><small>${esc(cname(m.classId))}${isSub(ctx, m) ? ` · <span class="jd-sub">🤝 substituting for ${esc(m.classTeacherName || '')}</span>` : m.subTeacher ? ` · <span class="jd-sub">🤝 handed over to ${esc(m.subTeacherName || '')}</span>` : ''}${m.title && (m.units || []).length ? ' · ' + esc(m.title) : ''}${m.status === 'selesai' && m.summary && m.summary.tuntas ? ' · ' + (TUNTAS.find((x) => x[0] === m.summary.tuntas) || ['', ''])[1] : ''}</small></span>${statPill(m)}</a>`;
       box.innerHTML = `<div id="jd-remind"></div>
-        ${now.length ? `<section class="card jd-today"><h2>📍 Hari ini</h2>${now.map((m) => `<div class="jd-trow"><span class="grow"><b>${esc(cname(m.classId))}</b> · ${unitTxt(m)}<small>${fmtD(m.date, true)}</small></span>${statPill(m)}
-          ${m.status === 'rencana' || m.status === 'berlangsung' ? `<button class="btn sm" data-jd="start" data-id="${m.id}">${m.status === 'berlangsung' ? '▶ Lanjutkan' : '▶ Mulai'}</button>` : ''}<a class="btn ghost sm" href="#/guru/jadwal/${m.id}">Detail</a></div>`).join('')}</section>` : ''}
-        <section class="card"><div class="rhead"><h2>📅 Jadwal mengajar</h2><span class="grow"></span><a class="btn sm" href="#/guru/jadwal/buat">➕ Buat jadwal semester</a><a class="btn ghost sm" href="#/guru/jadwal/baru">➕ Satu pertemuan</a></div>
-          ${all.length ? `<div class="jd-stats"><div><b>${st.done}<small>/${st.due}</small></b><span>terlaksana sampai hari ini</span></div><div class="${st.missed ? 'warn' : ''}"><b>${st.missed}</b><span>terlewat, belum ditandai</span></div><div><b>${st.next}</b><span>7 hari ke depan</span></div><div><b>${st.off}</b><span>dibatalkan</span></div></div>` : ''}
+        ${now.length ? `<section class="card jd-today"><h2>📍 Today</h2>${now.map((m) => `<div class="jd-trow"><span class="grow"><b>${esc(cname(m.classId))}</b> · ${unitTxt(m)}<small>${fmtD(m.date, true)}</small></span>${statPill(m)} ${m.status === 'rencana' || m.status === 'berlangsung' ? `<button class="btn sm" data-jd="start" data-id="${m.id}">${m.status === 'berlangsung' ? '▶ Continue' : '▶ Start'}</button>` : ''}<a class="btn ghost sm" href="#/guru/jadwal/${m.id}">Details</a></div>`).join('')}</section>` : ''}
+        <section class="card"><div class="rhead"><h2>📅 Teaching schedule</h2><span class="grow"></span><a class="btn sm" href="#/guru/jadwal/buat">➕ Create a semester schedule</a><a class="btn ghost sm" href="#/guru/jadwal/baru">➕ Single meeting</a></div>
+          ${all.length ? `<div class="jd-stats"><div><b>${st.done}<small>/${st.due}</small></b><span>completed to date</span></div><div class="${st.missed ? 'warn' : ''}"><b>${st.missed}</b><span>missed, not marked</span></div><div><b>${st.next}</b><span>next 7 days</span></div><div><b>${st.off}</b><span>canceled</span></div></div>` : ''}
           ${cls.length > 1 ? `<div class="vzpills"><button class="${LV.cls ? '' : 'on'}" data-jd="cls" data-v="">All classes</button>${cls.map((c) => `<button class="${LV.cls === c.id ? 'on' : ''}" data-jd="cls" data-v="${c.id}">${esc(c.name)}</button>`).join('')}</div>` : ''}
-          <div class="vzpills"><button class="${LV.view === 'next' ? 'on' : ''}" data-jd="view" data-v="next">Mendatang</button><button class="${LV.view === 'past' ? 'on' : ''}" data-jd="view" data-v="past">Sudah lewat</button></div>
+          <div class="vzpills"><button class="${LV.view === 'next' ? 'on' : ''}" data-jd="view" data-v="next">Upcoming</button><button class="${LV.view === 'past' ? 'on' : ''}" data-jd="view" data-v="past">Past</button></div>
           ${Object.keys(months).length ? Object.entries(months).map(([k, ms]) => `<h3 class="jd-month">${parse(k + '-01').toLocaleDateString('en-US', { month: 'long', year: 'numeric' })}</h3>${ms.map(row).join('')}`).join('')
-    : `<div class="center jd-empty"><div class="bigemoji">🗓️</div><p class="muted">${all.length ? 'Tidak ada pertemuan di sini.' : 'Belum ada jadwal. Susun jadwal satu semester sekaligus: pilih kelas, hari mengajar, dan bab. Metiq membaginya ke tanggal-tanggal mengajar.'}</p>${all.length ? '' : '<a class="btn" href="#/guru/jadwal/buat">➕ Buat jadwal semester</a>'}</div>`}</section>`;
+    : `<div class="center jd-empty"><div class="bigemoji">🗓️</div><p class="muted">${all.length ? 'No meetings here.' : 'No schedule yet. Plan a whole semester at once: choose a class, teaching days, and chapters. Metiq spreads them across teaching dates.'}</p>${all.length ? '' : '<a class="btn" href="#/guru/jadwal/buat">➕ Create a semester schedule</a>'}</div>`}</section>`;
       remindCard(box.querySelector('#jd-remind'), ctx);
     };
     draw();
@@ -181,18 +180,18 @@
   // Formulir Selesai: dipakai di Mode Mengajar (dengan ringkasan otomatis) dan di halaman pertemuan (ditandai manual)
   function finishHTML(auto, note) {
     const chips = auto ? autoChips(auto) : '';
-    return `<div class="jd-finish"><h3>⏹ Selesaikan pertemuan</h3>${chips ? `<div class="jd-chips">${chips}</div>` : ''}
-      <p class="jd-q">Materi hari ini:</p><div class="jd-tuntas">${TUNTAS.map(([k, l], i) => `<label><input type="radio" name="jdt" value="${k}" ${i === 0 ? 'checked' : ''}> ${l}</label>`).join('')}</div>
-      <label class="jd-lbl">Catatan untuk koordinator (boleh kosong)<textarea name="jdnote" rows="3" maxlength="1000" placeholder="mis. 4 siswa belum paham meminjam, diulang pertemuan berikutnya">${esc(note || '')}</textarea></label></div>`;
+    return `<div class="jd-finish"><h3>⏹ Complete meeting</h3>${chips ? `<div class="jd-chips">${chips}</div>` : ''}
+      <p class="jd-q">Today's material:</p><div class="jd-tuntas">${TUNTAS.map(([k, l], i) => `<label><input type="radio" name="jdt" value="${k}" ${i === 0 ? 'checked' : ''}> ${l}</label>`).join('')}</div>
+      <label class="jd-lbl">Note for the coordinator (optional)<textarea name="jdnote" rows="3" maxlength="1000" placeholder="e.g. 4 students still struggle with borrowing; repeat next meeting">${esc(note || '')}</textarea></label></div>`;
   }
-  const STEPN = { buka: '🎬 Pembuka', materi: '📖 Materi', maju: '🙋 Soal ke depan', main: '🎲 Permainan', tugas: '📲 Tugas siswa', tiket: '🎟️ Tiket keluar' };
+  const STEPN = { buka: '🎬 Warm-up', materi: '📖 Material', maju: '🙋 Problems on screen', main: '🎲 Games', tugas: '📲 Student tasks', tiket: '🎟️ Exit ticket' };
   function autoChips(a) {
     const out = [];
-    if (a.mins) out.push(`⏱️ ${a.mins} menit`);
+    if (a.mins) out.push(`⏱️ ${a.mins} minutes`);
     (a.steps || []).forEach((s) => STEPN[s] && out.push(STEPN[s]));
-    if (a.parts) out.push(`📖 materi ${a.parts}`);
-    if (a.front) out.push(`🙋 ${a.front.n} soal di depan, ${a.front.ok} benar`);
-    if (a.stars) out.push(`⭐ ${a.stars} bintang`);
+    if (a.parts) out.push(`📖 material ${a.parts}`);
+    if (a.front) out.push(`🙋 ${a.front.n} problems on screen, ${a.front.ok} correct`);
+    if (a.stars) out.push(`⭐ ${a.stars} stars`);
     (a.games || []).forEach((g) => out.push(`🎲 ${g}`));
     return out.map((x) => `<span>${esc(x)}</span>`).join('');
   }
@@ -201,8 +200,8 @@
   async function finishFromClass(host, ctx, uid, auto, done) {
     const act = active();
     const ov = document.createElement('div'); ov.className = 'jd-over';
-    ov.innerHTML = `<div class="jd-sheet">${finishHTML(auto, '')}<p class="small muted">${act && act.id ? 'Pertemuan ini tercatat di jadwal Anda dan laporan koordinator.' : `Belum ada jadwal untuk pertemuan ini. Metiq mencatatnya sebagai pertemuan ${esc(ctx.c.name)} hari ini.`}</p>
-      <div class="row-btn"><button class="btn ghost" data-jf="cancel">Kembali mengajar</button><button class="btn" data-jf="save">💾 Simpan dan selesai</button></div></div>`;
+    ov.innerHTML = `<div class="jd-sheet">${finishHTML(auto, '')}<p class="small muted">${act && act.id ? 'This meeting is saved in your schedule and the coordinator\'s report.' : `No schedule for this meeting yet. Metiq recorded it as a meeting ${esc(ctx.c.name)} days ago.`}</p>
+      <div class="row-btn"><button class="btn ghost" data-jf="cancel">Back to teaching</button><button class="btn" data-jf="save">💾 Save and finish</button></div></div>`;
     host.appendChild(ov);
     ov.addEventListener('click', async (e) => {
       const b = e.target.closest('[data-jf]'); if (!b) return;
@@ -216,7 +215,7 @@
           id = cand ? cand.id : (await Meet.save([{ classId: ctx.c.id, date: t, units: [uid], title: '' }]))[0];
         }
         await Meet.status(id, 'selesai', summary, f.note);
-        setActive(null); ov.remove(); D.toast('Pertemuan tercatat selesai ✔'); refresh(ctx, true);
+        setActive(null); ov.remove(); D.toast('Meeting marked complete ✔'); refresh(ctx, true);
         done(id);
       } catch (er) { b.disabled = false; D.toast(esc(errMsg(er))); }
     });
@@ -230,7 +229,7 @@
       box.innerHTML = D.loadingHTML;
       try { m = (await Meet.list(addDays(today(), -400), addDays(today(), 400))).find((x) => x.id === id); } catch (e) { box.innerHTML = `<section class="card"><p>${esc(errMsg(e))}</p></section>`; return; }
       if (!box.isConnected) return;
-      if (!m) { box.innerHTML = '<section class="card"><p>Pertemuan tidak ditemukan.</p><a class="btn ghost sm" href="#/guru/jadwal">← Jadwal</a></section>'; return; }
+      if (!m) { box.innerHTML = '<section class="card"><p>Meeting not found.</p><a class="btn ghost sm" href="#/guru/jadwal">← Schedule</a></section>'; return; }
     }
     const f = m ? Object.assign({}, m) : { classId: ctx.c.id, date: today(), units: [], title: '', note: '', prep: '', status: 'rencana' };
     let grade = (unitOf(f.units[0]) || {}).grade || D.getGrade();
@@ -243,42 +242,42 @@
       const prepKey = 'metiq_prep_' + (m ? m.id : 'baru'); let ticks = {}; try { ticks = JSON.parse(localStorage.getItem(prepKey)) || {}; } catch (e) { /* mode privat */ }
       const les = u && LES()[u.id], anim = u && window.METIQ_ANIM && window.METIQ_ANIM.has(u.id);
       const prep = u ? [
-        ['materi', `Baca materi ${esc(u.name)}${les ? `: ${les.parts.map((p) => esc(p.t)).join(', ')}` : ''}`, les ? `<a href="#/pelajaran/${u.id}">Buka materi</a>` : ''],
-        ...(anim ? [['anim', 'Tonton animasi pembuka bab ini sekali, supaya siap menjelaskannya', `<a href="#/kelas/${u.id}/buka">Pratinjau di layar</a>`]] : []),
-        ['questions', `Coba beberapa soal ke depan (${u.skills.length} jenis soal di bab ini)`, `<a href="#/kelas/${u.id}/maju">Pratinjau soal</a>`],
-        ['tim', 'Rencanakan pembagian dua tim untuk Tarik Tambang atau Panjat Pinang', ''],
-        ['alat', 'Pastikan TV atau proyektor menyala dan Metiq terbuka di sana', ''],
-        ['tugas', 'Tugas setelah materi: siswa membawa perangkat, atau siapkan lembar cetak', '<a href="#/guru/sesi/baru-tugas">Siapkan tugas</a>'],
+        ['materi', `Read material ${esc(u.name)}${les ? `: ${les.parts.map((p) => esc(p.t)).join(', ')}` : ''}`, les ? `<a href="#/pelajaran/${u.id}">Open material</a>` : ''],
+        ...(anim ? [['anim', 'Watch this chapter\'s opening animation once so you are ready to explain it', `<a href="#/kelas/${u.id}/buka">Preview on screen</a>`]] : []),
+        ['questions', `Try a few problems on screen (${u.skills.length} question types in this chapter)`, `<a href="#/kelas/${u.id}/maju">Preview problems</a>`],
+        ['tim', 'Plan how to split the class into two teams for Tug of War or Pole Climb', ''],
+        ['alat', 'Make sure the TV or projector is on and Metiq is open there', ''],
+        ['tugas', 'Task after the material: students bring devices, or prepare printed sheets', '<a href="#/guru/sesi/baru-tugas">Prepare task</a>'],
       ] : [];
-      box.innerHTML = `<button class="back link" data-jd="back">← Jadwal</button>
-        <section class="card jd-head"><div class="rhead"><h2>${m ? `${u ? u.icon + ' ' + esc(u.name) : esc(f.title || 'Pertemuan')}` : '➕ Pertemuan baru'}</h2><span class="grow"></span>${m ? statPill(f) : ''}</div>
-          ${m ? `<p class="muted">${fmtD(f.date, true)} · ${esc((allCls.find((c) => c.id === f.classId) || {}).name || '')}${f.status === 'rencana' && left >= 0 ? ` · <b>${left === 0 ? 'today' : left === 1 ? 'besok' : left + ' hari lagi'}</b>` : ''}${f.taughtByName ? ` · diajar ${esc(f.taughtByName)}` : ''}</p>` : ''}
-          ${sub ? `<p class="jd-subnote">🤝 Anda menggantikan <b>${esc(f.classTeacherName || 'guru kelas')}</b>${f.subReason ? ` (${esc(f.subReason)})` : ''}. Materi, soal ke depan, dan permainan bisa dipakai seperti biasa. Bintang kelas dan tugas ke perangkat siswa tetap milik guru kelas.</p>`
-    : f.subTeacher ? `<p class="jd-subnote">🤝 Diserahkan ke <b>${esc(f.subTeacherName || '')}</b>${f.subReason ? ` (${esc(f.subReason)})` : ''}. Pertemuan ini muncul di jadwal dan pengingat rekan Anda. <button class="link" data-jd="unhand">Batalkan penyerahan</button></p>` : ''}
-          <div class="row-btn left">${m && (f.status === 'rencana' || f.status === 'berlangsung') ? `<button class="btn" data-jd="start">▶ ${f.status === 'berlangsung' ? 'Lanjutkan di layar' : 'Mulai pertemuan'}</button>` : ''}
-            ${m && (f.status === 'berlangsung' || (f.status === 'rencana' && f.date <= t)) ? '<button class="btn ghost" data-jd="finish">⏹ Tandai selesai</button>' : ''}
-            ${m && !sub && !f.subTeacher && (f.status === 'rencana' || f.status === 'berlangsung') ? '<button class="btn ghost sm" data-jd="hand">🤝 Serahkan ke rekan</button>' : ''}
-            ${m && !sub && f.status === 'rencana' ? '<button class="btn ghost sm" data-jd="cancel">🚫 Batalkan (libur, rapat)</button>' : ''}
-            ${m && !sub && f.status !== 'rencana' ? '<button class="btn ghost sm" data-jd="reopen">↩ Kembalikan ke rencana</button>' : ''}
-            ${m && !sub && (f.status === 'rencana' || f.status === 'batal') ? '<button class="btn ghost sm danger" data-jd="del">🗑️ Hapus</button>' : ''}</div>
-          ${hand ? `<div class="jd-hand">${hand === 'loading' ? D.loadingHTML : !hand.length ? '<p class="muted">Belum ada rekan guru lain di sekolah ini. Admin sekolah bisa menambahkan guru di 🏫 Sekolah → Kelola guru.</p>'
-    : `<h3>🤝 Serahkan pertemuan ini ke rekan</h3><p class="small muted">Rekan Anda melihat pertemuan ini di jadwalnya, mendapat pengingat, dan bisa memulai serta menyelesaikannya. Kelas tetap milik Anda.</p>
-            <div class="jd-grid"><label>Rekan guru<select name="jdsub">${hand.map((t) => `<option value="${esc(t.id)}">${esc(t.name)}</option>`).join('')}</select></label>
-              <label>Alasan<select name="jdwhy">${REASONS.map((r) => `<option>${r}</option>`).join('')}</select></label></div>
-            <label class="jd-lbl">Pesan untuk rekan (boleh kosong)<input name="jdmsg" maxlength="140" placeholder="mis. Lanjut dari halaman 34, siswa sudah dibagi tim"></label>
-            <div class="row-btn left"><button class="btn sm" data-jd="handsave">🤝 Serahkan</button><button class="btn ghost sm" data-jd="handclose">Batal</button></div>`}</div>` : ''}
+      box.innerHTML = `<button class="back link" data-jd="back">← Schedule</button>
+        <section class="card jd-head"><div class="rhead"><h2>${m ? `${u ? u.icon + ' ' + esc(u.name) : esc(f.title || 'Meeting')}` : '➕ New meeting'}</h2><span class="grow"></span>${m ? statPill(f) : ''}</div>
+          ${m ? `<p class="muted">${fmtD(f.date, true)} · ${esc((allCls.find((c) => c.id === f.classId) || {}).name || '')}${f.status === 'rencana' && left >= 0 ? ` · <b>${left === 0 ? 'today' : left === 1 ? 'tomorrow' : left + ' days left'}</b>` : ''}${f.taughtByName ? ` · taught by ${esc(f.taughtByName)}` : ''}</p>` : ''}
+          ${sub ? `<p class="jd-subnote">🤝 You are substituting for <b>${esc(f.classTeacherName || 'class teacher')}</b>${f.subReason ? ` (${esc(f.subReason)})` : ''}. Material, problems on screen, and games can be used as usual. Class stars and tasks to student devices still belong to the class teacher.</p>`
+    : f.subTeacher ? `<p class="jd-subnote">🤝 Handed over to <b>${esc(f.subTeacherName || '')}</b>${f.subReason ? ` (${esc(f.subReason)})` : ''}. This meeting appears in your colleague's schedule and reminders. <button class="link" data-jd="unhand">Cancel handover</button></p>` : ''}
+          <div class="row-btn left">${m && (f.status === 'rencana' || f.status === 'berlangsung') ? `<button class="btn" data-jd="start">▶ ${f.status === 'berlangsung' ? 'Continue on screen' : 'Start meeting'}</button>` : ''}
+            ${m && (f.status === 'berlangsung' || (f.status === 'rencana' && f.date <= t)) ? '<button class="btn ghost" data-jd="finish">⏹ Mark complete</button>' : ''}
+            ${m && !sub && !f.subTeacher && (f.status === 'rencana' || f.status === 'berlangsung') ? '<button class="btn ghost sm" data-jd="hand">🤝 Hand over to a colleague</button>' : ''}
+            ${m && !sub && f.status === 'rencana' ? '<button class="btn ghost sm" data-jd="cancel">🚫 Cancel (holiday, staff meeting)</button>' : ''}
+            ${m && !sub && f.status !== 'rencana' ? '<button class="btn ghost sm" data-jd="reopen">↩ Return to plan</button>' : ''}
+            ${m && !sub && (f.status === 'rencana' || f.status === 'batal') ? '<button class="btn ghost sm danger" data-jd="del">🗑️ Delete</button>' : ''}</div>
+          ${hand ? `<div class="jd-hand">${hand === 'loading' ? D.loadingHTML : !hand.length ? '<p class="muted">No other teachers at this school yet. The school admin can add teachers in 🏫 School → Manage teachers.</p>'
+    : `<h3>🤝 Hand this meeting over to a colleague</h3><p class="small muted">Your colleague sees this meeting in their schedule, gets a reminder, and can start and complete it. The class remains yours.</p>
+            <div class="jd-grid"><label>Colleague<select name="jdsub">${hand.map((t) => `<option value="${esc(t.id)}">${esc(t.name)}</option>`).join('')}</select></label>
+              <label>Reason<select name="jdwhy">${REASONS.map((r) => `<option>${r}</option>`).join('')}</select></label></div>
+            <label class="jd-lbl">Message for your colleague (optional)<input name="jdmsg" maxlength="140" placeholder="e.g. Continue from page 34; students are already split into teams"></label>
+            <div class="row-btn left"><button class="btn sm" data-jd="handsave">🤝 Hand over</button><button class="btn ghost sm" data-jd="handclose">Cancel</button></div>`}</div>` : ''}
           <div id="jd-finbox"></div></section>
-        ${f.status === 'selesai' ? `<section class="card"><h2>📝 Ringkasan</h2><div class="jd-chips">${autoChips(f.summary || {})}<span>${(TUNTAS.find((x) => x[0] === (f.summary || {}).tuntas) || ['', 'Materi: –'])[1]}</span>${(f.summary || {}).via === 'manual' ? '<span>✍️ ditandai manual</span>' : ''}</div>${f.note ? `<p>${esc(f.note)}</p>` : ''}<p class="small muted">Selesai ${f.endedAt ? new Date(f.endedAt).toLocaleString('en-US', { day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit' }) : ''}</p></section>` : ''}
-        ${prep.length && f.status !== 'selesai' ? `<section class="card"><h2>📋 Yang perlu disiapkan</h2><p class="small muted">Centang yang sudah siap. Metiq mengingatkan dua hari sebelumnya.</p>
+        ${f.status === 'selesai' ? `<section class="card"><h2>📝 Summary</h2><div class="jd-chips">${autoChips(f.summary || {})}<span>${(TUNTAS.find((x) => x[0] === (f.summary || {}).tuntas) || ['', 'Material: –'])[1]}</span>${(f.summary || {}).via === 'manual' ? '<span>✍️ marked manually</span>' : ''}</div>${f.note ? `<p>${esc(f.note)}</p>` : ''}<p class="small muted">Completed ${f.endedAt ? new Date(f.endedAt).toLocaleString('en-US', { day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit' }) : ''}</p></section>` : ''}
+        ${prep.length && f.status !== 'selesai' ? `<section class="card"><h2>📋 What to prepare</h2><p class="small muted">Check what is ready. Metiq reminds you two days before.</p>
           ${prep.map(([k, txt, link]) => `<label class="jd-prep"><input type="checkbox" data-jd="tick" data-k="${k}" ${ticks[k] ? 'checked' : ''}><span class="grow">${txt}</span>${link}</label>`).join('')}</section>` : ''}
-        ${sub ? '' : `<section class="card"><h2>${m ? '✏️ Ubah pertemuan' : 'Isi pertemuan'}</h2><form class="jd-form" data-jd="form">
+        ${sub ? '' : `<section class="card"><h2>${m ? '✏️ Edit meeting' : 'Meeting content'}</h2><form class="jd-form" data-jd="form">
           <div class="jd-grid"><label>Date<input type="date" name="date" value="${f.date}" ${locked ? 'disabled' : ''} required></label>
             <label>Grade<select name="classId">${allCls.map((c) => `<option value="${c.id}" ${c.id === f.classId ? 'selected' : ''}>${esc(c.name)}</option>`).join('')}</select></label>
             <label>Level<select name="grade" data-jd="grade">${D.GRADES.map((g) => `<option value="${g.id}" ${g.id === grade ? 'selected' : ''}>${esc(g.name)}</option>`).join('')}</select></label>
-            <label>Chapter<select name="unit"><option value="">– Tanpa bab (pengulangan, ulangan) –</option>${D.unitsOf(grade).map((x) => `<option value="${x.id}" ${f.units[0] === x.id ? 'selected' : ''}>${x.icon} ${esc(x.id)}. ${esc(x.name)}</option>`).join('')}</select></label></div>
-          <label>Judul (boleh kosong)<input name="title" value="${esc(f.title || '')}" maxlength="120" placeholder="mis. Ulangan harian bab 4"></label>
-          <label>Catatan persiapan (hanya untuk Anda)<textarea name="prep" rows="2" maxlength="1000">${esc(f.prep || '')}</textarea></label>
-          <button class="btn">${m ? '💾 Simpan perubahan' : '💾 Simpan pertemuan'}</button></form></section>`}`;
+            <label>Chapter<select name="unit"><option value="">– No chapter (review, quiz) –</option>${D.unitsOf(grade).map((x) => `<option value="${x.id}" ${f.units[0] === x.id ? 'selected' : ''}>${x.icon} ${esc(x.id)}. ${esc(x.name)}</option>`).join('')}</select></label></div>
+          <label>Title (optional)<input name="title" value="${esc(f.title || '')}" maxlength="120" placeholder="e.g. Chapter 4 quiz"></label>
+          <label>Preparation notes (only for you)<textarea name="prep" rows="2" maxlength="1000">${esc(f.prep || '')}</textarea></label>
+          <button class="btn">${m ? '💾 Save changes' : '💾 Save meeting'}</button></form></section>`}`;
     };
     draw();
     box.onchange = (e) => {
@@ -288,30 +287,30 @@
     box.onsubmit = async (e) => {
       e.preventDefault(); const fd = new FormData(e.target);
       const item = { id: m ? m.id : '', classId: fd.get('classId'), date: fd.get('date') || f.date, units: fd.get('unit') ? [fd.get('unit')] : [], title: (fd.get('title') || '').trim(), note: f.note || '', prep: (fd.get('prep') || '').trim() };
-      if (!item.units.length && !item.title) return D.toast('Pilih bab, atau tulis judul pertemuan');
-      try { const ids = await Meet.save([item]); D.toast('Tersimpan ✔'); refresh(ctx, true); if (m) detail(box, ctx, m.id); else D.go('#/guru/jadwal/' + ids[0]); } catch (er) { D.toast(esc(errMsg(er))); }
+      if (!item.units.length && !item.title) return D.toast('Choose a chapter, or write a meeting title');
+      try { const ids = await Meet.save([item]); D.toast('Saved ✔'); refresh(ctx, true); if (m) detail(box, ctx, m.id); else D.go('#/guru/jadwal/' + ids[0]); } catch (er) { D.toast(esc(errMsg(er))); }
     };
     box.onclick = async (e) => {
       const b = e.target.closest('[data-jd]'); if (!b || b.tagName === 'INPUT' || b.tagName === 'SELECT' || b.tagName === 'FORM') return;
       const k = b.dataset.jd, run = async (p, msg) => { try { await p; D.toast(msg); refresh(ctx, true); detail(box, ctx, m.id); } catch (er) { D.toast(esc(errMsg(er))); } };
       if (k === 'back') return D.go('#/guru/jadwal');
       if (k === 'start') return startMeeting(m, ctx);
-      if (k === 'cancel') { const why = prompt('Alasan dibatalkan (mis. libur nasional, rapat guru):', ''); if (why === null) return; return run(Meet.status(m.id, 'batal', null, why), 'Pertemuan dibatalkan'); }
-      if (k === 'reopen') { if (!confirm('Kembalikan pertemuan ini ke rencana? Ringkasannya akan dihapus.')) return; return run(Meet.status(m.id, 'rencana', null, null), 'Dikembalikan ke rencana'); }
-      if (k === 'del') { if (!confirm('Hapus pertemuan ini dari jadwal?')) return; try { await Meet.del([m.id]); D.toast('Dihapus'); refresh(ctx, true); D.go('#/guru/jadwal'); } catch (er) { D.toast(esc(errMsg(er))); } return; }
+      if (k === 'cancel') { const why = prompt('Reason for canceling (e.g. national holiday, teacher meeting):', ''); if (why === null) return; return run(Meet.status(m.id, 'batal', null, why), 'Meeting canceled'); }
+      if (k === 'reopen') { if (!confirm('Return this meeting to the plan? Its summary will be deleted.')) return; return run(Meet.status(m.id, 'rencana', null, null), 'Returned to plan'); }
+      if (k === 'del') { if (!confirm('Remove this meeting from the schedule?')) return; try { await Meet.del([m.id]); D.toast('Deleted'); refresh(ctx, true); D.go('#/guru/jadwal'); } catch (er) { D.toast(esc(errMsg(er))); } return; }
       if (k === 'finish') {
         const fb = box.querySelector('#jd-finbox');
-        fb.innerHTML = `${finishHTML(null, f.note)}<div class="row-btn left"><button class="btn" data-jd="fsave">💾 Simpan</button><button class="btn ghost sm" data-jd="fclose">Batal</button></div>`; return;
+        fb.innerHTML = `${finishHTML(null, f.note)}<div class="row-btn left"><button class="btn" data-jd="fsave">💾 Save</button><button class="btn ghost sm" data-jd="fclose">Cancel</button></div>`; return;
       }
       if (k === 'fclose') { box.querySelector('#jd-finbox').innerHTML = ''; return; }
       if (k === 'hand') { hand = 'loading'; draw(); try { hand = await Meet.colleagues(); } catch (er) { hand = null; D.toast(esc(errMsg(er))); } return draw(); }
       if (k === 'handclose') { hand = null; return draw(); }
       if (k === 'handsave') {
         const hb = box.querySelector('.jd-hand'), tid = hb.querySelector('[name=jdsub]').value, why = hb.querySelector('[name=jdwhy]').value, msg = hb.querySelector('[name=jdmsg]').value.trim();
-        return run(Meet.handover(m.id, tid, msg ? `${why}. ${msg}` : why), `Diserahkan ke ${(hand.find((t) => t.id === tid) || {}).name || 'rekan'} ✔`);
+        return run(Meet.handover(m.id, tid, msg ? `${why}. ${msg}` : why), `Handed over to ${(hand.find((t) => t.id === tid) || {}).name || 'rekan'} ✔`);
       }
-      if (k === 'unhand') { if (!confirm('Batalkan penyerahan? Pertemuan kembali menjadi tanggung jawab Anda.')) return; return run(Meet.handover(m.id, '', ''), 'Penyerahan dibatalkan'); }
-      if (k === 'fsave') { const r = readFinish(box.querySelector('#jd-finbox')); if (active() && active().id === m.id) setActive(null); return run(Meet.status(m.id, 'selesai', { tuntas: r.tuntas, via: 'manual' }, r.note), 'Pertemuan tercatat selesai ✔'); }
+      if (k === 'unhand') { if (!confirm('Cancel the handover? The meeting returns to your responsibility.')) return; return run(Meet.handover(m.id, '', ''), 'Handover canceled'); }
+      if (k === 'fsave') { const r = readFinish(box.querySelector('#jd-finbox')); if (active() && active().id === m.id) setActive(null); return run(Meet.status(m.id, 'selesai', { tuntas: r.tuntas, via: 'manual' }, r.note), 'Meeting marked complete ✔'); }
     };
   }
 
@@ -324,14 +323,14 @@
     const units = D.unitsOf(w.grade).filter((u) => w.units.includes(u.id));
     const want = (u) => (w.per === 'auto' ? Math.min(4, Math.max(1, ((LES()[u.id] || {}).parts || []).length || 1)) : +w.per);
     let per = units.map(want), warn = '';
-    if (per.reduce((a, b) => a + b, 0) > dates.length) { per = units.map(() => 1); warn = 'Tanggal tidak cukup, jadi setiap bab mendapat 1 pertemuan.'; }
-    const items = []; units.forEach((u, i) => { for (let k = 0; k < per[i]; k++) items.push({ units: [u.id], title: per[i] > 1 ? `Bagian ${k + 1} dari ${per[i]}` : '' }); if (w.ulangan) items.push({ units: [u.id], title: `Ulangan: ${u.name}`, extra: true }); });
+    if (per.reduce((a, b) => a + b, 0) > dates.length) { per = units.map(() => 1); warn = 'There are not enough dates, so each chapter gets 1 meeting.'; }
+    const items = []; units.forEach((u, i) => { for (let k = 0; k < per[i]; k++) items.push({ units: [u.id], title: per[i] > 1 ? `Part ${k + 1} of ${per[i]}` : '' }); if (w.ulangan) items.push({ units: [u.id], title: `Quiz: ${u.name}`, extra: true }); });
     // ulangan bab hanya bila tanggal masih cukup
     let list = items.filter((x) => !x.extra);
     if (w.ulangan) { const room = dates.length - list.length; let added = 0; list = []; items.forEach((x) => { if (!x.extra) list.push(x); else if (added < room) { list.push(x); added++; } }); }
-    if (list.length > dates.length) { warn = `${list.length - dates.length} pertemuan tidak muat sampai tanggal selesai. Tambah hari mengajar atau kurangi bab.`; list = list.slice(0, dates.length); }
+    if (list.length > dates.length) { warn = `${list.length - dates.length} meetings do not fit before the end date. Add teaching days or reduce chapters.`; list = list.slice(0, dates.length); }
     const rest = dates.length - list.length;
-    for (let k = 0; k < rest; k++) list.push({ units: [], title: k === rest - 1 ? 'Pengulangan dan persiapan ujian semester' : 'Pengulangan' });
+    for (let k = 0; k < rest; k++) list.push({ units: [], title: k === rest - 1 ? 'Review and semester exam preparation' : 'Review' });
     return { rows: list.map((x, i) => Object.assign({ date: dates[i] }, x)), dates: dates.length, need: units.length, warn };
   }
   function normDate(s) {
@@ -344,20 +343,20 @@
     if (!W) { const g = D.getGrade(); W = { classes: [ctx.c.id], from: today(), to: semesterEnd(today()), days: [], hol: '', grade: g, units: D.unitsOf(g).map((u) => u.id), per: 'auto', ulangan: true }; }
     const draw = () => {
       const p = W.days.length && W.units.length ? plan(W) : null;
-      box.innerHTML = `<button class="back link" data-jw="back">← Jadwal</button>
-        <section class="card"><h2>🗓️ Jadwal satu semester</h2><p class="small muted">Pilih kelas, hari mengajar, dan bab. Metiq membagi bab ke tanggal-tanggal mengajar secara berurutan. Setelah tersimpan, setiap pertemuan masih bisa diubah, dibatalkan, atau dipindah.</p>
-          <div class="jd-wz"><div><h3>1. Kelas</h3>${cls.map((c) => `<label class="ss-chk"><input type="checkbox" data-jw="cls" value="${c.id}" ${W.classes.includes(c.id) ? 'checked' : ''}> ${esc(c.name)}</label>`).join('')}<p class="small muted">Kelas dengan hari mengajar yang berbeda? Buat jadwalnya satu per satu.</p></div>
-            <div><h3>2. Tanggal</h3><div class="jd-grid"><label>Start<input type="date" data-jw="from" value="${W.from}"></label><label>Done<input type="date" data-jw="to" value="${W.to}"></label></div>
-              <p class="jd-q">Hari mengajar</p><div class="jd-days">${[1, 2, 3, 4, 5, 6].map((d) => `<label class="${W.days.includes(d) ? 'on' : ''}"><input type="checkbox" data-jw="day" value="${d}" ${W.days.includes(d) ? 'checked' : ''}>${HARI[d].slice(0, 3)}</label>`).join('')}</div>
-              <label class="jd-lbl">Tanggal libur (boleh kosong, pisahkan dengan koma)<input data-jw="hol" value="${esc(W.hol)}" placeholder="mis. 25/12/2026, 1/1/2027"></label></div>
-            <div><h3>3. Bab</h3><label class="jd-lbl">Level<select data-jw="grade">${D.GRADES.map((g) => `<option value="${g.id}" ${g.id === W.grade ? 'selected' : ''}>${esc(g.name)}</option>`).join('')}</select></label>
+      box.innerHTML = `<button class="back link" data-jw="back">← Schedule</button>
+        <section class="card"><h2>🗓️ One-semester schedule</h2><p class="small muted">Choose a class, teaching days, and chapters. Metiq distributes chapters across teaching dates in order. After saving, each meeting can still be edited, canceled, or moved.</p>
+          <div class="jd-wz"><div><h3>1. Class</h3>${cls.map((c) => `<label class="ss-chk"><input type="checkbox" data-jw="cls" value="${c.id}" ${W.classes.includes(c.id) ? 'checked' : ''}> ${esc(c.name)}</label>`).join('')}<p class="small muted">Classes with different teaching days? Create their schedules one at a time.</p></div>
+            <div><h3>2. Dates</h3><div class="jd-grid"><label>Start<input type="date" data-jw="from" value="${W.from}"></label><label>Done<input type="date" data-jw="to" value="${W.to}"></label></div>
+              <p class="jd-q">Teaching days</p><div class="jd-days">${[1, 2, 3, 4, 5, 6].map((d) => `<label class="${W.days.includes(d) ? 'on' : ''}"><input type="checkbox" data-jw="day" value="${d}" ${W.days.includes(d) ? 'checked' : ''}>${HARI[d].slice(0, 3)}</label>`).join('')}</div>
+              <label class="jd-lbl">Holiday dates (optional, separate with commas)<input data-jw="hol" value="${esc(W.hol)}" placeholder="e.g. 25/12/2026, 1/1/2027"></label></div>
+            <div><h3>3. Chapters</h3><label class="jd-lbl">Level<select data-jw="grade">${D.GRADES.map((g) => `<option value="${g.id}" ${g.id === W.grade ? 'selected' : ''}>${esc(g.name)}</option>`).join('')}</select></label>
               <div class="ss-sks">${D.unitsOf(W.grade).map((u) => `<label class="ss-chk"><input type="checkbox" data-jw="unit" value="${u.id}" ${W.units.includes(u.id) ? 'checked' : ''}> ${u.icon} <b>${esc(u.id)}</b> ${esc(u.name)}</label>`).join('')}</div>
-              <label class="jd-lbl">Pertemuan per bab<select data-jw="per"><option value="auto" ${W.per === 'auto' ? 'selected' : ''}>Otomatis (sesuai banyak materi)</option>${[1, 2, 3, 4].map((n) => `<option value="${n}" ${W.per === String(n) ? 'selected' : ''}>${n} pertemuan</option>`).join('')}</select></label>
-              <label class="ss-chk"><input type="checkbox" data-jw="ulangan" ${W.ulangan ? 'checked' : ''}> Tambahkan ulangan setelah setiap bab bila tanggalnya cukup</label></div></div></section>
-        <section class="card"><h2>👀 Pratinjau</h2>${!W.days.length ? '<p class="muted">Pilih hari mengajar dulu.</p>' : !W.units.length ? '<p class="muted">Pilih minimal satu bab.</p>'
-    : `<p><b>${p.rows.length}</b> pertemuan untuk <b>${W.classes.length}</b> kelas (${p.dates} tanggal mengajar).</p>${p.warn ? `<p class="jd-warn">⚠️ ${esc(p.warn)}</p>` : ''}
+              <label class="jd-lbl">Meetings per chapter<select data-jw="per"><option value="auto" ${W.per === 'auto' ? 'selected' : ''}>Automatic (based on amount of material)</option>${[1, 2, 3, 4].map((n) => `<option value="${n}" ${W.per === String(n) ? 'selected' : ''}>${n} meetings</option>`).join('')}</select></label>
+              <label class="ss-chk"><input type="checkbox" data-jw="ulangan" ${W.ulangan ? 'checked' : ''}> Add a quiz after each chapter if there are enough dates</label></div></div></section>
+        <section class="card"><h2>👀 Preview</h2>${!W.days.length ? '<p class="muted">Choose teaching days first.</p>' : !W.units.length ? '<p class="muted">Choose at least one chapter.</p>'
+    : `<p><b>${p.rows.length}</b> meetings for <b>${W.classes.length}</b> classes (${p.dates} teaching dates).</p>${p.warn ? `<p class="jd-warn">⚠️ ${esc(p.warn)}</p>` : ''}
           <div class="jd-prev">${p.rows.map((r, i) => { const u = unitOf(r.units[0]); return `<div><span class="jd-n">${i + 1}</span><span class="jd-pd">${fmtD(r.date)}</span><span class="grow">${u ? `${u.icon} ${esc(u.name)}` : '🔁'} <small>${esc(r.title)}</small></span></div>`; }).join('')}</div>`}</section>
-        <div class="ss-bfoot"><span class="grow">${p ? `${p.rows.length * W.classes.length} pertemuan akan dibuat` : ''}</span><button class="btn" data-jw="save" ${p && p.rows.length && W.classes.length ? '' : 'disabled'}>💾 Simpan jadwal</button></div>`;
+        <div class="ss-bfoot"><span class="grow">${p ? `${p.rows.length * W.classes.length} meetings will be created` : ''}</span><button class="btn" data-jw="save" ${p && p.rows.length && W.classes.length ? '' : 'disabled'}>💾 Save schedule</button></div>`;
     };
     draw();
     box.onchange = (e) => {
@@ -371,7 +370,7 @@
       if (k === 'unit') W.units = [...box.querySelectorAll('[data-jw=unit]:checked')].map((x) => x.value);
       if (k === 'per') W.per = e.target.value;
       if (k === 'ulangan') W.ulangan = e.target.checked;
-      if (diffDays(W.to, W.from) > 380) { W.to = addDays(W.from, 380); D.toast('Satu jadwal paling panjang sekitar satu tahun'); }
+      if (diffDays(W.to, W.from) > 380) { W.to = addDays(W.from, 380); D.toast('One schedule can span up to about a year'); }
       draw();
     };
     box.onclick = async (e) => {
@@ -379,15 +378,15 @@
       if (b.dataset.jw === 'back') return D.go('#/guru/jadwal');
       if (b.dataset.jw === 'save') {
         const p = plan(W), items = W.classes.flatMap((cid) => p.rows.map((r) => ({ classId: cid, date: r.date, units: r.units, title: r.title, note: '', prep: '' })));
-        if (items.length > 600) return D.toast('Terlalu banyak sekaligus. Simpan untuk lebih sedikit kelas.');
+        if (items.length > 600) return D.toast('Too many at once. Save for fewer classes.');
         b.disabled = true;
-        try { await Meet.save(items); D.toast(`${items.length} pertemuan tersimpan ✔`); W = null; refresh(ctx, true); D.go('#/guru/jadwal'); } catch (er) { b.disabled = false; D.toast(esc(errMsg(er))); }
+        try { await Meet.save(items); D.toast(`${items.length} meetings saved ✔`); W = null; refresh(ctx, true); D.go('#/guru/jadwal'); } catch (er) { b.disabled = false; D.toast(esc(errMsg(er))); }
       }
     };
   }
 
   /* ---------- Laporan koordinator: semua guru di sekolah ---------- */
-  const RP = [['7', '7 hari terakhir'], ['bulan', 'This month'], ['semester', 'Semester ini']];
+  const RP = [['7', 'Last 7 days'], ['bulan', 'This month'], ['semester', 'This semester']];
   function range(k) {
     const t = today(), d = parse(t);
     if (k === '7') return [addDays(t, -6), t];
@@ -411,27 +410,27 @@
     const rows = Object.entries(teachers).map(([id, x]) => Object.assign({ id }, x, { st: stats(x.ms), late: x.ms.filter((m) => m.status === 'selesai' && m.endedAt && iso(new Date(m.endedAt)) > m.date).length }))
       .sort((a, b) => (a.ms.length ? 0 : 1) - (b.ms.length ? 0 : 1) || (a.st.pct ?? 101) - (b.st.pct ?? 101));
     const tot = stats(inRange);
-    el.innerHTML = `<section class="card"><div class="rhead"><h2>📅 Pertemuan guru</h2><span class="grow"></span><button class="btn ghost sm" data-jr="csv">⬇️ Download CSV</button></div>
-        <p class="small infonote">ℹ️ Keterlaksanaan jadwal mengajar matematika: berapa pertemuan yang direncanakan sudah dilaksanakan dan ditandai selesai oleh guru. Gunakan untuk pendampingan, bukan satu-satunya dasar penilaian kinerja. Pertemuan yang dibatalkan (libur, rapat) tidak dihitung terlewat.</p>
+    el.innerHTML = `<section class="card"><div class="rhead"><h2>📅 Teacher meetings</h2><span class="grow"></span><button class="btn ghost sm" data-jr="csv">⬇️ Download CSV</button></div>
+        <p class="small infonote">ℹ️ Math teaching schedule completion: how many planned meetings have been held and marked complete by the teacher. Use it for coaching, not as the only basis for performance assessment. Canceled meetings (holidays, staff meetings) are not counted as missed.</p>
         <div class="vzpills">${RP.map(([k, l]) => `<button class="${RS.per === k ? 'on' : ''}" data-jr="per" data-v="${k}">${l}</button>`).join('')}</div>
-        <div class="jd-stats"><div><b>${tot.pct == null ? '–' : tot.pct + '%'}</b><span>keterlaksanaan</span></div><div><b>${tot.done}<small>/${tot.due}</small></b><span>pertemuan selesai</span></div><div class="${tot.missed ? 'warn' : ''}"><b>${tot.missed}</b><span>terlewat</span></div><div><b>${tot.tuntas}</b><span>materi tuntas</span></div></div>
-        <div class="tscroll"><table class="tbl jd-rep"><thead><tr><th>Teacher</th><th>Grade</th><th>Keterlaksanaan</th><th>Done</th><th>Terlewat</th><th>Dibatalkan</th><th>Digantikan rekan</th><th>Materi tuntas</th><th>7 hari ke depan</th><th></th></tr></thead><tbody>
+        <div class="jd-stats"><div><b>${tot.pct == null ? '–' : tot.pct + '%'}</b><span>completion</span></div><div><b>${tot.done}<small>/${tot.due}</small></b><span>meetings completed</span></div><div class="${tot.missed ? 'warn' : ''}"><b>${tot.missed}</b><span>missed</span></div><div><b>${tot.tuntas}</b><span>material complete</span></div></div>
+        <div class="tscroll"><table class="tbl jd-rep"><thead><tr><th>Teacher</th><th>Grade</th><th>Completion</th><th>Done</th><th>Missed</th><th>Canceled</th><th>Covered by a colleague</th><th>Material complete</th><th>Next 7 days</th><th></th></tr></thead><tbody>
         ${rows.map((r) => `<tr class="${r.ms.length ? '' : 'muted'}"><td><b>${esc(r.name)}</b></td><td>${r.classes.map((c) => esc(c.name)).join(', ')}</td>
-          <td>${r.ms.length ? `<span class="ss-bar"><i class="${r.st.pct >= 90 ? 'g' : r.st.pct >= 70 ? 'y' : 'r'}" style="width:${r.st.pct || 0}%"></i></span> <b>${r.st.pct == null ? '–' : r.st.pct + '%'}</b>` : '<small>Belum membuat jadwal</small>'}</td>
-          <td>${r.st.done}/${r.st.due}${r.late ? ` <small class="muted">(${r.late} ditandai belakangan)</small>` : ''}</td><td>${r.st.missed ? `<b class="jd-bad">${r.st.missed}</b>` : 0}</td><td>${r.st.off}</td><td>${r.ms.filter((m) => m.subTeacher).length}</td><td>${r.st.tuntas}</td><td>${r.next.length}</td>
-          <td>${r.ms.length ? `<button class="btn ghost xs" data-jr="open" data-id="${esc(r.id)}">${RS.open === r.id ? 'Close' : 'Rincian'}</button>` : ''}</td></tr>
-          ${RS.open === r.id ? `<tr class="jd-detail"><td colspan="10">${r.ms.slice().reverse().map((m) => `<div class="jd-drow"><span class="jd-pd">${fmtD(m.date)}</span><span>${esc(cmap[m.classId].name)}</span><span class="grow">${unitTxt(m)}${m.title && (m.units || []).length ? ` <small>${esc(m.title)}</small>` : ''}${m.subTeacher ? `<small class="jd-sub">🤝 digantikan ${esc(m.subTeacherName || '')}${m.subReason ? ' · ' + esc(m.subReason) : ''}</small>` : ''}${m.note ? `<small class="jd-note">📝 ${esc(m.note)}</small>` : ''}</span>
-            ${m.status === 'selesai' ? `<span class="jd-chips sm">${m.summary && m.summary.tuntas ? `<span>${(TUNTAS.find((x) => x[0] === m.summary.tuntas) || ['', ''])[1]}</span>` : ''}${m.summary && m.summary.mins ? `<span>⏱️ ${m.summary.mins} mnt</span>` : ''}${m.summary && m.summary.via === 'layar' ? '<span>📺 di layar</span>' : ''}</span>` : ''}${statPill(m)}</div>`).join('')}</td></tr>` : ''}`).join('')}
+          <td>${r.ms.length ? `<span class="ss-bar"><i class="${r.st.pct >= 90 ? 'g' : r.st.pct >= 70 ? 'y' : 'r'}" style="width:${r.st.pct || 0}%"></i></span> <b>${r.st.pct == null ? '–' : r.st.pct + '%'}</b>` : '<small>No schedule yet</small>'}</td>
+          <td>${r.st.done}/${r.st.due}${r.late ? ` <small class="muted">(${r.late} marked later)</small>` : ''}</td><td>${r.st.missed ? `<b class="jd-bad">${r.st.missed}</b>` : 0}</td><td>${r.st.off}</td><td>${r.ms.filter((m) => m.subTeacher).length}</td><td>${r.st.tuntas}</td><td>${r.next.length}</td>
+          <td>${r.ms.length ? `<button class="btn ghost xs" data-jr="open" data-id="${esc(r.id)}">${RS.open === r.id ? 'Close' : 'Details'}</button>` : ''}</td></tr>
+          ${RS.open === r.id ? `<tr class="jd-detail"><td colspan="10">${r.ms.slice().reverse().map((m) => `<div class="jd-drow"><span class="jd-pd">${fmtD(m.date)}</span><span>${esc(cmap[m.classId].name)}</span><span class="grow">${unitTxt(m)}${m.title && (m.units || []).length ? ` <small>${esc(m.title)}</small>` : ''}${m.subTeacher ? `<small class="jd-sub">🤝 covered by ${esc(m.subTeacherName || '')}${m.subReason ? ' · ' + esc(m.subReason) : ''}</small>` : ''}${m.note ? `<small class="jd-note">📝 ${esc(m.note)}</small>` : ''}</span>
+            ${m.status === 'selesai' ? `<span class="jd-chips sm">${m.summary && m.summary.tuntas ? `<span>${(TUNTAS.find((x) => x[0] === m.summary.tuntas) || ['', ''])[1]}</span>` : ''}${m.summary && m.summary.mins ? `<span>⏱️ ${m.summary.mins} min</span>` : ''}${m.summary && m.summary.via === 'layar' ? '<span>📺 on screen</span>' : ''}</span>` : ''}${statPill(m)}</div>`).join('')}</td></tr>` : ''}`).join('')}
         </tbody></table></div></section>`;
     el.onclick = (e) => {
       const b = e.target.closest('[data-jr]'); if (!b) return;
       if (b.dataset.jr === 'per') { RS.per = b.dataset.v; return schoolReport(el, ctx); }
       if (b.dataset.jr === 'open') { RS.open = RS.open === b.dataset.id ? '' : b.dataset.id; return schoolReport(el, ctx); }
       if (b.dataset.jr === 'csv') {
-        const out = [['tanggal', 'guru', 'kelas', 'bab', 'judul', 'status', 'materi', 'minutes', 'cara', 'diajar_oleh', 'pengganti', 'alasan_pengganti', 'catatan']];
-        inRange.forEach((m) => { const c = cmap[m.classId], late = m.status === 'rencana' && m.date < t; out.push([m.date, c.teacherName || '', c.name, (m.units || []).map((u) => (unitOf(u) || {}).name || u).join('; '), m.title || '', late ? 'terlewat' : m.status, (m.summary || {}).tuntas || '', (m.summary || {}).mins || '', (m.summary || {}).via || '', m.taughtByName || '', m.subTeacherName || '', m.subReason || '', m.note || '']); });
+        const out = [['tanggal', 'guru', 'kelas', 'bab', 'title', 'status', 'materi', 'minutes', 'method', 'diajar_oleh', 'substitute', 'alasan_pengganti', 'notes']];
+        inRange.forEach((m) => { const c = cmap[m.classId], late = m.status === 'rencana' && m.date < t; out.push([m.date, c.teacherName || '', c.name, (m.units || []).map((u) => (unitOf(u) || {}).name || u).join('; '), m.title || '', late ? 'missed' : m.status, (m.summary || {}).tuntas || '', (m.summary || {}).mins || '', (m.summary || {}).via || '', m.taughtByName || '', m.subTeacherName || '', m.subReason || '', m.note || '']); });
         const body = out.map((r) => r.map((x) => `"${String(x).replace(/"/g, '""')}"`).join(',')).join('\n');
-        const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob(['﻿' + body], { type: 'text/csv' })); a.download = `pertemuan-guru-${from}-${to}.csv`; document.body.appendChild(a); a.click(); a.remove();
+        const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob(['﻿' + body], { type: 'text/csv' })); a.download = `teacher-meetings-${from}-${to}.csv`; document.body.appendChild(a); a.click(); a.remove();
       }
     };
   }

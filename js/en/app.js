@@ -191,10 +191,11 @@
   const strandUnits = (st, g) => UNITS.filter((u) => (g ? u.grade === g : true) && st.re.test(u.km || ''));
   /* Beranda: kartu kelas per jenjang (jumlah keterampilan nyata), bagian guru dengan komentar guru sungguhan, dan tanya jawab singkat */
   const LSTAGES = ['TK', 'SD', 'SMP', 'SMA'];
+  const stageLabel = (st) => window.METIQ_LANG === 'en' ? ({ TK: 'Pre-K', SD: 'Elementary', SMP: 'Middle', SMA: 'High' }[st] || st) : st;
   function landGradesHTML() {
     const cur = ss.get('lstage', 'SD'), list = menuGrades().filter((g) => (g.stage || 'SD') === cur);
     const card = (g) => { const us = unitsOf(g.id), nsk = us.reduce((t, u) => t + u.skills.length, 0); return `<a class="mq-gcard" href="#/kurikulum/${g.id}" style="--c:${(us[0] || {}).color || '#35e0bd'}"><span class="b">${g.short || g.id}</span><span class="t"><b>${g.name}</b><small>${nsk} skills</small></span><span class="go" aria-hidden="true">›</span></a>`; };
-    return `<div id="lgrades"><div class="mq-lstage" role="tablist">${LSTAGES.map((st) => `<button role="tab" aria-selected="${st === cur}" class="${st === cur ? 'on' : ''}" data-act="lstage" data-s="${st}">${st}</button>`).join('')}</div><div class="mq-gcards">${list.map(card).join('')}</div></div>`;
+    return `<div id="lgrades"><div class="mq-lstage" role="tablist">${LSTAGES.map((st) => `<button role="tab" aria-selected="${st === cur}" class="${st === cur ? 'on' : ''}" data-act="lstage" data-s="${st}">${stageLabel(st)}</button>`).join('')}</div><div class="mq-gcards">${list.map(card).join('')}</div></div>`;
   }
   function landTeachHTML() {
     const [who, role, text] = TESTI.find((x) => /Guru/.test(x[1])) || TESTI[0];
@@ -243,7 +244,7 @@
     // Orang tua tetap di beranda; anak aktif dan daftar anak tampil di kanan atas.
     const pKids = parentKidsOf(ses), pKid = pKids.find((k) => k.id === ses.kid) || pKids[0] || null;
     app.innerHTML = `<div class="mq-land">
-      <header class="mq-lhead"><a class="mq-logo" href="#/"><img src="icons/icon.svg?v=${window.METIQ_ASSET_VERSION}" alt="">Metiq</a><nav class="mq-lnav" aria-label="Navigasi utama"><a href="#/permainan">Permainan</a><a href="#/profesi">Profesi</a><a href="#/olimpiade">Olimpiade</a></nav><span class="mq-lright">${pKid ? parentChipHTML(pKids, pKid) : (ses.role ? accountChip() : '')}<button class="mq-lang" data-act="lang" aria-label="Switch language">${window.METIQ_LANG === 'en' ? 'EN' : 'ID'}<svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M6 9h12l-6 7z"/></svg></button></span></header>
+      <header class="mq-lhead"><a class="mq-logo" href="#/"><img src="icons/icon.svg?v=${window.METIQ_ASSET_VERSION}" alt="">Metiq</a><nav class="mq-lnav" aria-label="Main navigation"><a href="#/permainan">Games</a><a href="#/profesi">Careers</a><a href="#/olimpiade">Olympiad</a></nav><span class="mq-lright">${pKid ? parentChipHTML(pKids, pKid) : (ses.role ? accountChip() : '')}<button class="mq-lang" data-act="lang" aria-label="Switch language">${window.METIQ_LANG === 'en' ? 'EN' : 'ID'}<svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M6 9h12l-6 7z"/></svg></button></span></header>
       <section class="mq-hero">
         <div class="mq-stage" aria-label="Meti and friends"><span class="mq-sym a">+</span><span class="mq-sym b">×</span><span class="mq-sym c">=</span><span class="mq-sym d">7</span>
           <div class="st st-meti">${MQ.svg('hello', { size: 190 })}</div>
@@ -251,12 +252,12 @@
           <div class="st st-nahla"><div class="fly">${MQ.svg('cheer', { size: 86, who: 'nahla', enter: false })}</div></div>
           <div class="st st-lumo"><div class="jump">${MQ.svg('happy', { size: 92, who: 'lumo', enter: false })}</div><svg class="wave" viewBox="0 0 240 30" preserveAspectRatio="none" aria-hidden="true"><path d="M0 15 Q15 3 30 15 T60 15 T90 15 T120 15 T150 15 T180 15 T210 15 T240 15 V30 H0Z"/></svg></div></div>
         <h1>Learning math is <span>fun!</span></h1>
-        <p>TK–SMA practice with reports for teachers and parents.</p>
+        <p>Practice from Pre-K through high school, with reports for teachers and parents.</p>
         ${kid ? `<a class="mq-resume" href="#/belajar"><span class="av">${avHTML(kid.avatar)}</span><span class="grow">${esc(kid.name)}<small style="display:block;font-weight:700;color:#6a7f7a">Continue learning</small></span>›</a>
         <div class="mq-cta"><a class="mq-btn pulse" href="#/belajar"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M7 4.5v15a1 1 0 0 0 1.5.86l12.4-7.5a1 1 0 0 0 0-1.72L8.5 3.64A1 1 0 0 0 7 4.5z"/></svg>Keep learning</a><a class="mq-cta-link" href="#/kode"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round" d="M3 7.5A1.5 1.5 0 0 1 4.5 6h15A1.5 1.5 0 0 1 21 7.5V10a2 2 0 0 0 0 4v2.5a1.5 1.5 0 0 1-1.5 1.5h-15A1.5 1.5 0 0 1 3 16.5V14a2 2 0 0 0 0-4z"/><path fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" d="M9.5 12.5l2 2 3.5-4"/></svg>Learning code</a></div>`
-    : pKid && pKid.classId ? `<a class="mq-resume" href="#/belajar" data-act="askid" data-id="${pKid.id}"><span class="av">${avHTML(pKid.avatar)}</span><span class="grow">${esc(pKid.name)}<small style="display:block;font-weight:700;color:#6a7f7a">Lanjutkan belajarmu</small></span>›</a>
-        <div class="mq-cta"><a class="mq-btn pulse" href="#/belajar" data-act="askid" data-id="${pKid.id}"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M7 4.5v15a1 1 0 0 0 1.5.86l12.4-7.5a1 1 0 0 0 0-1.72L8.5 3.64A1 1 0 0 0 7 4.5z"/></svg>Lanjut belajar</a><button class="mq-cta-link" data-act="kidmenu">Switch student</button></div>
-        <p class="mq-land-alt"><a class="mq-link" href="#/mulai/siswa">Coba dulu dengan data contoh</a></p>`
+    : pKid && pKid.classId ? `<a class="mq-resume" href="#/belajar" data-act="askid" data-id="${pKid.id}"><span class="av">${avHTML(pKid.avatar)}</span><span class="grow">${esc(pKid.name)}<small style="display:block;font-weight:700;color:#6a7f7a">Continue learning</small></span>›</a>
+        <div class="mq-cta"><a class="mq-btn pulse" href="#/belajar" data-act="askid" data-id="${pKid.id}"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M7 4.5v15a1 1 0 0 0 1.5.86l12.4-7.5a1 1 0 0 0 0-1.72L8.5 3.64A1 1 0 0 0 7 4.5z"/></svg>Keep learning</a><button class="mq-cta-link" data-act="kidmenu">Switch student</button></div>
+        <p class="mq-land-alt"><a class="mq-link" href="#/mulai/siswa">Try it with sample data</a></p>`
     : `<div class="mq-roles3" aria-label="Choose how to start">
           <a class="mq-r3 murid" href="#/siswa-baru"><span class="em" aria-hidden="true">🎒</span><span class="grow"><b>Student</b><small>Start learning or enter a class code</small></span><span class="go" aria-hidden="true">›</span></a> <a class="mq-r3 ortu" href="#/ortu"><span class="em" aria-hidden="true">👪</span><span class="grow"><b>Parent</b><small>See your child's report</small></span><span class="go" aria-hidden="true">›</span></a> <a class="mq-r3 guru" href="#/guru"><span class="em" aria-hidden="true">🎓</span><span class="grow"><b>Teacher</b><small>Sign in or create a teacher account</small></span><span class="go" aria-hidden="true">›</span></a>
         </div>
@@ -264,16 +265,16 @@
       </section>
       ${installGuideHTML()}
       <section class="mq-feat">
-        <div style="--bg:#e6fffa"><span class="em">${IC.target}</span>Soal pas dengan levelmu</div>
-        <div style="--bg:#fff3c4"><span class="em">${IC.film}</span>Pelajaran beranimasi</div>
-        <div style="--bg:#ffe3ec"><span class="em">${IC.gift}</span>Kumpulkan hadiah</div>
+        <div style="--bg:#e6fffa"><span class="em">${IC.target}</span>Questions at your level</div>
+        <div style="--bg:#fff3c4"><span class="em">${IC.film}</span>Animated lessons</div>
+        <div style="--bg:#ffe3ec"><span class="em">${IC.gift}</span>Collect rewards</div>
       </section>
       <section class="mq-lgr"><h2>Math from Pre-K to high school</h2>${landGradesHTML()}</section>
       <section class="mq-stats" id="landstats" hidden></section>
       ${landTeachHTML()}
       <section class="mq-testi"><h2>What people say</h2>${marquee(TESTI.map(([who, role, text]) => `<figure><blockquote>${esc(text)}</blockquote><figcaption><b>${esc(who)}</b>${esc(role)}</figcaption></figure>`).join(''))}</section>
       ${landFaqHTML()}
-      <footer class="mq-lfoot"><nav aria-label="Tautan bantuan dan kebijakan"><a href="#/panduan/siswa">Help</a><a href="#/ajukan/status">Check status</a><a href="#/harga">Pricing</a><a href="privasi.html">Privacy</a><a href="syarat.html">Terms</a><a href="refund.html">Refund</a></nav><small>© 2026 Metiq · Math made fun</small></footer>
+      <footer class="mq-lfoot"><nav aria-label="Help and policy links"><a href="#/panduan/siswa">Help</a><a href="#/ajukan/status">Check status</a><a href="#/harga">Pricing</a><a href="privasi.html">Privacy</a><a href="syarat.html">Terms</a><a href="refund.html">Refund</a></nav><small>© 2026 Metiq · Math made fun</small></footer>
     </div>`;
     loadLandingStats(); gReveal();
   }
@@ -519,13 +520,13 @@
     app.innerHTML = mqPage(`
       <div class="mq-bar">
         <div class="mq-bar-class"><button class="mq-chip grade" data-act="gsheet" aria-label="Choose a grade">${gname(g)} <small>▾</small></button></div>
-        <div class="mq-bar-progress" aria-label="Kemajuan petualangan">
-          <button class="mq-metric streak" data-act="tip" data-t="🧭 Kamu sudah belajar ${streakOf(st.id)} hari berturut-turut" aria-label="Rangkaian belajar: ${streakOf(st.id)} hari"><span class="mq-metric-icon" aria-hidden="true">🧭</span><span class="mq-metric-copy"><small>Hari jelajah</small><b>${streakOf(st.id)} <i>hari</i></b></span></button>
-          <button class="mq-metric stars" data-act="tip" data-t="🏅 Bintang dari latihan, ujian bab, dan permainan" aria-label="Koleksi bintang: ${S.starsOf(st.id)}"><span class="mq-metric-icon" aria-hidden="true">🏅</span><span class="mq-metric-copy"><small>Koleksi bintang</small><b>${S.starsOf(st.id)} <i>terkumpul</i></b></span></button>
-          <button class="mq-ring ${mins >= goal ? 'done' : ''}" style="--p:${Math.min(100, (mins / goal) * 100)}" data-act="tip" data-t="🎯 Target hari ini: ${Math.min(goal, Math.floor(mins))} dari ${goal} menit" aria-label="Daily goal"><span>🎯</span></button>
+        <div class="mq-bar-progress" aria-label="Adventure progress">
+          <button class="mq-metric streak" data-act="tip" data-t="🧭 You have practiced ${streakOf(st.id)} days in a row" aria-label="Learning streak: ${streakOf(st.id)} days"><span class="mq-metric-icon" aria-hidden="true">🧭</span><span class="mq-metric-copy"><small>Day streak</small><b>${streakOf(st.id)} <i>days</i></b></span></button>
+          <button class="mq-metric stars" data-act="tip" data-t="🏅 Stars from practice, chapter tests, and games" aria-label="Star collection: ${S.starsOf(st.id)}"><span class="mq-metric-icon" aria-hidden="true">🏅</span><span class="mq-metric-copy"><small>Star collection</small><b>${S.starsOf(st.id)} <i>collected</i></b></span></button>
+          <button class="mq-ring ${mins >= goal ? 'done' : ''}" style="--p:${Math.min(100, (mins / goal) * 100)}" data-act="tip" data-t="🎯 Today's goal: ${Math.min(goal, Math.floor(mins))} of ${goal} minutes" aria-label="Daily goal"><span>🎯</span></button>
         </div>
         <div class="mq-account-tools">
-          <a class="mq-profile-link" href="#/aku" aria-label="Profil akun ${esc(st.name)}"><span class="av">${avHTML(st.avatar)}</span><span class="mq-profile-name">${esc(st.name)}</span></a>
+          <a class="mq-profile-link" href="#/aku" aria-label="Account profile ${esc(st.name)}"><span class="av">${avHTML(st.avatar)}</span><span class="mq-profile-name">${esc(st.name)}</span></a>
           <button class="mq-tool-btn mq-music-btn" data-act="musictoggle" aria-pressed="${window.MUSIC.enabled()}"><span class="em" aria-hidden="true">${window.MUSIC.enabled() ? '🎵' : '🔇'}</span><span class="t mq-visually-hidden">${window.MUSIC.label(window.MUSIC.enabled())}</span></button>
           <button class="mq-tool-btn mq-lang-btn" data-act="lang" aria-label="Switch language">${window.METIQ_LANG === 'en' ? 'EN' : 'ID'}</button>
         </div>
@@ -533,12 +534,7 @@
       <section class="isle-hi"><div class="who">${MQ.svg('hello', { size: 76, who: buddy || undefined })}</div>
         <div class="grow"><h1>${sapaan(st.name)}</h1><p>Let's continue our math adventure!</p></div>
         ${allDone ? '' : `<button class="isle-score" data-act="tip" data-t="SmartScore for the step you're working on. Reach 80 to master it." aria-label="SmartScore ${sc}"><small>SmartScore</small><b>${sc}<i>⭐</i></b></button>`}</section>
-      ${unsent ? `<div class="mq-demo">📶 ${unsent} answers are waiting for internet to reach your teacher.</div>` : ''}
-      ${TASKS_ON && todo ? `<a class="mq-task" href="#/tugas"><span class="em">📌</span><b>${todo} tasks from your teacher</b><span>›</span></a>` : ''}
-      <a class="mq-task daily-entry" href="#/harian"><span class="em">📚</span><b>Jalur drill hari ini</b><span>Mulai 10 soal →</span></a>
-      ${allDone ? `<div class="mq-all">${MQ.svg('cheer', { size: 120 })}<div>All ${gname(g)} chapters are complete! 🎉</div><button class="mq-btn" style="margin-top:12px" data-act="gsheet">Choose another grade</button></div>` : ''}
-      ${isleMapHTML(st, isles, fresh, { biomes: (() => { const stats = Object.fromEntries(EXPEDITION_ORDER.map((w) => [w, { done: 0, total: 0 }])); m.units.forEach((u) => { const p = stats[mapWorldOf(u)]; p.total++; if (u.skills.every((s) => ['done', 'gold'].includes(m.st(s.id).state))) p.done++; }); return stats; })() })}
-      ${gradeSheet}`, 'belajar');
+      ${unsent ? `<div class="mq-demo">📶 ${unsent} answers are waiting for internet to reach your teacher.</div>` : ''} ${TASKS_ON && todo ? `<a class="mq-task" href="#/tugas"><span class="em">📌</span><b>${todo} tasks from your teacher</b><span>›</span></a>` : ''} <a class="mq-task daily-entry" href="#/harian"><span class="em">📚</span><b>Today's drill path</b><span>Start 10 questions →</span></a> ${allDone ? `<div class="mq-all">${MQ.svg('cheer', { size: 120 })}<div>All ${gname(g)} chapters are complete! 🎉</div><button class="mq-btn" style="margin-top:12px" data-act="gsheet">Choose another grade</button></div>` : ''} ${isleMapHTML(st, isles, fresh, { biomes: (() => { const stats = Object.fromEntries(EXPEDITION_ORDER.map((w) => [w, { done: 0, total: 0 }])); m.units.forEach((u) => { const p = stats[mapWorldOf(u)]; p.total++; if (u.skills.every((s) => ['done', 'gold'].includes(m.st(s.id).state))) p.done++; }); return stats; })() })} ${gradeSheet}`, 'belajar');
     // Pulau "sekarang" langsung terlihat di layar pertama
     setTimeout(() => { const c = document.querySelector('.isle.cur') || document.querySelector('.isle.done:last-of-type'); if (c) c.scrollIntoView({ block: 'center' }); }, 60);
   }
@@ -564,9 +560,9 @@
   // Dunia setiap maskot. Bab milik maskot itu (unitBuddy) menjadi tempat di dunianya: Meti menjelajah laut,
   // Tito gurun, Nahla pegunungan, Lumo kepulauan. Tempat ke-k milik maskot yang sama memakai gambar ke-k (berputar).
   const WORLDS = {
-    meti: { name: 'Meti\'s Sea', icon: '🐙', bg: '#8fd3f0', places: ['Terumbu Raja Ampat', 'Shipwreck', 'Hutan Lamun', 'Gua Mutiara'] },
-    tito: { name: 'Tito\'s Desert', icon: '🐜', bg: '#fbe2b3', places: ['Sand Dunes', 'Oasis', 'Ngarai Batu', 'Kemah Penjelajah'] },
-    nahla: { name: 'Gunung & Hutan Nahla', icon: '🐝', bg: '#d3eecf', places: ['Danau Kelimutu', 'Sabana Baluran', 'Puncak Rinjani', 'Hutan Hujan'] },
+    meti: { name: 'Meti\'s Sea', icon: '🐙', bg: '#8fd3f0', places: ['Raja Ampat Reef', 'Shipwreck', 'Seagrass Forest', 'Pearl Cave'] },
+    tito: { name: 'Tito\'s Desert', icon: '🐜', bg: '#fbe2b3', places: ['Sand Dunes', 'Oasis', 'Stone Canyon', 'Explorer\'s Camp'] },
+    nahla: { name: 'Nahla\'s Mountains & Forest', icon: '🐝', bg: '#d3eecf', places: ['Lake Kelimutu', 'Baluran Savanna', 'Mount Rinjani', 'Rainforest'] },
     lumo: { name: 'Lumo\'s Islands', icon: '🐬', bg: '#bdeaf6', places: ['Tropical Island', 'Volcano Island', 'Atoll', 'Lighthouse Island'] },
   };
   const worldOf = (u) => unitBuddy(u) || 'meti';
@@ -680,19 +676,19 @@
   function isleMapHTML(st, isles, fresh, route = {}) {
     if (!isles.length) return '';
     const seen = {}, rows = isles.map((x) => { const who = mapWorldOf(x.u), k = seen[who] = (seen[who] || 0) + 1; return { ...x, who, v: k - 1 }; });
-    const atlasHead = `<header class="atlas-head"><span class="atlas-compass" aria-hidden="true"><b>⌖</b><small>GO</small></span><span class="atlas-copy"><small>EKSPEDISI MATEMATIKA</small><b>Jelajahi bioma, satu checkpoint tiap langkah</b><span>Ikuti rute sampai peti harta karun di ujung peta.</span></span><span class="atlas-stamp" aria-hidden="true">METIQ<br><b>FIELD<br>ATLAS</b></span></header>`;
+    const atlasHead = `<header class="atlas-head"><span class="atlas-compass" aria-hidden="true"><b>⌖</b><small>GO</small></span><span class="atlas-copy"><small>MATH EXPEDITION</small><b>Explore biomes, one checkpoint at a time</b><span>Follow the route to the treasure chest at the end of the map.</span></span><span class="atlas-stamp" aria-hidden="true">METIQ<br><b>FIELD<br>ATLAS</b></span></header>`;
     const bgOf = (r) => { const c = WORLDS[r.who].bg; return r.state === 'fog' ? mixHex(c, '#e9edf0', 0.9) : r.state === 'next' ? mixHex(c, '#e6ebee', 0.75) : c; }; // belum terbuka: abu-abu berkabut
     const biomeChest = (who) => {
       const stats = route.biomes && route.biomes[who] || { done: 0, total: 0 }, complete = stats.total > 0 && stats.done >= stats.total;
-      const rewards = { meti: ['Mutiara Laut', 'pearl'], tito: ['Ruby Gurun', 'ruby'], nahla: ['Zamrud Hutan', 'emerald'], lumo: ['Berlian Kepulauan', 'diamond'] };
+      const rewards = { meti: ['Sea Pearl', 'pearl'], tito: ['Desert Ruby', 'ruby'], nahla: ['Forest Emerald', 'emerald'], lumo: ['Island Diamond', 'diamond'] };
       const [gemName, gem] = rewards[who];
       const jewel = gem === 'pearl'
         ? '<circle cx="20" cy="20" r="13" fill="url(#gem-pearl)" stroke="#d4e8ee" stroke-width="1.5"/><ellipse cx="15" cy="14" rx="4" ry="2.6" fill="#fff" opacity=".82"/>'
         : `<path d="M20 3 34 13 28 33H12L6 13z" fill="url(#gem-${gem})" stroke="rgba(255,255,255,.9)" stroke-width="1.4"/><path d="m6 13 14 4 14-4M12 33l8-16 8 16M20 3v14" fill="none" stroke="rgba(255,255,255,.72)" stroke-width="1.2"/>`;
       const gemMark = `<span class="atlas-gem ${gem}" aria-hidden="true"><svg viewBox="0 0 40 40"><defs><linearGradient id="gem-${gem}" x1="0" y1="0" x2="1" y2="1"><stop stop-color="${gem === 'ruby' ? '#ff91aa' : gem === 'emerald' ? '#94f3ba' : '#a4eeff'}"/><stop offset="1" stop-color="${gem === 'ruby' ? '#cb174c' : gem === 'emerald' ? '#087c55' : '#3988e6'}"/></linearGradient><radialGradient id="gem-pearl"><stop stop-color="#fff"/><stop offset=".55" stop-color="#eefaff"/><stop offset="1" stop-color="#a7d6e4"/></radialGradient></defs>${jewel}</svg></span>`;
       return complete
-        ? `<a class="atlas-chest open ${gem}" href="#/hadiah" aria-label="${WORLDS[who].name} selesai, hadiah ${gemName}"><span class="atlas-chest-art">${chestSVG('open')}${gemMark}</span><span class="grow"><small>HADIAH BIOMA · ${stats.done}/${stats.total} CHECKPOINT</small><b>${gemName} ditemukan!</b><span>Peti ${WORLDS[who].name} terbuka. Lihat koleksi hadiahmu.</span></span><u>Lihat hadiah&nbsp; ›</u></a>`
-        : `<button class="atlas-chest locked ${gem}" data-act="tip" data-t="🔒 Selesaikan semua checkpoint di ${WORLDS[who].name} untuk menemukan ${gemName}."><span class="atlas-chest-art">${chestSVG('locked')}${gemMark}</span><span class="grow"><small>HADIAH BIOMA · ${stats.done}/${stats.total} CHECKPOINT</small><b>${gemName} menunggu di peti</b><span>Selesaikan checkpoint di ${WORLDS[who].name} untuk menemukannya.</span><i class="atlas-chest-bar"><em style="width:${stats.total ? Math.round(stats.done / stats.total * 100) : 0}%"></em></i></span><i class="atlas-chest-lock">${IC.lock}</i></button>`;
+        ? `<a class="atlas-chest open ${gem}" href="#/hadiah" aria-label="${WORLDS[who].name} complete, reward ${gemName}"><span class="atlas-chest-art">${chestSVG('open')}${gemMark}</span><span class="grow"><small>BIOME REWARD · ${stats.done}/${stats.total} CHECKPOINTS</small><b>${gemName} found!</b><span>Chest ${WORLDS[who].name} is open. See your reward collection.</span></span><u>See rewards&nbsp; ›</u></a>`
+        : `<button class="atlas-chest locked ${gem}" data-act="tip" data-t="🔒 Finish every checkpoint in ${WORLDS[who].name} to find ${gemName}."><span class="atlas-chest-art">${chestSVG('locked')}${gemMark}</span><span class="grow"><small>BIOME REWARD · ${stats.done}/${stats.total} CHECKPOINTS</small><b>${gemName} is waiting in the chest</b><span>Finish the checkpoints in ${WORLDS[who].name} to find it.</span><i class="atlas-chest-bar"><em style="width:${stats.total ? Math.round(stats.done / stats.total * 100) : 0}%"></em></i></span><i class="atlas-chest-lock">${IC.lock}</i></button>`;
     };
     let out = '', prevWho = null, regionNo = 0;
     rows.forEach((x, i) => {
@@ -706,19 +702,19 @@
       }
       prevWho = state === 'fog' ? prevWho : who;
       const checkpoint = String(i + 1).padStart(2, '0');
-      if (state === 'fog') html += `<div class="isle fog ${s}" aria-hidden="true"><span class="checkpoint-mystery"><i>${IC.lock}</i><b>Checkpoint ${checkpoint}</b><small>Masih tertutup kabut</small></span>${placeSVG(who, v, true, u)}<span class="fogl"></span></div>`;
-      else if (state === 'next') html += `<button class="isle next ${s}${reveal}" data-act="tip" data-t="🌫️ Selesaikan checkpoint saat ini untuk membuka tempat berikutnya." aria-label="Checkpoint ${checkpoint}, masih terkunci">${placeSVG(who, v, false, u)}<span class="fogl"></span><span class="isle-tag"><i class="cp-step">${IC.lock.replace('<svg', '<svg width="16" height="16"')}</i><span><small class="cp-kicker">CHECKPOINT ${checkpoint} · BERIKUTNYA</small><b>Tujuan berikutnya</b><small>Selesaikan checkpoint saat ini untuk membuka rute.</small></span></span></button>`;
+      if (state === 'fog') html += `<div class="isle fog ${s}" aria-hidden="true"><span class="checkpoint-mystery"><i>${IC.lock}</i><b>Checkpoint ${checkpoint}</b><small>Still hidden in fog</small></span>${placeSVG(who, v, true, u)}<span class="fogl"></span></div>`;
+      else if (state === 'next') html += `<button class="isle next ${s}${reveal}" data-act="tip" data-t="🌫️ Finish this checkpoint to unlock the next place." aria-label="Checkpoint ${checkpoint}, still locked">${placeSVG(who, v, false, u)}<span class="fogl"></span><span class="isle-tag"><i class="cp-step">${IC.lock.replace('<svg', '<svg width="16" height="16"')}</i><span><small class="cp-kicker">CHECKPOINT ${checkpoint} · NEXT</small><b>Next destination</b><small>Finish this checkpoint to unlock the route.</small></span></span></button>`;
       else {
         const t = S.testOf(st.id, u.id), stars = t ? '★'.repeat(chestTier(t.stars)) : '';
         const pc = Math.round((x.done / x.total) * 100);
-        const phase = state === 'done' ? 'SELESAI' : state === 'cur' ? 'CHECKPOINT SEKARANG' : state === 'visit' ? 'LANJUTKAN' : 'TERBUKA';
-        const label = `<span class="isle-tag ${state === 'done' ? 'ok' : ''}"><i class="cp-step">${state === 'done' ? IC.ok : checkpoint}</i><span class="isl-txt"><small class="cp-kicker">CHECKPOINT ${checkpoint} · ${phase}</small><b>${esc(u.name)}</b><small>${place} · ${x.done} dari ${x.total} keterampilan${stars ? ` · ${stars}` : ''}</small><span class="isle-bar" aria-hidden="true"><i style="width:${pc}%"></i></span></span><u aria-hidden="true">›</u></span>`;
-        html += `<a class="isle ${state} ${s}${reveal}${just}" href="#/bab/${u.id}" aria-label="Checkpoint ${checkpoint}: ${esc(u.name)}, ${place}, ${x.done} dari ${x.total} keterampilan">${placeSVG(who, v, false, u)}${reveal ? '<span class="fogl lift"></span>' : ''}${label}${just ? '<span class="isle-spark" aria-hidden="true">✨</span>' : ''}</a>`;
+        const phase = state === 'done' ? 'DONE' : state === 'cur' ? 'CURRENT CHECKPOINT' : state === 'visit' ? 'CONTINUE' : 'UNLOCKED';
+        const label = `<span class="isle-tag ${state === 'done' ? 'ok' : ''}"><i class="cp-step">${state === 'done' ? IC.ok : checkpoint}</i><span class="isl-txt"><small class="cp-kicker">CHECKPOINT ${checkpoint} · ${phase}</small><b>${esc(u.name)}</b><small>${place} · ${x.done} of ${x.total} skills${stars ? ` · ${stars}` : ''}</small><span class="isle-bar" aria-hidden="true"><i style="width:${pc}%"></i></span></span><u aria-hidden="true">›</u></span>`;
+        html += `<a class="isle ${state} ${s}${reveal}${just}" href="#/bab/${u.id}" aria-label="Checkpoint ${checkpoint}: ${esc(u.name)}, ${place}, ${x.done} of ${x.total} skills">${placeSVG(who, v, false, u)}${reveal ? '<span class="fogl lift"></span>' : ''}${label}${just ? '<span class="isle-spark" aria-hidden="true">✨</span>' : ''}</a>`;
       }
       out += `<div class="isle-row w-${who} biome-${biomeOf(who, v)} ${state}" style="--top:${top};--biome:${bg};--bottom:${bot}">${html}</div>`;
     });
     if (prevWho) out += biomeChest(prevWho);
-    return `<section class="isles" aria-label="Peta ekspedisi belajar">${atlasHead}${out}</section>`;
+    return `<section class="isles" aria-label="Learning expedition map">${atlasHead}${out}</section>`;
   }
   // Halaman satu tempat (bab), dibuka dengan mengetuk tempat di peta. Bukan jalur bulatan:
   // gambar besar tempat itu bersama maskotnya, lalu daftar misi (keterampilan) berupa kartu, kartu pelajaran, dan peti harta karun.
@@ -782,9 +778,7 @@
       ${!st.classId && ses.code ? `<section class="mq-card"><h3>🔑 Your learning code</h3><p class="mq-bigcode">${esc(ses.code)}</p><p class="mq-hint">Save this code. On another phone, open Metiq and choose <b>I already have a code</b>.</p></section><div id="pcodecard"></div>` : ''}
       <section class="mq-card"><h3>🏅 Chapter badges · ${gname(getGrade())}</h3><div class="mq-badges">${unitsOf(getGrade()).map((u) => { const t = S.testOf(st.id, u.id), on = t && t.best >= 60; return `<button class="mq-bd ${on ? 'on' : ''}" data-act="tip" data-t="${on ? '🏅 Chapter Badge ' + u.id + ' earned!' : '🔒 Pass the chapter test ' + u.id + ' to earn this badge'}" aria-label="Chapter badge ${u.id}"><span>${chLogo(u)}</span></button>`; }).join('')}</div></section>
       ${meCharts(st.id, goal)}
-      <div class="mq-list"><a href="#/laporanku"><span class="em">📄</span>Laporanku<span class="go">›</span></a>
-        <a href="#/pengaturan"><span class="em">⚙️</span>Pengaturan<span class="go">›</span></a>
-        ${ses.back ? '<button data-act="backparent"><span class="em">👪</span>Back to parent account<span class="go">›</span></button>' : ''}</div>`, 'aku');
+      <div class="mq-list"><a href="#/laporanku"><span class="em">📄</span>My report<span class="go">›</span></a> <a href="#/pengaturan"><span class="em">⚙️</span>Settings<span class="go">›</span></a> ${ses.back ? '<button data-act="backparent"><span class="em">👪</span>Back to parent account<span class="go">›</span></button>' : ''}</div>`, 'aku');
     if (!st.classId && ses.code && cloudOn()) loadKidParentCode(st, ses);
   }
   // Kode orang tua anak tanpa kelas, diambil dengan kode belajar pribadinya (SQL 025); tidak tampil jika gagal atau belum dipasang
@@ -842,7 +836,7 @@
         <section class="mq-card"><h3>🎯 Daily learning goal</h3><div class="mq-goalchips">${[[5, 'Relaxed'], [10, 'Regular'], [15, 'Serious'], [20, 'Amazing']].map(([m, l]) => `<button class="${m === goal ? 'on' : ''}" data-act="goal" data-m="${m}">${m} min<small>${l}</small></button>`).join('')}</div></section>
         <div class="mq-list"><button data-act="soundtoggle"><span class="em">${window.SFX.enabled() ? '🔔' : '🔕'}</span><span class="t">${window.SFX.enabled() ? 'Sound effects on' : 'Sound effects off'}</span></button>
           <button data-act="musictoggle" aria-pressed="${window.MUSIC.enabled()}"><span class="em">${window.MUSIC.enabled() ? '🎵' : '🔇'}</span><span class="t">${window.MUSIC.label(window.MUSIC.enabled())}</span></button>
-          <a href="#/avatar/saya"><span class="em">🖼️</span>Ganti gambar profil<span class="go">›</span></a></div>`, 'aku');
+          <a href="#/avatar/saya"><span class="em">🖼️</span>Change profile picture<span class="go">›</span></a></div>`, 'aku');
       return;
     }
     if (sub === 'sekolah') {
@@ -1055,7 +1049,7 @@
     if (pad) { pad.hidden = false; pad.place = place; place(); if (pad.fit) pad.fit(); return; }
     const COLORS = [['#0a7d68', 'green'], ['#1c9be8', 'blue'], ['#ff5a5f', 'red']];
     pad = document.createElement('div'); pad.id = 'coret'; pad.className = 'mq-coret';
-    const currentQuestion = P && P.q ? (P.q.log || P.q.text) : (OL && OL.cur && OL.cur.q ? OL.cur.q.text : 'Catatan dan langkah pengerjaan');
+    const currentQuestion = P && P.q ? (P.q.log || P.q.text) : (OL && OL.cur && OL.cur.q ? OL.cur.q.text : 'Notes and solution steps');
     pad.innerHTML = `<div class="bar"><b>✏️<span class="lbl"> Scratch paper</span></b><span class="tools">${COLORS.map(([c, n], i) => `<button data-c="${c}" class="${i ? '' : 'on'}" aria-label="${n} pencil"><i style="background:${c}"></i></button>`).join('')}
       <button data-c="erase" aria-label="Eraser">🧽</button><button data-k="finger" class="${penSeen ? '' : 'off'}" aria-label="Allow writing with a finger" title="Pencil detected: finger touches are ignored. Tap to write with a finger.">👆</button><button data-k="clear" aria-label="Clear all marks">🗑️</button><button data-k="size" aria-label="Make the scratch paper bigger or smaller">↕</button><button data-k="close" aria-label="Close scratch paper">✕</button></span></div><div class="qcopy">${esc(strip(currentQuestion))}</div><canvas aria-label="Scratch paper"></canvas>`;
     if (coretTall) pad.classList.add('tall');
@@ -1235,11 +1229,11 @@
   function practiceGiven() { return P.q.type === 'choice' ? P.q.options[P.sel] : P.mode === 'slide' ? String(P.sliderValue) : P.mode === 'digits' ? P.tileSlots.map((i) => P.tiles.find((t) => t.id === i).digit).join('') : P.mode === 'draw' ? String(P.drawCount) : P.input; }
   function renderDrawInput() {
     const root = document.getElementById('mqdraw'); if (!root) return;
-    root.innerHTML = `<p class="mq-interact-hint">Gambar jawaban dengan menambahkan titik. Ketuk titik untuk menghapus.</p><div class="mq-drawboard" aria-label="Area gambar jawaban">${Array.from({ length: P.drawCount }, (_, i) => `<button class="mq-drawdot on" data-act="drawdot" data-i="${i}" aria-label="Hapus titik ${i + 1}">●</button>`).join('')}</div><div class="mq-drawcount">Titik: <b>${P.drawCount}</b></div><div class="mq-drawtools"><button class="mq-drawadd" data-act="drawadd" ${P.drawCount >= 20 ? 'disabled' : ''}>＋ Tambah titik</button><button class="mq-drawzero" data-act="drawzero">Mulai dari nol</button></div>`;
+    root.innerHTML = `<p class="mq-interact-hint">Draw the answer by adding dots. Tap a dot to remove it.</p><div class="mq-drawboard" aria-label="Answer drawing area">${Array.from({ length: P.drawCount }, (_, i) => `<button class="mq-drawdot on" data-act="drawdot" data-i="${i}" aria-label="Remove dot ${i + 1}">●</button>`).join('')}</div><div class="mq-drawcount">Dots: <b>${P.drawCount}</b></div><div class="mq-drawtools"><button class="mq-drawadd" data-act="drawadd" ${P.drawCount >= 20 ? 'disabled' : ''}>＋ Add dot</button><button class="mq-drawzero" data-act="drawzero">Start from zero</button></div>`;
   }
   function renderDigitInput() {
     const root = document.getElementById('mqdigits'); if (!root) return;
-    root.innerHTML = `<p class="mq-interact-hint">Susun angka dari kiri ke kanan. Ketuk angka untuk menaruhnya.</p><div class="mq-dropslots">${P.tileSlots.map((id, i) => `<button class="mq-dropslot" data-act="tileslot" data-i="${i}" aria-label="Tempat angka ${i + 1}">${id == null ? '·' : P.tiles.find((t) => t.id === id).digit}</button>`).join('')}</div><div class="mq-tilebank">${P.tiles.map((t) => `<button class="mq-tile ${P.tileSlots.includes(t.id) ? 'used' : ''}" draggable="${!P.tileSlots.includes(t.id)}" data-act="tile" data-i="${t.id}" ${P.tileSlots.includes(t.id) ? 'disabled' : ''}>${t.digit}</button>`).join('')}</div>`;
+    root.innerHTML = `<p class="mq-interact-hint">Arrange the digits from left to right. Tap a digit to place it.</p><div class="mq-dropslots">${P.tileSlots.map((id, i) => `<button class="mq-dropslot" data-act="tileslot" data-i="${i}" aria-label="Digit place ${i + 1}">${id == null ? '·' : P.tiles.find((t) => t.id === id).digit}</button>`).join('')}</div><div class="mq-tilebank">${P.tiles.map((t) => `<button class="mq-tile ${P.tileSlots.includes(t.id) ? 'used' : ''}" draggable="${!P.tileSlots.includes(t.id)}" data-act="tile" data-i="${t.id}" ${P.tileSlots.includes(t.id) ? 'disabled' : ''}>${t.digit}</button>`).join('')}</div>`;
     root.querySelectorAll('.mq-tile:not(:disabled)').forEach((b) => b.addEventListener('dragstart', (e) => e.dataTransfer.setData('text/plain', b.dataset.i)));
     root.querySelectorAll('.mq-dropslot').forEach((b) => { b.addEventListener('dragover', (e) => e.preventDefault()); b.addEventListener('drop', (e) => { e.preventDefault(); const id = +e.dataTransfer.getData('text/plain'), i = +b.dataset.i; P.tileSlots = P.tileSlots.map((x) => x === id ? null : x); P.tileSlots[i] = id; renderDigitInput(); refreshCheck(); }); });
   }
@@ -1262,14 +1256,14 @@
     const canCoret = coretOn(P.sk) || /class="(stack|pgap)/.test(q.vis || '');
     closeCoret(true); { const cb = document.getElementById('mqcoret'); if (cb) cb.hidden = !canCoret; }
     const choice = q.type === 'choice', box = document.getElementById('pq');
-    const opts = choice && P.mode !== 'slideChoice' ? `<div class="mq-opts ${q.options.every((o) => strip(o).length <= 4) ? 'short' : ''} ${P.mode === 'hold' ? 'hold-mode' : ''} ${P.mode === 'dragChoice' ? 'drag-mode' : ''}">${q.options.map((o, i) => `<button class="mq-opt" data-act="choose" data-i="${i}" ${P.mode === 'dragChoice' ? 'draggable="true"' : ''}>${o}${P.mode === 'hold' ? '<i class="mq-holdfill"></i>' : ''}</button>`).join('')}</div>${P.mode === 'hold' ? '<p class="mq-interact-hint">Tekan dan tahan jawaban sebentar, atau pilih lalu tekan Periksa.</p>' : P.mode === 'dragChoice' ? `<div class="mq-dropchoice" data-dropchoice>${P.sel >= 0 ? q.options[P.sel] : 'Lepaskan jawaban di sini · atau ketuk pilihan'}</div>` : ''}` : P.mode === 'slideChoice'
-      ? `<div class="mq-sliderbox"><div class="mq-sliderread"><span>Geser untuk memilih</span><b id="mqslideval">${q.options[0]}</b></div><input class="mq-slider" type="range" min="0" max="${q.options.length - 1}" step="1" value="0" aria-label="Geser untuk memilih jawaban"><div class="mq-sliderends"><span>${q.options[0]}</span><span>${q.options[q.options.length - 1]}</span></div></div>` : P.mode === 'slide'
-      ? `<div class="mq-sliderbox"><div class="mq-sliderread"><span>Pilih hasilnya</span><b id="mqslideval">${P.sliderValue}</b></div><input class="mq-slider" type="range" min="${P.sliderMin}" max="${P.sliderMax}" step="1" value="${P.sliderValue}" aria-label="Geser untuk memilih hasil"><div class="mq-sliderends"><span>${P.sliderMin}</span><span>${P.sliderMax}</span></div></div>`
+    const opts = choice && P.mode !== 'slideChoice' ? `<div class="mq-opts ${q.options.every((o) => strip(o).length <= 4) ? 'short' : ''} ${P.mode === 'hold' ? 'hold-mode' : ''} ${P.mode === 'dragChoice' ? 'drag-mode' : ''}">${q.options.map((o, i) => `<button class="mq-opt" data-act="choose" data-i="${i}" ${P.mode === 'dragChoice' ? 'draggable="true"' : ''}>${o}${P.mode === 'hold' ? '<i class="mq-holdfill"></i>' : ''}</button>`).join('')}</div>${P.mode === 'hold' ? '<p class="mq-interact-hint">Press and hold the answer briefly, or select it and press Check.</p>' : P.mode === 'dragChoice' ? `<div class="mq-dropchoice" data-dropchoice>${P.sel >= 0 ? q.options[P.sel] : 'Drop the answer here · or tap an option'}</div>` : ''}` : P.mode === 'slideChoice'
+      ? `<div class="mq-sliderbox"><div class="mq-sliderread"><span>Slide to choose</span><b id="mqslideval">${q.options[0]}</b></div><input class="mq-slider" type="range" min="0" max="${q.options.length - 1}" step="1" value="0" aria-label="Slide to choose an answer"><div class="mq-sliderends"><span>${q.options[0]}</span><span>${q.options[q.options.length - 1]}</span></div></div>` : P.mode === 'slide'
+      ? `<div class="mq-sliderbox"><div class="mq-sliderread"><span>Choose the result</span><b id="mqslideval">${P.sliderValue}</b></div><input class="mq-slider" type="range" min="${P.sliderMin}" max="${P.sliderMax}" step="1" value="${P.sliderValue}" aria-label="Slide to choose the result"><div class="mq-sliderends"><span>${P.sliderMin}</span><span>${P.sliderMax}</span></div></div>`
       : P.mode === 'digits' ? '<div id="mqdigits" class="mq-digits"></div>'
       : P.mode === 'draw' ? '<div id="mqdraw" class="mq-draw"></div>'
-      : `<div class="mq-ans">${q.unit ? `<span class="u">${q.unit}</span>` : ''}<input class="mq-disp mq-entry" id="indisp" type="text" inputmode="${practiceInteger(q.answer) === null ? 'text' : 'numeric'}" autocomplete="off" spellcheck="false" aria-label="Ketik jawaban" value="${P.input}"></div>`;
+      : `<div class="mq-ans">${q.unit ? `<span class="u">${q.unit}</span>` : ''}<input class="mq-disp mq-entry" id="indisp" type="text" inputmode="${practiceInteger(q.answer) === null ? 'text' : 'numeric'}" autocomplete="off" spellcheck="false" aria-label="Type the answer" value="${P.input}"></div>`;
     const buddy = unitBuddy(UNITS.find((u) => u.id === P.sk.unit)) || 'meti';
-    box.innerHTML = `<h2 class="mq-title">${P.mode === 'choice' ? 'Choose the answer' : P.mode === 'slide' || P.mode === 'slideChoice' ? 'Geser untuk menjawab' : P.mode === 'digits' ? 'Susun angka' : P.mode === 'draw' ? 'Gambar jawaban' : P.mode === 'hold' ? 'Tekan dan tahan' : P.mode === 'dragChoice' ? 'Seret jawaban' : 'Ketik jawaban'}</h2>
+    box.innerHTML = `<h2 class="mq-title">${P.mode === 'choice' ? 'Choose the answer' : P.mode === 'slide' || P.mode === 'slideChoice' ? 'Slide to answer' : P.mode === 'digits' ? 'Arrange the digits' : P.mode === 'draw' ? 'Draw the answer' : P.mode === 'hold' ? 'Press and hold' : P.mode === 'dragChoice' ? 'Drag the answer' : 'Type the answer'}</h2>
       ${P.diag && D && D.n === 0 ? '<p class="mq-hint">It\'s okay if you don\'t know yet. Just take a guess!</p>' : ''}
       <div class="mq-say"><div id="mqm"${buddy === 'lumo' ? ' class="mq-water-stage"' : ''}>${MQ.svg('ask', { size: choice ? 92 : 76, who: buddy === 'meti' ? undefined : buddy, motion: 'question' })}</div><div class="mq-bubble"><button class="mq-spk${q.audio ? ' aud' : ''}" data-act="say" aria-label="Listen to the question">${IC.spk}</button><span>${q.text}</span></div></div>
       ${q.vis ? `<div class="mq-vis">${q.vis}</div>` : ''}
@@ -1345,7 +1339,7 @@
     const buddy = unitBuddy(UNITS.find((u) => u.id === P.sk.unit)) || 'meti';
     m.innerHTML = MQ.svg(ok ? 'cheer' : 'think', { size: 92, who: buddy === 'meti' ? undefined : buddy, motion: ok ? 'correct' : 'try-again' });
     const reply = document.querySelector('.mq-bubble');
-    const buddyLine = ok ? ['Hebat! Kamu berhasil!', 'Yuk, lanjut ke tantangan berikutnya!', 'Wah, makin jago!'][P.count % 3] : 'Tidak apa-apa, kita coba lagi bersama!';
+    const buddyLine = ok ? ['Awesome! You got it!', 'Let\'s move on to the next challenge!', 'You\'re getting better!'][P.count % 3] : 'It\'s okay, let\'s try again together!';
     if (reply) { const spk = reply.querySelector('.mq-spk'); if (spk) spk.remove(); reply.innerHTML = `<span class="mq-buddy-line" role="status">${buddyLine}</span>`; }
     const finished = ok ? myAsg.filter(asgDone) : [];
     if (!adabOn() && prizeBoard(P.sid, P.sk.grade).open > pzBefore) setTimeout(() => toast('🧩 You got a new puzzle piece!'), 1200);
@@ -1560,7 +1554,7 @@
     ['hari', '🏠 Today', [['ringkasan', 'Today']]],
     ['siswa', '🧒 Students', [['siswa', 'Student'], ['olimpiade', '🏅 Olympiad']]],
     ['tugas', '📌 Tasks', [['tugas', 'Tasks']]],
-    ['ajar', '📺 Mengajar', [['jadwal', '📅 Jadwal'], ['ajar', 'Materi di layar'], ['sesi', '🎯 Tugas dan ujian'], ['bintang', '⭐ Bintang kelas']]],
+    ['ajar', '📺 Teach', [['jadwal', '📅 Schedule'], ['ajar', 'Material on screen'], ['sesi', '🎯 Tasks and tests'], ['bintang', '⭐ Class stars']]],
   ];
   // Analitik dan data penelitian: hanya akun super admin sungguhan (bukan mode coba, bukan guru, bukan admin sekolah)
   const canResearch = (ctx) => !!(ctx.t.isAdmin && !session.get().demo);
@@ -1655,17 +1649,17 @@
     const low = active.length ? F.slice().sort((a, b) => sum(a[0]) - sum(b[0]))[0] : null;
     const cell = (n) => `<td class="${n ? '' : 'muted'}">${n || '–'}</td>`;
     const intro = `<section class="card"><h2>🏅 Olympiad</h2>
-      <p class="small">Untuk guru pembimbing olimpiade. Siswa berlatih di menu <b>Main → Olimpiade</b> (SD, SMP, SMA). Di sini terlihat berapa soal yang sudah dipecahkan setiap siswa di tiap bidang, dan skor simulasi terbaiknya.</p>
-      <p class="small muted">💡 Membina tim khusus? Buat kelas baru, misalnya "Tim Olimpiade", di <a href="#/guru/kelola">⚙️ Kelas</a>, lalu bagikan kodenya ke siswa binaan. Soal uraian dan pembuktian tetap perlu dibimbing langsung.</p>
-      <div class="row-btn left"><a class="btn ghost sm" href="#/olimpiade">Buka soal Olimpiade</a></div></section>`;
-    if (!active.length) return intro + `<section class="card center"><div class="bigemoji">🏅</div><h2>Belum ada yang berlatih</h2><p class="muted">Ajak siswa membuka <b>Main → Olimpiade</b>. Hasilnya muncul di sini.</p></section>`;
-    return intro + `<section class="card"><div class="rhead"><h2>Hasil latihan <span class="pill">${active.length} dari ${ctx.kids.length} siswa</span></h2></div>
-      ${low && active.length > 1 ? `<p class="small">Bidang yang paling jarang dipecahkan kelas ini: <b>${low[1][1]} ${low[1][0]}</b>. Bisa jadi bahan sesi pembinaan berikutnya.</p>` : ''}
-      <div class="tscroll"><table class="tbl"><thead><tr><th>Student</th>${F.map(([, [n, e]]) => `<th title="${n}">${e}<br><small>${n}</small></th>`).join('')}<th>Sum</th><th>Simulasi terbaik</th><th>Last</th></tr></thead><tbody>
+      <p class="small">For Olympiad coaches. Students practice in the <b>Play → Olympiad</b> menu (elementary, middle, high school). Here you can see how many problems each student has solved in each field and their best simulation score.</p>
+      <p class="small muted">💡 Coaching a special team? Create a new class, for example "Olympiad Team", in <a href="#/guru/kelola">⚙️ Classes</a>, then share its code with your students. Written and proof problems still need direct guidance.</p>
+      <div class="row-btn left"><a class="btn ghost sm" href="#/olimpiade">Open Olympiad problems</a></div></section>`;
+    if (!active.length) return intro + `<section class="card center"><div class="bigemoji">🏅</div><h2>No one has practiced yet</h2><p class="muted">Invite students to open <b>Play → Olympiad</b>. Their results will appear here.</p></section>`;
+    return intro + `<section class="card"><div class="rhead"><h2>Practice results <span class="pill">${active.length} of ${ctx.kids.length} students</span></h2></div>
+      ${low && active.length > 1 ? `<p class="small">The field this class solves least often: <b>${low[1][1]} ${low[1][0]}</b>. It could be the topic for your next coaching session.</p>` : ''}
+      <div class="tscroll"><table class="tbl"><thead><tr><th>Student</th>${F.map(([, [n, e]]) => `<th title="${n}">${e}<br><small>${n}</small></th>`).join('')}<th>Sum</th><th>Best simulation</th><th>Last</th></tr></thead><tbody>
       ${active.map((r) => `<tr><td><a href="#/guru/siswa/${r.k.id}">${avHTML(r.k.avatar)} ${esc(r.k.name)}</a></td>${F.map(([f]) => cell(r.per[f])).join('')}<td><b>${r.total}</b></td>
-        <td>${r.sims.length ? r.sims.map(([L, x]) => `${L} <b>${x.score}%</b> <small class="muted">(${x.att}×)</small>`).join('<br>') : '<span class="muted">–</span>'}</td><td class="small">${ago(r.last)}${r.min ? `<br><small class="muted">${r.min} menit</small>` : ''}</td></tr>`).join('')}
+        <td>${r.sims.length ? r.sims.map(([L, x]) => `${L} <b>${x.score}%</b> <small class="muted">(${x.att}×)</small>`).join('<br>') : '<span class="muted">–</span>'}</td><td class="small">${ago(r.last)}${r.min ? `<br><small class="muted">${r.min} minutes</small>` : ''}</td></tr>`).join('')}
       </tbody></table></div>
-      <p class="small muted">Angka di setiap bidang = soal yang dipecahkan sendiri (tanpa membuka pembahasan), semua jenjang dijumlah. Simulasi = 15 soal dalam 60 menit.</p></section>`;
+      <p class="small muted">The number in each field = problems solved independently (without opening the explanation), all grades combined. Simulation = 15 problems in 60 minutes.</p></section>`;
   }
   // Satu baris "yang perlu dilakukan": ikon, kalimat, keterangan, satu tombol
   const todoRow = (ic, text, sub, btn, tone) => `<div class="todo ${tone || ''}"><span class="tic">${ic}</span><span class="grow"><b>${text}</b>${sub ? `<small>${sub}</small>` : ''}</span>${btn || ''}</div>`;
@@ -1701,7 +1695,7 @@
       <div class="grid2">
         ${help.length ? `<section class="card"><h2>🆘 Students who need help</h2>${help.slice(0, 4).map(helpRow).join('')}${help.length > 4 ? `<p class="small"><a href="#/guru/siswa">See ${help.length - 4} more students</a></p>` : ''}</section>` : ''}
         ${hard ? `<section class="card"><h2>📖 Worth reviewing together</h2><p><b>${SKILLS[hard[0]].name}</b></p><p class="small muted">${hard[1].length} of ${kids.length} students still struggle: ${nameList(hard[1])}.</p>
-          <div class="row-btn left">${LESSONS[SKILLS[hard[0]].unit] ? `<a class="btn sm ghost" href="#/pelajaran/${SKILLS[hard[0]].unit}">Open lesson</a>` : ''}<a class="btn sm ghost" href="#/kelas/${SKILLS[hard[0]].unit}">📺 Ajarkan di layar kelas</a><button class="btn sm" data-act="assign1" data-id="${hard[0]}">Assign to class</button></div></section>` : ''}
+          <div class="row-btn left">${LESSONS[SKILLS[hard[0]].unit] ? `<a class="btn sm ghost" href="#/pelajaran/${SKILLS[hard[0]].unit}">Open lesson</a>` : ''}<a class="btn sm ghost" href="#/kelas/${SKILLS[hard[0]].unit}">📺 Teach on the classroom screen</a><button class="btn sm" data-act="assign1" data-id="${hard[0]}">Assign to class</button></div></section>` : ''}
         ${stars3Row.length ? `<section class="card"><h2>⭐ Stars of the week</h2><p class="small muted">Say their names in class. A little praise means a lot.</p>${stars3Row.map((s, i) => `<div class="lrow"><span class="medal">${['🥇', '🥈', '🥉'][i]}</span><span class="grow"><a href="#/guru/siswa/${s.k.id}"><b>${esc(s.k.name)}</b></a><small>${s.w.correct} correct answers</small></span></div>`).join('')}</section>` : ''}
       </div>`;
   }
@@ -1990,7 +1984,7 @@
     return picker + schoolBody(ctx, sub, research);
   }
   function schoolBody(ctx, sub, research) {
-    const subs = research ? RESEARCH_SCHOOL : [['kelas', '🏫 Class status'], ['materi', '🧗 Hard topics'], ['pertemuan', '📅 Pertemuan guru'], ['kelolaguru', '🧑‍🏫 Manage teachers']];
+    const subs = research ? RESEARCH_SCHOOL : [['kelas', '🏫 Class status'], ['materi', '🧗 Hard topics'], ['pertemuan', '📅 Teacher meetings'], ['kelolaguru', '🧑‍🏫 Manage teachers']];
     if (!subs.some(([k]) => k === sub)) sub = subs[0][0];
     // Dasbor sekolah selalu 30 hari terakhir supaya tidak perlu memilih periode; pemilih tanggal hanya untuk riset
     const g = research ? getRange() : { from: dayStart(Date.now()) - 29 * DAY, to: Date.now() };
@@ -3299,7 +3293,7 @@
       <div class="mq-ghead">${kid ? '' : `<a class="mq-ico" href="#/" aria-label="Back">${IC.back}</a>`}
         <div class="mq-gsay">${MQ.svg('happy', { size: 74 })}<div class="mq-bubble"><p>Let's play!</p></div></div>
         ${kid ? `<button class="mq-gchip" data-act="tip" data-t="⭐ Stars from the best score in each game (up to 3)">${gStar(true)}${S.starsOf(kid.id)}</button>` : ''}</div>
-      <a class="ol-cta" href="#/olimpiade"><span class="ol-medal" aria-hidden="true"><svg viewBox="0 0 40 40"><path d="M12 4h7l2 12-6 4zM28 4h-7l-2 12 6 4z" fill="currentColor" opacity=".72"/><circle cx="20" cy="24" r="10" fill="none" stroke="currentColor" stroke-width="3"/><path d="m20 17 2 5 5 .4-3.8 3.2 1.2 4.9-4.4-2.8-4.4 2.8 1.2-4.9-3.8-3.2 5-.4z" fill="currentColor"/></svg></span><span class="grow"><b>Olimpiade</b><small>Latihan soal kompetisi SD, SMP, SMA</small></span>›</a>
+      <a class="ol-cta" href="#/olimpiade"><span class="ol-medal" aria-hidden="true"><svg viewBox="0 0 40 40"><path d="M12 4h7l2 12-6 4zM28 4h-7l-2 12 6 4z" fill="currentColor" opacity=".72"/><circle cx="20" cy="24" r="10" fill="none" stroke="currentColor" stroke-width="3"/><path d="m20 17 2 5 5 .4-3.8 3.2 1.2 4.9-4.4-2.8-4.4 2.8 1.2-4.9-3.8-3.2 5-.4z" fill="currentColor"/></svg></span><span class="grow"><b>Olympiad</b><small>Competition practice for elementary, middle, and high school</small></span>›</a>
       <div class="mq-ggs" role="tablist" aria-label="Grade">${GRADES.map(pill).join('')}</div>
       ${body}`, 'main');
   }
@@ -3812,7 +3806,7 @@
   const accountChip = () => {
     const ses = session.get();
     if (!ses.role) return '';
-    let av = '👪', name = 'Account', home = '#/', homeLabel = 'Beranda', del = '';
+    let av = '👪', name = 'Account', home = '#/', homeLabel = 'Home', del = '';
     if (ses.role === 'guru') {
       const t = S.teacher(ses.id) || {};
       av = avHTML(t.avatar || 'svg:ustadzah'); name = t.name || 'Teacher';
@@ -3823,7 +3817,7 @@
       home = '#/ortu/anak'; homeLabel = 'My children'; del = '<a href="#/hapus-akun">Delete account</a>';
     } else if (ses.role === 'siswa') {
       const k = S.student(ses.id);
-      av = avHTML((k && k.avatar) || 'svg:anak'); name = (k && k.name) || 'Murid';
+      av = avHTML((k && k.avatar) || 'svg:anak'); name = (k && k.name) || 'Student';
       home = '#/belajar'; homeLabel = 'Keep learning';
     }
     return `<div class="mq-accwrap">
@@ -3839,7 +3833,7 @@
     const seen = getSeen(), items = notifItems();
     let body;
     if (x.role === 'guru') {
-      body = items.length ? items.map((n) => n.meet ? `<a class="notif ${n.at > seen ? 'new' : ''}" href="#/guru/jadwal/${n.meet.id}"><span class="av sm">${n.meet.sub ? '🤝' : '📅'}</span><span class="grow"><b>${n.meet.sub ? 'Menggantikan rekan' : 'Persiapan mengajar'}: ${n.meet.left <= 0 ? 'today' : n.meet.left === 1 ? 'besok' : n.meet.left + ' hari lagi'}</b> · ${esc(n.meet.className)}<small>${(n.meet.units || []).map((x) => (UNITS.find((y) => y.id === x) || {}).name).filter(Boolean).map(esc).join(', ') || esc(n.meet.title || 'Pertemuan')}${n.meet.sub ? ` · untuk ${esc(n.meet.classTeacherName)}${n.meet.subReason ? ' (' + esc(n.meet.subReason) + ')' : ''}` : ''}</small></span>${n.at > seen ? '<i class="dot-new"></i>' : ''}</a>` : `<a class="notif ${n.at > seen ? 'new' : ''}" href="#/guru/siswa/${n.k.id}"><span class="av sm">${avHTML(n.k.avatar)}</span><span class="grow"><b>${esc(n.k.name)}</b> finished the task <b>${esc(n.a.note || 'Tasks')}</b><small>${ftime(n.at)} · ${doneText(n)}</small></span>${n.at > seen ? '<i class="dot-new"></i>' : ''}</a>`).join('')
+      body = items.length ? items.map((n) => n.meet ? `<a class="notif ${n.at > seen ? 'new' : ''}" href="#/guru/jadwal/${n.meet.id}"><span class="av sm">${n.meet.sub ? '🤝' : '📅'}</span><span class="grow"><b>${n.meet.sub ? 'Substitute teacher' : 'Lesson preparation'}: ${n.meet.left <= 0 ? 'today' : n.meet.left === 1 ? 'tomorrow' : n.meet.left + ' days left'}</b> · ${esc(n.meet.className)}<small>${(n.meet.units || []).map((x) => (UNITS.find((y) => y.id === x) || {}).name).filter(Boolean).map(esc).join(', ') || esc(n.meet.title || 'Meeting')}${n.meet.sub ? ` · for ${esc(n.meet.classTeacherName)}${n.meet.subReason ? ' (' + esc(n.meet.subReason) + ')' : ''}` : ''}</small></span>${n.at > seen ? '<i class="dot-new"></i>' : ''}</a>` : `<a class="notif ${n.at > seen ? 'new' : ''}" href="#/guru/siswa/${n.k.id}"><span class="av sm">${avHTML(n.k.avatar)}</span><span class="grow"><b>${esc(n.k.name)}</b> finished the task <b>${esc(n.a.note || 'Tasks')}</b><small>${ftime(n.at)} · ${doneText(n)}</small></span>${n.at > seen ? '<i class="dot-new"></i>' : ''}</a>`).join('')
         : emptyCard('No notifications yet', 'Notifications appear when students finish tasks you assigned.');
     } else {
       body = items.length ? items.map((n) => {
@@ -4051,13 +4045,13 @@
     return s === '' || s === '-' ? NaN : Number(s);
   };
   const jFmt = (v) => (Math.round(v * 1e4) / 1e4).toLocaleString('en-US', { maximumFractionDigits: 4 });
-  const J_PHASES = { orientation: 'Orientasi', conceptualization: 'Prediksi', investigation: 'Investigasi', conclusion: 'Kesimpulan', discussion: 'Jelaskan' };
+  const J_PHASES = { orientation: 'Orientation', conceptualization: 'Prediction', investigation: 'Investigation', conclusion: 'Conclusion', discussion: 'Explain' };
   function jHintText(st) {
     const levels = st.hintLevels || (st.hint ? [st.hint] : []), idx = Math.min(Math.max(0, (JM.tries || 0) + ((JM.hints && JM.hints[JM.i]) || 0) - 1), Math.max(0, levels.length - 1));
     let tip = levels[idx] || st.hint || '';
     if (st.type === 'investigate' && JM.explore) {
       const c = st.config, a = JM.explore.length * JM.explore.width, p = 2 * (JM.explore.length + JM.explore.width);
-      tip += ' Saat ini: luas ' + a + ' m², keliling ' + p + ' m.';
+      tip += ' Current: area ' + a + ' m², perimeter ' + p + ' m.';
     }
     return tip;
   }
@@ -4076,7 +4070,7 @@
     box.innerHTML = `<div class="jscene" style="--c:${p.color}">${JV.stage(p.people, m.art, p.color, true)}<small class="jlv">${esc(p.name)} · ${(J.BANDS.find((b) => b.id === m.level) || {}).name}</small><h1>${esc(m.title)}</h1>
       <div class="mq-say"><div>${MQ.svg('hello', { size: 76 })}</div><div class="mq-bubble"><span>${esc(m.scenario)}</span></div></div>
       ${m.simplified ? `<p class="jnote">ℹ️ ${esc(m.simplified)}</p>` : ''}</div>`;
-    fb.className = 'mq-foot'; fb.innerHTML = `<div class="mq-foot-in"><button class="mq-btn pulse ic-r" data-act="jnext">Mulai misi${IC.play}</button></div>`;
+    fb.className = 'mq-foot'; fb.innerHTML = `<div class="mq-foot-in"><button class="mq-btn pulse ic-r" data-act="jnext">Start mission${IC.play}</button></div>`;
     jPlay('s', 350);
   }
   function jStep() {
@@ -4119,7 +4113,7 @@
     } else if (st.type === 'investigate') {
       const c = st.config, x = JM.explore || (JM.explore = { length: c.length, width: c.width });
       const area = x.length * x.width, perimeter = 2 * (x.length + x.width);
-      body.innerHTML = `<section class="jinvest"><label>Panjang <b><span data-jlength>${x.length}</span> m</b><input type="range" min="${c.min}" max="${c.max}" value="${x.length}" data-dim="length" aria-label="Panjang taman, meter"></label><label>Lebar <b><span data-jwidth>${x.width}</span> m</b><input type="range" min="${c.min}" max="${c.max}" value="${x.width}" data-dim="width" aria-label="Lebar taman, meter"></label><div class="jmetrics"><span>Luas taman <b><span data-jarea>${area}</span> m²</b><small data-jarea-ok>${area >= c.minArea ? 'Syarat luas terpenuhi' : 'Butuh minimal ' + c.minArea + ' m²'}</small></span><span>Panjang pagar <b><span data-jperimeter>${perimeter}</span> m</b><small data-jperimeter-ok>${perimeter <= c.maxPerimeter ? 'Syarat pagar terpenuhi' : 'Maksimal ' + c.maxPerimeter + ' m'}</small></span></div><p class="jexplore-status" data-jstatus>${area >= c.minArea && perimeter <= c.maxPerimeter ? 'Desain ini memenuhi kedua syarat.' : 'Ubah ukuran dan periksa kedua syarat.'}</p></section>`;
+      body.innerHTML = `<section class="jinvest"><label>Length <b><span data-jlength>${x.length}</span> m</b><input type="range" min="${c.min}" max="${c.max}" value="${x.length}" data-dim="length" aria-label="Garden length, meters"></label><label>Width <b><span data-jwidth>${x.width}</span> m</b><input type="range" min="${c.min}" max="${c.max}" value="${x.width}" data-dim="width" aria-label="Garden width, meters"></label><div class="jmetrics"><span>Garden area <b><span data-jarea>${area}</span> m²</b><small data-jarea-ok>${area >= c.minArea ? 'Area requirement met' : 'Needs at least ' + c.minArea + ' m²'}</small></span><span>Fence length <b><span data-jperimeter>${perimeter}</span> m</b><small data-jperimeter-ok>${perimeter <= c.maxPerimeter ? 'Fence requirement met' : 'Maximum ' + c.maxPerimeter + ' m'}</small></span></div><p class="jexplore-status" data-jstatus>${area >= c.minArea && perimeter <= c.maxPerimeter ? 'This design meets both requirements.' : 'Change the dimensions and check both requirements.'}</p></section>`;
       ready = true;
     } else if (st.type === 'drag') {
       const placed = new Set(Object.values(JM.place).flat());
@@ -4146,9 +4140,9 @@
       const c = st.config, a = JM.explore.length * JM.explore.width, per = 2 * (JM.explore.length + JM.explore.width), okA = a >= c.minArea, okP = per <= c.maxPerimeter;
       body.querySelector('[data-jlength]').textContent = JM.explore.length; body.querySelector('[data-jwidth]').textContent = JM.explore.width;
       body.querySelector('[data-jarea]').textContent = a; body.querySelector('[data-jperimeter]').textContent = per;
-      body.querySelector('[data-jarea-ok]').textContent = okA ? 'Syarat luas terpenuhi' : 'Butuh minimal ' + c.minArea + ' m²';
-      body.querySelector('[data-jperimeter-ok]').textContent = okP ? 'Syarat pagar terpenuhi' : 'Maksimal ' + c.maxPerimeter + ' m';
-      body.querySelector('[data-jstatus]').textContent = okA && okP ? 'Desain ini memenuhi kedua syarat.' : 'Ubah ukuran dan periksa kedua syarat.';
+      body.querySelector('[data-jarea-ok]').textContent = okA ? 'Area requirement met' : 'Needs at least ' + c.minArea + ' m²';
+      body.querySelector('[data-jperimeter-ok]').textContent = okP ? 'Fence requirement met' : 'Maximum ' + c.maxPerimeter + ' m';
+      body.querySelector('[data-jstatus]').textContent = okA && okP ? 'This design meets both requirements.' : 'Change the dimensions and check both requirements.';
       JM.events.push({ length: JM.explore.length, width: JM.explore.width, area: a, perimeter: per }); if (JM.events.length > 100) JM.events.shift();
     }));
     { const d2 = document.getElementById('indisp2'); if (d2) d2.textContent = JM.input || '–'; }
@@ -4161,7 +4155,7 @@
     if (st.mode === 'order') return (JM.place.seq || []).join() === st.answer.join();
     return st.items.every((it) => (JM.place[it.bin] || []).includes(it.id));
   }
-  const jAnswerText = (st) => (st.type === 'number' ? `${jFmt(st.answer)}${st.unit ? ' ' + st.unit : ''}` : st.type === 'choice' ? st.answer : st.type === 'investigate' ? `${JM.explore.length} m × ${JM.explore.width} m (luas ${JM.explore.length * JM.explore.width} m², keliling ${2 * (JM.explore.length + JM.explore.width)} m)` : st.mode === 'order' ? st.answer.map((id) => st.items.find((x) => x.id === id).html).join(' ') : st.bins.map((b) => `${b.label}: ${st.items.filter((x) => x.bin === b.id).map((x) => x.html).join(' ')}`).join(' · '));
+  const jAnswerText = (st) => (st.type === 'number' ? `${jFmt(st.answer)}${st.unit ? ' ' + st.unit : ''}` : st.type === 'choice' ? st.answer : st.type === 'investigate' ? `${JM.explore.length} m × ${JM.explore.width} m (area ${JM.explore.length * JM.explore.width} m², perimeter ${2 * (JM.explore.length + JM.explore.width)} m)` : st.mode === 'order' ? st.answer.map((id) => st.items.find((x) => x.id === id).html).join(' ') : st.bins.map((b) => `${b.label}: ${st.items.filter((x) => x.bin === b.id).map((x) => x.html).join(' ')}`).join(' · '));
   function jCheck() {
     const st = JM.m.steps[JM.i], ok = jCorrect(st), fb = document.getElementById('fb'), m = document.getElementById('mqm');
     // Umpan balik butuh ruang; kertas coret disimpan dengan isinya dan kembali saat "Coba lagi"
@@ -4211,10 +4205,10 @@
     const others = J.MISSIONS.filter((x) => x.level === m.level && x.profession !== m.profession && !missionDone(kid, x));
     const nextM = others[0] || J.MISSIONS.find((x) => x.level === m.level && x.id !== m.id);
     document.getElementById('pq').innerHTML = `<div class="jresult" style="--c:${p.color}"><div class="jmedal" aria-hidden="true"><span>${m.art}</span></div>${MQ.svg(stars >= 2 ? 'cheer' : 'happy', { size: 110 })}<p class="jbadge">A day as a <b>${esc(p.name)}</b></p>
-        <div class="mq-gstars">${[0, 1, 2].map((i) => gStar(i < stars)).join('')}</div><h1>Mission complete!</h1><p class="jwrap">${esc(m.wrapUp)}</p>${m.inquiry ? `<section class="jcard jscore"><h2>🔎 Bukti pemahaman</h2><p>Misi selesai: <b>${stars} bintang</b></p><p>Bukti mandiri dari prediksi, investigasi, dan penjelasan: <b>${understanding}%</b></p></section>` : ''}
+        <div class="mq-gstars">${[0, 1, 2].map((i) => gStar(i < stars)).join('')}</div><h1>Mission complete!</h1><p class="jwrap">${esc(m.wrapUp)}</p>${m.inquiry ? `<section class="jcard jscore"><h2>🔎 Evidence of understanding</h2><p>Mission complete: <b>${stars} stars</b></p><p>Independent evidence from prediction, investigation, and explanation: <b>${understanding}%</b></p></section>` : ''}
         <section class="jcard"><h2>✅ Answers and explanations</h2><ol>${JM.log.map((x) => `<li><small>${esc(x.q)}</small><b>${x.a}</b> ${x.first ? '⭐' : ''}<p>${esc(x.ex)}</p></li>`).join('')}</ol></section>
         <section class="jcard"><h2>🧮 The math you used</h2><div class="jtopics">${m.units.map(unitLink).join('')}</div></section>
-        <section class="jcard"><h2>🚀 What's next?</h2><p>Di jenjang yang lebih tinggi, ${esc(p.name.toLowerCase())} memakai: <b>${m.nextMath.map(esc).join(', ')}</b>.</p>
+        <section class="jcard"><h2>🚀 What's next?</h2><p>At higher levels, ${esc(p.name.toLowerCase())} uses: <b>${m.nextMath.map(esc).join(', ')}</b>.</p>
           ${higher.length ? `<div class="jmissions">${higher.map((x) => `<a class="jmis" href="#/misi/${x.id}" style="--c:${p.color}"><span class="lv">${(J.BANDS.find((b) => b.id === x.level) || {}).name}</span><span class="grow"><b>${esc(x.title)}</b></span><span class="go">›</span></a>`).join('')}</div>` : ''}</section></div>`;
     const fb = document.getElementById('fb'); fb.className = 'mq-foot';
     fb.innerHTML = `<div class="mq-foot-in jfoot">${nextM ? `<a class="mq-btn" href="#/misi/${nextM.id}">Another mission: ${esc(J.prof(nextM.profession).name)}</a>` : ''}<a class="mq-btn ghost" href="#/profesi/${p.id}">Back to ${esc(p.name)}</a></div>`;
@@ -4289,7 +4283,7 @@
     app.innerHTML = mqPage(`<div class="mq-ghead"><a class="mq-ico" href="#/belajar" aria-label="Back">${IC.back}</a><span class="mq-gtitle">Daily drill path</span></div>
       <section class="daily-card"><span class="daily-kicker">10 QUESTIONS · 1 SKILL</span><h1>${esc(sk.name)}</h1><p>Short practice focused on your next step on the learning map. Complete one round to finish today's drill.</p>
         <button class="mq-btn pulse" data-act="dailystart" data-id="${esc(sid)}">Start 10 questions</button>
-        <a class="mq-btn ghost" href="#/lembar/${esc(sid)}">Cetak lembar latihan topik ini</a>
+        <a class="mq-btn ghost" href="#/lembar/${esc(sid)}">Print a worksheet for this topic</a>
       </section><section class="card daily-free"><b>All learning features are free</b><p>All lessons, regular practice, guided drills, parent progress reports, and printable worksheets are available without limits.</p></section>`, 'harian');
   }
   async function viewWorksheet(id) {
@@ -4299,9 +4293,9 @@
     while (qs.length < 20 && tries++ < 100) { const q = sk.gen(); if (q.type !== 'input') continue; const k = strip(q.text); if (seen.has(k)) continue; seen.add(k); qs.push(q); }
     const rows = qs.map((q, i) => `<li><b>${i + 1}.</b><span>${q.text}</span></li>`).join('');
     const key = qs.map((q, i) => `<li><b>${i + 1}.</b> ${esc(strip(q.answer))}</li>`).join('');
-    app.innerHTML = `<main class="worksheet-wrap"><header class="worksheet-tools"><a href="#/harian">← Kembali</a><span>Lembar latihan gratis · cetak tanpa batas</span><button class="mq-btn" data-act="printworksheet" data-sid="${esc(userId)}">Print worksheet</button></header>
-      <article class="worksheet"><header><img src="icons/icon.svg" alt=""><div><b>Metiq · Latihan Matematika</b><h1>${esc(sk.name)}</h1><small>Work carefully. Show your working on scratch paper.</small></div></header><div class="worksheet-meta"><span>Name: ____________________</span><span>Date: ______________</span></div><ol>${rows}</ol></article>
-      <article class="worksheet answer-sheet"><h2>Kunci jawaban · ${esc(sk.name)}</h2><ol>${key}</ol></article></main>`;
+    app.innerHTML = `<main class="worksheet-wrap"><header class="worksheet-tools"><a href="#/harian">← Back</a><span>Free worksheets · print unlimited</span><button class="mq-btn" data-act="printworksheet" data-sid="${esc(userId)}">Print worksheet</button></header>
+      <article class="worksheet"><header><img src="icons/icon.svg" alt=""><div><b>Metiq · Math Practice</b><h1>${esc(sk.name)}</h1><small>Work carefully. Show your working on scratch paper.</small></div></header><div class="worksheet-meta"><span>Name: ____________________</span><span>Date: ______________</span></div><ol>${rows}</ol></article>
+      <article class="worksheet answer-sheet"><h2>Answer key · ${esc(sk.name)}</h2><ol>${key}</ol></article></main>`;
   }
   /* ---------- Harga: paket keluarga, guru gratis, dan penawaran sekolah ---------- */
   const PRICE = 15000, rp = (n) => 'Rp' + Number(n).toLocaleString('en-US');
@@ -4334,7 +4328,7 @@
         <section class="plan hl"><small>One class</small><h2>Teacher</h2><b class="price">Free</b><p>Complete class tools for assigning tasks and monitoring progress. Active right away.</p><a class="btn" href="#/guru/daftar">Free teacher sign-up</a></section>
         <section class="plan"><small>Many classes</small><h2>School</h2><b class="price">Contact us</b><p>School dashboard, admins manage teachers, training.</p><a class="btn ghost" href="#quote" data-act="quotego">Request a quote</a></section>
       </div>
-      <section class="card"><h2>Compare</h2><div class="tscroll"><table class="tbl pcompare"><thead><tr><th>Fitur</th><th>Family</th><th>Teacher</th><th>School</th></tr></thead><tbody>
+      <section class="card"><h2>Compare</h2><div class="tscroll"><table class="tbl pcompare"><thead><tr><th>Features</th><th>Family</th><th>Teacher</th><th>School</th></tr></thead><tbody>
         ${rows.map(([t, a, b, c]) => `<tr><td>${t}</td><td>${a}</td><td>${b}</td><td>${c}</td></tr>`).join('')}</tbody></table></div></section>
       <section class="card"><h2>When does a school need this plan?</h2><p>Practice, lessons, and class tools are currently free for students and math teachers. The School plan adds the layer needed when Metiq is used in many classes: cross-class reports, teacher management, assessments to measure improvement, training, and direct support.</p></section>
       <section class="card" id="quote"><h2>📨 Request a quote for your school</h2>
@@ -4362,19 +4356,19 @@
     const olIcons = { A: IC.abacus, N: IC.prime, G: IC.geometry, K: IC.combine };
     const card = ([k, [name]]) => { const n = olStat(kid, L, k), has = olPool(L, k, tier).length; return `<a class="ol-card ${has ? '' : 'off'}" href="${has ? `#/olimpiade/latih/${L}-${k}-${tier}` : '#/olimpiade'}"><span class="ol-card-icon">${olIcons[k]}</span><b>${name}</b><small>${n ? `${n} problems solved` : `${olPool(L, k).length} question types`}</small></a>`; };
     app.innerHTML = mqPage(`<div class="mq-ghead"><a class="mq-ico" href="#/permainan" aria-label="Back">${IC.back}</a><div class="mq-gsay">${MQ.svg('think', { size: 74 })}<div class="mq-bubble"><p>Challenge yourself!</p></div></div></div>
-      <div class="ol-wrap"><h1><span class="ol-title-icon">${IC.medal}</span>Olimpiade</h1><p class="ol-lead">Non-routine problems to prepare for OSN and math competitions. Compare with your own record.</p>
+      <div class="ol-wrap"><h1><span class="ol-title-icon">${IC.medal}</span>Olympiad</h1><p class="ol-lead">Non-routine problems to prepare for OSN and math competitions. Compare with your own record.</p>
       <div class="ol-seg" role="tablist" aria-label="Level">${Object.keys(OLM.LEVELS).map((x) => `<button class="${x === L ? 'on' : ''}" data-act="ollevel" data-v="${x}">${x}</button>`).join('')}</div>
       <h2>Practice by field</h2>
       <div class="ol-seg small" role="tablist" aria-label="Level">${[1, 2, 3].map((t) => `<button class="${t === tier ? 'on' : ''}" data-act="oltier" data-v="${t}">Level ${t}</button>`).join('')}</div>
       <div class="ol-grid">${Object.entries(OLM.FIELDS).map(card).join('')}</div>
       <h2>Simulation</h2>
-      <a class="ol-sim" href="#/olimpiade/simulasi/${L}"><b><span class="ol-sim-icon">${IC.clock}</span>Simulasi ${OL_SIM_N} soal, ${OL_SIM_MIN} menit</b><small>Semua bidang, dari mudah ke sukar. Pembahasan muncul di akhir.</small></a>
+      <a class="ol-sim" href="#/olimpiade/simulasi/${L}"><b><span class="ol-sim-icon">${IC.clock}</span>Simulation ${OL_SIM_N} problems, ${OL_SIM_MIN} minutes</b><small>All fields, from easy to hard. Explanations appear at the end.</small></a>
       <details class="ol-info"><summary>How are olympiad problems made?</summary>
         <p>Olympiad problems are <b>non-routine</b>: the material isn't far from school, but you have to discover the method yourself. Competitions divide them into four fields: algebra, number theory, geometry, and combinatorics.</p>
         <p>At the IMO, each country proposes problems, a committee narrows them to a shortlist of about 30, and the jury picks 6. In Indonesia's OSN, problems step up from the district level to the national level.</p>
         <p>Metiq's problems are written from scratch in the same style with changing numbers, not copies of contest problems. The final stages of competitions use essay and proof problems that can't be graded automatically, so that practice still needs a teacher's guidance.</p></details></div>`, 'main');
   }
-  const olFoot = () => `<div class="mq-foot-in"><div class="mq-krow"><button class="mq-ktog" data-act="keystog" aria-label="Show or hide the number keys">🔢 <span class="ka">Tampilkan angka</span><span class="kb">Sembunyikan</span> <i>▲</i></button><button class="mq-ktog" data-act="coret" aria-label="Buka kertas coret">✏️ Scratch paper</button><span class="mq-mini">Answer: <b id="indisp2">–</b></span></div>
+  const olFoot = () => `<div class="mq-foot-in"><div class="mq-krow"><button class="mq-ktog" data-act="keystog" aria-label="Show or hide the number keys">🔢 <span class="ka">Show numbers</span><span class="kb">Hide</span> <i>▲</i></button><button class="mq-ktog" data-act="coret" aria-label="Open scratch paper">✏️ Scratch paper</button><span class="mq-mini">Answer: <b id="indisp2">–</b></span></div>
     <div class="mq-keys extra">${['−', '/'].map((k) => `<button class="mq-key" data-act="olkey" data-k="${k}">${k}</button>`).join('')}</div>
     <div class="mq-keys">${[1, 2, 3, 4, 5, 6, 7, 8, 9].map((n) => `<button class="mq-key" data-act="olkey" data-k="${n}">${n}</button>`).join('')}<button class="mq-key del" data-act="olkey" data-k="del" aria-label="Delete">⌫</button><button class="mq-key" data-act="olkey" data-k="0">0</button></div>
     <button class="mq-btn" id="olcheck" data-act="olcheck" disabled>${OL && OL.sim ? (OL.i < OL.items.length - 1 ? 'Save, next' : 'Save') : 'Check'}</button></div>`;
@@ -4388,7 +4382,7 @@
     P = null; // soal sudah terlihat di atas kertas coret
     box.innerHTML = `<div class="ol-tag">${OL.sim ? `Problem ${OL.i + 1} of ${OL.items.length} · ` : ''}${tag}</div><div class="mq-say"><div class="mq-bubble ol-q" id="olq"><span>${q.text}</span></div></div>
       <div class="mq-ans"><div class="mq-disp" id="indisp">${esc(OL.input) || '&nbsp;'}</div></div>
-      <button class="mq-coretcta ol-scratch" data-act="coret">✏️ Buka kertas coret</button>
+      <button class="mq-coretcta ol-scratch" data-act="coret">✏️ Open scratch paper</button>
       ${OL.sim ? `<div class="ol-dots">${OL.items.map((x, i) => `<button class="${i === OL.i ? 'on' : ''} ${x.input ? 'done' : ''}" data-act="olgo" data-i="${i}">${i + 1}</button>`).join('')}</div><button class="link small" data-act="olend">Finish and see results</button>`
     : `<p class="ol-hintw"><button class="mq-link" data-act="olhint">💡 Hint</button><button class="mq-link" data-act="olshow">See solution</button></p><p class="jhint" id="olh" hidden>💡 ${q.hint}</p>`}`;
     const keysOpen = innerHeight > 780;
