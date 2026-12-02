@@ -6,7 +6,7 @@
   const app = document.getElementById('app');
   const DAY = 864e5;
   // Bagian orang tua disembunyikan dari tampilan (kode dan data tetap ada). Ubah ke true untuk menampilkannya lagi.
-  const PARENTS_ON = false;
+  const PARENTS_ON = true;
   // Laporan orang tua lewat kode (kode orang tua satu anak, atau kode keluarga untuk semua kakak-adik) tetap terbuka walau akun orang tua dimatikan
   const PARENT_CODE_ON = true;
   // Tugas dari guru disembunyikan dulu di tampilan siswa: tahap ini guru belum banyak dilibatkan.
@@ -406,7 +406,7 @@
         <input class="mq-name" name="name" maxlength="40" placeholder="Type your name" aria-label="Your name" autocomplete="off" required>
         <p class="mq-note">You don't need a class code yet. You can start learning now, and your teacher can add you later.</p>
       </div></main>
-      <div class="mq-foot"><div class="mq-foot-in"><button class="mq-btn pulse">Start learning</button><a class="mq-link" style="text-align:center" href="#/kode">Learned here before? Log in with a code</a></div></div></form>`;
+      <div class="mq-foot"><div class="mq-foot-in"><button class="mq-btn pulse">Start learning</button><a class="mq-btn ghost" style="text-align:center" href="#/ortu">Sign in with a parent account</a><a class="mq-link" style="text-align:center" href="#/kode">Learned here before? Log in with a code</a></div></div></form>`;
     setTimeout(() => { const i = document.querySelector('input[name=name]'); if (i) i.focus(); }, 280);
   }
 
@@ -419,7 +419,7 @@
         <div class="mq-steps"><div><span class="n">1</span>You'll find this code on the <b>Me</b> page</div><div><span class="n">2</span>Have a class code? <a class="mq-inline" href="#/siswa">Log in with a class code</a></div></div>
         <p class="gshow center" hidden><button type="button" class="gbtn" data-act="gkids">${GLOGO}<span>Forgot the code? Sign in with a parent's Gmail</span></button></p>
       </div></main>
-      <div class="mq-foot"><div class="mq-foot-in"><button class="mq-btn pulse">Log in</button><a class="mq-link" style="text-align:center" href="#/siswa-baru">No code yet? Start learning</a></div></div></form>`;
+      <div class="mq-foot"><div class="mq-foot-in"><button class="mq-btn pulse">Log in</button><a class="mq-btn ghost" style="text-align:center" href="#/ortu">Sign in with a parent account</a><a class="mq-link" style="text-align:center" href="#/siswa-baru">No code yet? Start learning</a></div></div></form>`;
     setTimeout(() => { const i = document.querySelector('input[name=code]'); if (i) i.focus(); }, 280);
     gReveal();
   }
@@ -3658,7 +3658,7 @@
           <label>Email<input name="email" type="email" required autocomplete="email"></label>
           <label>Password<input name="pass" type="password" required autocomplete="current-password"></label>
           <button class="btn">Log in</button>
-        </form><p class="center"><a href="#/ajukan/ortu">No account yet? Request a parent account</a> · <a href="#/ajukan/status">Check status</a></p></section>` : ''}
+        </form><p class="center"><a href="#/ortu/daftar">No account yet? Sign up with email</a> · <a href="#/ajukan/status">Check status</a></p></section>` : ''}
       <section class="card narrow center gshow" hidden><div class="bigemoji">👨‍👩‍👧</div><h1>Sign in with Google</h1><p class="muted">See the reports of every child linked to your Gmail account.</p><div class="gsi" data-gi="report"></div></section>
       <section class="card narrow center">${cloudOn() && PARENTS_ON ? '<h2>Or see a report with a code</h2>' : '<div class="bigemoji">👨‍👩‍👧</div><h1>Reports for parents</h1>'}<p class="muted">Enter the <b>family code</b> (all children at once) or one child's parent code. Codes have 6 letters/digits and come from the admin or teacher.</p>
         <form data-form="parentcode"><input name="code" class="codein" maxlength="6" autocomplete="off" autocapitalize="characters" placeholder="ABC123" required><button class="btn ghost">View report</button></form>
@@ -4605,7 +4605,7 @@
       case 'avatar': return viewAvatar(b);
       case 'notifikasi': return viewNotifications();
       case 'panduan': return viewManual(b);
-      case 'ortu': if (!PARENTS_ON && !(PARENT_CODE_ON && b !== 'daftar')) return go('#/'); return b === 'laporan' ? viewParentReport(c) : b === 'anak' ? viewParentHome() : b === 'daftar' ? (cloudOn() ? go('#/ajukan/ortu') : viewParentRegister()) : viewParentEnter();
+      case 'ortu': if (!PARENTS_ON && !(PARENT_CODE_ON && b !== 'daftar')) return go('#/'); return b === 'laporan' ? viewParentReport(c) : b === 'anak' ? viewParentHome() : b === 'daftar' ? viewParentRegister() : viewParentEnter();
       case 'hapus-akun': return viewDeleteAccount();
       default: return viewHome();
     }
