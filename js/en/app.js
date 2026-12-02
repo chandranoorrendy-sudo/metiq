@@ -4835,7 +4835,10 @@
       const ses = session.get();
       if (cloudOn() && ses.role === 'guru' && ses.token) Cloud.rpc('teacher_logout', { p_token: ses.token }).catch(() => {});
       if (cloudOn() && ses.role === 'ortu' && ses.ptoken) Cloud.rpc('parent_logout', { p_token: ses.ptoken }).catch(() => {});
-      session.set({}); loaded = { key: '', at: 0 }; go('#/');
+      session.set({}); loaded = { key: '', at: 0 };
+      // Kalau sudah di beranda, hash tidak berubah sehingga tidak ada render ulang; panggil route langsung.
+      if (!location.hash || location.hash === '#' || location.hash === '#/') return route();
+      go('#/');
     }
     else if (act === 'demo') { session.set({ demo: true }); S.setMode(false); const t = S.seedDemo(); session.set({ role: 'guru', id: t.id, demo: true }); toast('Sample data is ready. Logged in as a sample teacher.'); go('#/guru/ringkasan'); }
     else if (act === 'rmkid') {
