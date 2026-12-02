@@ -72,6 +72,8 @@ Sudah tersedia: `#/hapus-akun` (orang tua) dan `hapus-akun.html`. Pastikan jalur
 | Support URL | https://metiqmath.com |
 | Privacy URL | https://metiqmath.com/privasi.html |
 | Hapus akun | https://metiqmath.com/hapus-akun.html |
+| Syarat & Ketentuan | https://metiqmath.com/syarat.html |
+| Kebijakan refund | https://metiqmath.com/refund.html |
 | Email | rendynoorchandra@gmail.com |
 
 Deskripsi panjang: pakai teks yang sama dengan Play. **Belum ada bagian langganan** karena rilis pertama gratis.

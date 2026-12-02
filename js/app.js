@@ -275,7 +275,7 @@
       ${landTeachHTML()}
       <section class="mq-testi"><h2>Kata mereka</h2>${marquee(TESTI.map(([who, role, text]) => `<figure><blockquote>${esc(text)}</blockquote><figcaption><b>${esc(who)}</b>${esc(role)}</figcaption></figure>`).join(''))}</section>
       ${landFaqHTML()}
-      <footer class="mq-lfoot"><nav aria-label="Tautan bantuan dan kebijakan"><a href="#/panduan/siswa">Bantuan</a><a href="#/ajukan/status">Cek status</a><a href="#/harga">Harga</a><a href="privasi.html">Privasi</a></nav><small>© 2026 Metiq · Belajar matematika jadi seru</small></footer>
+      <footer class="mq-lfoot"><nav aria-label="Tautan bantuan dan kebijakan"><a href="#/panduan/siswa">Bantuan</a><a href="#/ajukan/status">Cek status</a><a href="#/harga">Harga</a><a href="privasi.html">Privasi</a><a href="syarat.html">Syarat</a><a href="refund.html">Refund</a></nav><small>© 2026 Metiq · Belajar matematika jadi seru</small></footer>
     </div>`;
     loadLandingStats(); gReveal();
   }

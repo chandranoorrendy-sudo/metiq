@@ -15,6 +15,8 @@ Dokumen kerja untuk rilis Android (TWA). Isi bagian yang bertanda `TODO` sebelum
 | Situs | https://metiqmath.com |
 | Kebijakan privasi | https://metiqmath.com/privasi.html |
 | Hapus akun (wajib) | https://metiqmath.com/hapus-akun.html |
+| Syarat & Ketentuan | https://metiqmath.com/syarat.html |
+| Kebijakan refund | https://metiqmath.com/refund.html |
 | Email dukungan | rendynoorchandra@gmail.com |
 | Iklan | Tidak ada |
 | Pembelian dalam aplikasi | Tidak ada (belum aktif) |
@@ -137,12 +139,21 @@ Setelah aplikasi pertama diunggah:
 2. Ganti placeholder di `.well-known/assetlinks.json` dengan SHA-256 tersebut (dan upload key bila memakai internal testing).
 3. Deploy ulang, lalu buka `https://metiqmath.com/.well-known/assetlinks.json` dan pastikan tampil sebagai JSON tanpa redirect.
 
+### Catatan Play App Signing
+
+- Dengan Play App Signing, Google menyimpan **app signing key**; yang Anda pegang adalah **upload key**.
+- Perangkat memverifikasi aplikasi memakai **app signing key** — inilah SHA-256 yang wajib ada di `assetlinks.json`, bukan hanya upload key.
+- Kunci yang sudah didaftarkan **tidak bisa ditarik kembali**; Google menyimpan cadangan untuk pemulihan bencana.
+- Jangan mengganti upload key tanpa memperbarui Play Console. Jika kunci hilang, ajukan reset upload key ke Google.
+- Setiap kali Google merotasi kunci (mis. setelah permintaan), perbarui `assetlinks.json` dengan fingerprint baru.
+
 ## Checklist rilis
 
-- [ ] `assetlinks.json` berisi fingerprint asli
+- [ ] `assetlinks.json` berisi fingerprint asli (app signing + upload key)
 - [ ] Akun Play terverifikasi (perorangan: siapkan 12 tester × 14 hari)
 - [ ] Data safety, content rating, ads, target audience diisi
 - [ ] App access berisi akun demo
 - [ ] AAB diunggah ke internal testing dan diuji di HP
 - [ ] Halaman https://metiqmath.com/hapus-akun.html dapat diakses tanpa login
+- [ ] Halaman syarat.html dan refund.html dapat diakses tanpa login
 - [ ] Kebijakan privasi mencantumkan kontak dan hak penghapusan
