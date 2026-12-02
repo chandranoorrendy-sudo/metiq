@@ -225,7 +225,7 @@
     const item = (k) => `<button class="mq-kiditem ${k.id === active.id ? 'on' : ''}" data-act="pkid" data-id="${esc(k.id)}"><span class="av mq-kidav sm">${avHTML(k.avatar)}</span><span class="grow"><b>${esc(k.name)}</b><small>${esc((S.cls(k.classId) || {}).name || '')}</small></span>${k.id === active.id ? '<span class="tick" aria-hidden="true">✓</span>' : ''}</button>`;
     return `<div class="mq-kidwrap">
       <button class="mq-kidchip" data-act="kidmenu" aria-haspopup="true" aria-expanded="false" aria-label="Switch student">
-        <span class="av mq-kidav">${avHTML(active.avatar)}</span> <span class="mq-kidtxt"><small>Child</small><b>${esc(active.name)}</b></span>
+        <span class="av mq-kidav">${avHTML(active.avatar)}</span> <span class="mq-kidtxt"><small>Student</small><b>${esc(active.name)}</b></span>
         <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M6 9h12l-6 7z"/></svg>
       </button>
       <div class="mq-kidpop" id="kidpop" hidden>
@@ -242,9 +242,8 @@
     const kid = ses.role === 'siswa' && S.student(ses.id);
     // Orang tua tetap di beranda; anak aktif dan daftar anak tampil di kanan atas.
     const pKids = parentKidsOf(ses), pKid = pKids.find((k) => k.id === ses.kid) || pKids[0] || null;
-    const tlink = '<a class="mq-tlink" href="#/guru">I\'m a teacher<svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 3 1 9l11 6 9-4.9V17h2V9L12 3zm-6 9.7V16c0 1.7 2.7 3.5 6 3.5s6-1.8 6-3.5v-3.3l-6 3.3-6-3.3z"/></svg></a>';
     app.innerHTML = `<div class="mq-land">
-      <header class="mq-lhead"><a class="mq-logo" href="#/"><img src="icons/icon.svg?v=${window.METIQ_ASSET_VERSION}" alt="">Metiq</a><nav class="mq-lnav" aria-label="Navigasi utama"><a href="#/permainan">Permainan</a><a href="#/profesi">Profesi</a><a href="#/olimpiade">Olimpiade</a></nav><span class="mq-lright">${pKid ? parentChipHTML(pKids, pKid) : (ses.role ? accountChip() : tlink)}<button class="mq-lang" data-act="lang" aria-label="Switch language">${window.METIQ_LANG === 'en' ? 'EN' : 'ID'}<svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M6 9h12l-6 7z"/></svg></button></span></header>
+      <header class="mq-lhead"><a class="mq-logo" href="#/"><img src="icons/icon.svg?v=${window.METIQ_ASSET_VERSION}" alt="">Metiq</a><nav class="mq-lnav" aria-label="Navigasi utama"><a href="#/permainan">Permainan</a><a href="#/profesi">Profesi</a><a href="#/olimpiade">Olimpiade</a></nav><span class="mq-lright">${pKid ? parentChipHTML(pKids, pKid) : (ses.role ? accountChip() : '')}<button class="mq-lang" data-act="lang" aria-label="Switch language">${window.METIQ_LANG === 'en' ? 'EN' : 'ID'}<svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M6 9h12l-6 7z"/></svg></button></span></header>
       <section class="mq-hero">
         <div class="mq-stage" aria-label="Meti and friends"><span class="mq-sym a">+</span><span class="mq-sym b">×</span><span class="mq-sym c">=</span><span class="mq-sym d">7</span>
           <div class="st st-meti">${MQ.svg('hello', { size: 190 })}</div>
@@ -255,6 +254,9 @@
         <p>TK–SMA practice with reports for teachers and parents.</p>
         ${kid ? `<a class="mq-resume" href="#/belajar"><span class="av">${avHTML(kid.avatar)}</span><span class="grow">${esc(kid.name)}<small style="display:block;font-weight:700;color:#6a7f7a">Continue learning</small></span>›</a>
         <div class="mq-cta"><a class="mq-btn pulse" href="#/belajar"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M7 4.5v15a1 1 0 0 0 1.5.86l12.4-7.5a1 1 0 0 0 0-1.72L8.5 3.64A1 1 0 0 0 7 4.5z"/></svg>Keep learning</a><a class="mq-cta-link" href="#/kode"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round" d="M3 7.5A1.5 1.5 0 0 1 4.5 6h15A1.5 1.5 0 0 1 21 7.5V10a2 2 0 0 0 0 4v2.5a1.5 1.5 0 0 1-1.5 1.5h-15A1.5 1.5 0 0 1 3 16.5V14a2 2 0 0 0 0-4z"/><path fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" d="M9.5 12.5l2 2 3.5-4"/></svg>Learning code</a></div>`
+    : pKid && pKid.classId ? `<a class="mq-resume" href="#/belajar" data-act="askid" data-id="${pKid.id}"><span class="av">${avHTML(pKid.avatar)}</span><span class="grow">${esc(pKid.name)}<small style="display:block;font-weight:700;color:#6a7f7a">Lanjutkan belajarmu</small></span>›</a>
+        <div class="mq-cta"><a class="mq-btn pulse" href="#/belajar" data-act="askid" data-id="${pKid.id}"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M7 4.5v15a1 1 0 0 0 1.5.86l12.4-7.5a1 1 0 0 0 0-1.72L8.5 3.64A1 1 0 0 0 7 4.5z"/></svg>Lanjut belajar</a><button class="mq-cta-link" data-act="kidmenu">Switch student</button></div>
+        <p class="mq-land-alt"><a class="mq-link" href="#/mulai/siswa">Coba dulu dengan data contoh</a></p>`
     : `<div class="mq-roles3" aria-label="Choose how to start">
           <a class="mq-r3 murid" href="#/siswa-baru"><span class="em" aria-hidden="true">🎒</span><span class="grow"><b>Student</b><small>Start learning or enter a class code</small></span><span class="go" aria-hidden="true">›</span></a> <a class="mq-r3 ortu" href="#/ortu"><span class="em" aria-hidden="true">👪</span><span class="grow"><b>Parent</b><small>See your child's report</small></span><span class="go" aria-hidden="true">›</span></a> <a class="mq-r3 guru" href="#/guru"><span class="em" aria-hidden="true">🎓</span><span class="grow"><b>Teacher</b><small>Sign in or create a teacher account</small></span><span class="go" aria-hidden="true">›</span></a>
         </div>
@@ -780,7 +782,9 @@
       ${!st.classId && ses.code ? `<section class="mq-card"><h3>🔑 Your learning code</h3><p class="mq-bigcode">${esc(ses.code)}</p><p class="mq-hint">Save this code. On another phone, open Metiq and choose <b>I already have a code</b>.</p></section><div id="pcodecard"></div>` : ''}
       <section class="mq-card"><h3>🏅 Chapter badges · ${gname(getGrade())}</h3><div class="mq-badges">${unitsOf(getGrade()).map((u) => { const t = S.testOf(st.id, u.id), on = t && t.best >= 60; return `<button class="mq-bd ${on ? 'on' : ''}" data-act="tip" data-t="${on ? '🏅 Chapter Badge ' + u.id + ' earned!' : '🔒 Pass the chapter test ' + u.id + ' to earn this badge'}" aria-label="Chapter badge ${u.id}"><span>${chLogo(u)}</span></button>`; }).join('')}</div></section>
       ${meCharts(st.id, goal)}
-      <div class="mq-list"><a href="#/laporanku"><span class="em">📄</span>My report<span class="go">›</span></a> <a href="#/pengaturan"><span class="em">⚙️</span>Settings<span class="go">›</span></a></div>`, 'aku');
+      <div class="mq-list"><a href="#/laporanku"><span class="em">📄</span>Laporanku<span class="go">›</span></a>
+        <a href="#/pengaturan"><span class="em">⚙️</span>Pengaturan<span class="go">›</span></a>
+        ${ses.back ? '<button data-act="backparent"><span class="em">👪</span>Back to parent account<span class="go">›</span></button>' : ''}</div>`, 'aku');
     if (!st.classId && ses.code && cloudOn()) loadKidParentCode(st, ses);
   }
   // Kode orang tua anak tanpa kelas, diambil dengan kode belajar pribadinya (SQL 025); tidak tampil jika gagal atau belum dipasang
