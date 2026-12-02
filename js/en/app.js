@@ -2754,13 +2754,13 @@
   function viewRequestChooser() {
     app.innerHTML = shell(`<a class="back" href="#/">← Back</a><h1>✋ Request a Metiq account</h1>
       <p class="muted">Real accounts save data on the server and can be opened from any phone. Each request is reviewed by a Metiq admin, usually within 1–2 days.</p>
-      <div class="glist">${Object.entries(REQ).filter(([k]) => (PARENTS_ON || k !== 'ortu') && k !== 'siswa').map(([k, r]) => `<a class="card gitem" href="${k === 'guru' || k === 'homeschool' ? '#/guru/daftar' : '#/ajukan/' + k}"><span class="gicon g-pasangan">${r.icon}</span><span class="grow"><b>${r.title}</b><small>${r.desc}</small></span>→</a>`).join('')}</div>
+      <div class="glist">${Object.entries(REQ).filter(([k]) => k !== 'ortu' && k !== 'siswa').map(([k, r]) => `<a class="card gitem" href="${k === 'guru' || k === 'homeschool' ? '#/guru/daftar' : '#/ajukan/' + k}"><span class="gicon g-pasangan">${r.icon}</span><span class="grow"><b>${r.title}</b><small>${r.desc}</small></span>→</a>`).join('')}</div>
       <a class="card gitem" href="#/harga"><span class="gicon g-garis">🏫</span><span class="grow"><b>School (many classes)</b><small>School plan: school dashboards and reports, admins manage teachers, pre- and post-assessments.</small></span>→</a> <a class="card gitem" href="#/siswa-baru"><span class="gicon g-garis">🧒</span><span class="grow"><b>Student</b><small>No request needed. Start learning right away with a name, then join a class with a code from your teacher.</small></span>→</a>
       <p class="center small"><a href="#/ajukan/status">Already requested? Check status →</a></p>`);
   }
   function viewRequestForm(kind) {
     if ((kind === 'guru' || kind === 'homeschool') && cloudOn()) return go('#/guru/daftar');
-    if (kind === 'ortu' && !PARENTS_ON) return go('#/ajukan');
+    if (kind === 'ortu') return go('#/ortu/daftar');
     if (kind === 'siswa') return go('#/siswa-baru');
     const r = REQ[kind]; if (!r) return go('#/ajukan');
     const t = tryInfo() || {}, nm = t.name || '';
@@ -2769,7 +2769,7 @@
       <label>WhatsApp number <small class="muted">(optional, so the admin can contact you)</small><input name="contact" inputmode="tel" maxlength="20" placeholder="08…"></label>`;
     const fields = {
       guru: `<div class="kindwarn"><b>👨‍👩‍👧 Are you a parent?</b> Teacher accounts are only for those teaching a class at a school or kuttab. Choose what fits:
-          <ul><li>Your child already learns with a teacher on Metiq → <a href="#/ajukan/ortu">Parent</a> (or just ask the teacher for a <b>parent code</b>)</li>
+          <ul><li>Your child already learns with a teacher on Metiq → <a href="#/ortu/daftar">Parent</a> (or just ask the teacher for a <b>parent code</b>)</li>
           <li>Your child doesn't have a class yet → <a href="#/ajukan/siswa">Student</a></li>
           <li>Teaching your own children at home → <a href="#/ajukan/homeschool">Homeschool families</a></li></ul></div>
         <label>Teacher name<input name="name" required maxlength="80" value="${esc(nm)}" placeholder="e.g. Ms. Rina"></label>${acct}

@@ -2760,14 +2760,14 @@
   function viewRequestChooser() {
     app.innerHTML = shell(`<a class="back" href="#/">← Kembali</a><h1>✋ Ajukan akun Metiq</h1>
       <p class="muted">Akun sungguhan menyimpan data di server dan bisa dibuka dari HP mana pun. Setiap pengajuan diperiksa admin Metiq, biasanya dalam 1–2 hari.</p>
-      <div class="glist">${Object.entries(REQ).filter(([k]) => (PARENTS_ON || k !== 'ortu') && k !== 'siswa').map(([k, r]) => `<a class="card gitem" href="${k === 'guru' || k === 'homeschool' ? '#/guru/daftar' : '#/ajukan/' + k}"><span class="gicon g-pasangan">${r.icon}</span><span class="grow"><b>${r.title}</b><small>${r.desc}</small></span>→</a>`).join('')}</div>
+      <div class="glist">${Object.entries(REQ).filter(([k]) => k !== 'ortu' && k !== 'siswa').map(([k, r]) => `<a class="card gitem" href="${k === 'guru' || k === 'homeschool' ? '#/guru/daftar' : '#/ajukan/' + k}"><span class="gicon g-pasangan">${r.icon}</span><span class="grow"><b>${r.title}</b><small>${r.desc}</small></span>→</a>`).join('')}</div>
       <a class="card gitem" href="#/harga"><span class="gicon g-garis">🏫</span><span class="grow"><b>Sekolah (banyak kelas)</b><small>Paket Sekolah: dasbor dan laporan sekolah, admin mengelola guru, asesmen awal–akhir.</small></span>→</a>
       <a class="card gitem" href="#/siswa-baru"><span class="gicon g-garis">🧒</span><span class="grow"><b>Siswa</b><small>Tidak perlu mengajukan. Langsung mulai belajar dengan nama, lalu gabung kelas dengan kode dari guru.</small></span>→</a>
       <p class="center small"><a href="#/ajukan/status">Sudah mengajukan? Cek status →</a></p>`);
   }
   function viewRequestForm(kind) {
     if ((kind === 'guru' || kind === 'homeschool') && cloudOn()) return go('#/guru/daftar');
-    if (kind === 'ortu' && !PARENTS_ON) return go('#/ajukan');
+    if (kind === 'ortu') return go('#/ortu/daftar');
     if (kind === 'siswa') return go('#/siswa-baru');
     const r = REQ[kind]; if (!r) return go('#/ajukan');
     const t = tryInfo() || {}, nm = t.name || '';
@@ -2776,7 +2776,7 @@
       <label>No. WhatsApp <small class="muted">(opsional, untuk dihubungi admin)</small><input name="contact" inputmode="tel" maxlength="20" placeholder="08…"></label>`;
     const fields = {
       guru: `<div class="kindwarn"><b>👨‍👩‍👧 Anda orang tua?</b> Akun guru hanya untuk yang mengajar kelas di sekolah atau kuttab. Pilih yang sesuai:
-          <ul><li>Anak sudah belajar dengan guru di Metiq → <a href="#/ajukan/ortu">Orang tua</a> (atau cukup minta <b>kode orang tua</b> ke gurunya)</li>
+          <ul><li>Anak sudah belajar dengan guru di Metiq → <a href="#/ortu/daftar">Orang tua</a> (atau cukup minta <b>kode orang tua</b> ke gurunya)</li>
           <li>Anak belum punya kelas → <a href="#/ajukan/siswa">Siswa</a></li>
           <li>Mengajar anak sendiri di rumah → <a href="#/ajukan/homeschool">Keluarga homeschooling</a></li></ul></div>
         <label>Nama guru<input name="name" required maxlength="80" value="${esc(nm)}" placeholder="mis. Bu Rina"></label>${acct}
