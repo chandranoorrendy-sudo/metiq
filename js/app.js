@@ -82,7 +82,11 @@
       loaded = { key, at: Date.now() };
       return true;
     } catch (e) {
-      if (e.status) { session.set({}); loaded = { key: '', at: 0 }; toast(esc(e.message)); go('#/'); return false; }
+      // Sesi hanya dihapus kalau memang tidak berlaku lagi. Gangguan jaringan atau
+      // kesalahan server sesaat tidak boleh mengeluarkan pengguna dari akunnya.
+      const msg = String(e.message || '');
+      const expired = e.status === 401 || e.status === 403 || (e.status >= 400 && e.status < 500 && /sesi berakhir|tidak ditemukan|tidak terdaftar/i.test(msg));
+      if (expired) { session.set({}); loaded = { key: '', at: 0 }; toast(esc(e.message)); go('#/'); return false; }
       toast('Sedang offline. Menampilkan data terakhir.');
       return true;
     }
