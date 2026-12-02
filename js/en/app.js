@@ -3827,7 +3827,7 @@
       home = '#/belajar'; homeLabel = 'Keep learning';
     }
     return `<div class="mq-accwrap">
-      <button class="acc-chip" data-act="accmenu" aria-haspopup="true" aria-expanded="false" aria-label="Account menu"><span class="av sm">${av}</span><b>${esc(String(name).split(' ')[0])}</b><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M6 9h12l-6 7z"/></svg></button>
+      <button class="acc-chip" data-act="accmenu" aria-haspopup="true" aria-expanded="false" aria-label="Account menu"><span class="av sm">${av}</span><b>${esc(String(name))}</b><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M6 9h12l-6 7z"/></svg></button>
       <div class="mq-accpop" id="accpop" hidden><a href="${home}">${homeLabel}</a>${del}<button class="link" data-act="logout">Log out</button></div>
     </div>`;
   };
