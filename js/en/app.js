@@ -254,6 +254,31 @@
       </div>
     </div>`;
   }
+  // Aplikasi Android (TWA) saat pertama kali dibuka: tawarkan akun orang tua lebih dulu.
+  // Web tetap memakai beranda biasa; pengguna bisa memilih "Coba dulu" untuk melewati layar ini.
+  const appWelcomeNeeded = () => {
+    try {
+      const standalone = (window.matchMedia && window.matchMedia('(display-mode: standalone)').matches) || window.navigator.standalone === true;
+      return standalone && !session.get().role && !localStorage.getItem('metiq_welcome_v1');
+    } catch (e) { return false; }
+  };
+  function viewAppWelcome() {
+    app.innerHTML = `<div class="mq-land mq-welcome">
+      <header class="mq-lhead"><a class="mq-logo" href="#/"><img src="icons/icon.svg?v=${window.METIQ_ASSET_VERSION}" alt="">Metiq</a><span class="mq-lright"><button class="mq-lang" data-act="lang" aria-label="Switch language">${window.METIQ_LANG === 'en' ? 'EN' : 'ID'}<svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M6 9h12l-6 7z"/></svg></button></span></header>
+      <section class="mq-hero">
+        <div class="mq-welcome-art">${MQ.svg('hello', { size: 150 })}</div>
+        <h1>Welcome to Metiq</h1>
+        <p>Create a parent account so your child's progress is saved and reports can be opened anytime.</p>
+        <div class="mq-cta">
+          <a class="mq-btn pulse" href="#/ortu/daftar" data-act="welcome" data-to="#/ortu/daftar">Create a parent account</a> <a class="mq-cta-link" href="#/ortu" data-act="welcome" data-to="#/ortu">Already have an account? Sign in</a>
+        </div>
+        <div class="mq-roles3" aria-label="Other account options">
+          <a class="mq-r3 murid" href="#/kode" data-act="welcome" data-to="#/kode"><span class="em" aria-hidden="true">🎒</span><span class="grow"><b>Student</b><small>Sign in with a learning code</small></span><span class="go" aria-hidden="true">›</span></a> <a class="mq-r3 guru" href="#/guru" data-act="welcome" data-to="#/guru"><span class="em" aria-hidden="true">🎓</span><span class="grow"><b>Teacher</b><small>Sign in or create a teacher account</small></span><span class="go" aria-hidden="true">›</span></a> <a class="mq-r3" href="#/siswa" data-act="welcome" data-to="#/siswa"><span class="em" aria-hidden="true">🔑</span><span class="grow"><b>Have a class code</b><small>Sign in with a code from your teacher</small></span><span class="go" aria-hidden="true">›</span></a>
+        </div>
+        <p class="mq-land-alt"><a class="mq-link" href="#/mulai/siswa" data-act="welcome" data-to="#/mulai/siswa">Coba dulu dengan data contoh</a></p>
+      </section>
+    </div>`;
+  }
   function viewHome() {
     const ses = session.get();
     // Pengguna yang sudah masuk tetap di beranda; avatar dan menu akun tampil di kanan atas.
@@ -4588,7 +4613,7 @@
     window.scrollTo(0, 0);
     document.body.classList.toggle('mq-body', ['', undefined, 'siswa', 'siswa-baru', 'kode', 'mulai', 'belajar', 'asesmen', 'latihan', 'tugas', 'aku', 'ujian', 'permainan', 'main', 'pengaturan', 'hadiah'].includes(a));
     switch (a) {
-      case '': case undefined: return viewHome();
+      case '': case undefined: return appWelcomeNeeded() ? viewAppWelcome() : viewHome();
       case 'kurikulum': if (b !== undefined && anyGrade(+b)) { setGrade(+b); ss.set('strand', ''); history.replaceState(null, '', '#/kurikulum'); } return viewCurriculum();
       case 'siswa': return b ? viewStudentPick(b) : viewStudentEnter();
       case 'siswa-baru': return viewStudentStart();
@@ -4640,6 +4665,12 @@
     if (!el) return;
     const act = el.dataset.act;
     if (['jnext', 'jretry', 'jsay', 'jopt', 'jkey', 'jcheck', 'jitem', 'jbin'].includes(act)) return jAct(act, el);
+    if (act === 'welcome') {
+      try { localStorage.setItem('metiq_welcome_v1', '1'); } catch (e) { /* penyimpanan penuh */ }
+      const to = el.dataset.to || '#/';
+      if (to === location.hash) return route();
+      return go(to);
+    }
     if (act === 'lang') { location.href = location.pathname + '?lang=' + (window.METIQ_LANG === 'en' ? 'id' : 'en') + location.hash; return; }  // ?lang berbeda selalu memuat ulang halaman; index.html menyimpan pilihannya
     if (act === 'jband') { ls.set('metiq_jband', el.dataset.b); return route(); }
     if (act === 'todocx') return exportTaskDocx(el);

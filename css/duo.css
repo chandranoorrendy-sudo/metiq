@@ -312,6 +312,10 @@ details.mq-ud[open] > summary .chev { transform: rotate(180deg); } .mq-unit .che
 .mq-sym.a { left: 0; top: 24px; background: #ff8a65; } .mq-sym.b { right: 0; top: 40px; background: #5fa8ff; animation-delay: -1s; } .mq-sym.c { left: -6px; bottom: 74px; background: #ffc800; color: #5a3d00; animation-delay: -2s; } .mq-sym.d { right: 10px; bottom: 20px; background: #b88cff; animation-delay: -3s; }
 @keyframes mq-drift { 50% { transform: translateY(-10px) rotate(6deg); } }
 .mq-hero h1 { font-size: clamp(1.9rem, 6vw, 2.8rem); line-height: 1.12; margin: 0; font-weight: 900; } .mq-hero h1 span { color: #19b796; }
+.mq-welcome-art { display: flex; justify-content: center; margin: 2px 0 4px; }
+.mq-welcome-art svg { width: min(150px, 42vw); height: auto; }
+.mq-welcome .mq-roles3 { margin: 18px auto 0; max-width: 560px; }
+.mq-welcome .mq-cta { width: min(420px, 100%); }
 .mq-hero p { margin: 0; font-size: 1.08rem; color: #4d625d; font-weight: 700; max-width: 420px; }
 .mq-cta { display: grid; gap: 14px; width: 100%; max-width: 360px; margin-top: 8px; }
 .mq-resume { display: flex; align-items: center; gap: 12px; padding: 10px 14px; border: 2px dashed var(--mq); border-radius: 18px; background: #f4fffc; text-decoration: none; color: var(--mq-ink); font-weight: 900; width: 100%; max-width: 360px; text-align: left; } .mq-resume .av { width: 44px; height: 44px; font-size: 1.8rem; box-shadow: none; background: #fff; }
