@@ -2699,3 +2699,11 @@ input:focus, select:focus { border-color: #278e83; box-shadow: 0 0 0 3px rgba(39
 .acc-chip .av { width: 32px; height: 32px; font-size: 1.2rem; box-shadow: none; }
 .acc-chip b { max-width: 110px; overflow: hidden; font-size: .85rem; text-overflow: ellipsis; white-space: nowrap; }
 @media (max-width: 640px) { .acc-chip b { display: none; } .acc-chip { padding: 3px; } .mq-roles3 { max-width: 100%; } }
+
+/* Menu akun di kanan atas */
+.mq-accwrap { position: relative; }
+.acc-chip { cursor: pointer; }
+.acc-chip .ic { width: 14px; height: 14px; color: var(--mq-dd); }
+.mq-accpop { position: absolute; right: 0; top: calc(100% + 8px); z-index: 70; min-width: 178px; display: grid; gap: 2px; padding: 8px; border: 2px solid #dbeee9; border-radius: 16px; background: #fff; box-shadow: 0 16px 34px rgba(10,70,60,.18); }
+.mq-accpop a, .mq-accpop button { padding: 9px 10px; border: 0; border-radius: 10px; background: none; color: #0b6b59; font: inherit; font-size: .87rem; font-weight: 900; text-align: left; text-decoration: none; cursor: pointer; }
+.mq-accpop a:hover, .mq-accpop button:hover { background: #f1fbf8; }

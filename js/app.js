@@ -238,15 +238,13 @@
   }
   function viewHome() {
     const ses = session.get();
-    // Kembalikan setiap peran yang sudah masuk ke halaman utamanya.
-    if (ses.role === 'guru' && (cloudOn() ? ses.token : S.teacher(ses.id))) return go('#/guru/ringkasan');
-    if (ses.role === 'siswa' && S.student(ses.id)) return go('#/belajar');
+    // Pengguna yang sudah masuk tetap di beranda; avatar dan menu akun tampil di kanan atas.
     const kid = ses.role === 'siswa' && S.student(ses.id);
     // Orang tua tetap di beranda; anak aktif dan daftar anak tampil di kanan atas.
     const pKids = parentKidsOf(ses), pKid = pKids.find((k) => k.id === ses.kid) || pKids[0] || null;
     const tlink = '<a class="mq-tlink" href="#/guru">Saya guru<svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 3 1 9l11 6 9-4.9V17h2V9L12 3zm-6 9.7V16c0 1.7 2.7 3.5 6 3.5s6-1.8 6-3.5v-3.3l-6 3.3-6-3.3z"/></svg></a>';
     app.innerHTML = `<div class="mq-land">
-      <header class="mq-lhead"><a class="mq-logo" href="#/"><img src="icons/icon.svg?v=${window.METIQ_ASSET_VERSION}" alt="">Metiq</a><nav class="mq-lnav" aria-label="Navigasi utama"><a href="#/permainan">Permainan</a><a href="#/profesi">Profesi</a><a href="#/olimpiade">Olimpiade</a></nav><span class="mq-lright">${pKid ? parentChipHTML(pKids, pKid) : tlink}<button class="mq-lang" data-act="lang" aria-label="Ganti bahasa">${window.METIQ_LANG === 'en' ? 'EN' : 'ID'}<svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M6 9h12l-6 7z"/></svg></button></span></header>
+      <header class="mq-lhead"><a class="mq-logo" href="#/"><img src="icons/icon.svg?v=${window.METIQ_ASSET_VERSION}" alt="">Metiq</a><nav class="mq-lnav" aria-label="Navigasi utama"><a href="#/permainan">Permainan</a><a href="#/profesi">Profesi</a><a href="#/olimpiade">Olimpiade</a></nav><span class="mq-lright">${pKid ? parentChipHTML(pKids, pKid) : (ses.role ? accountChip() : tlink)}<button class="mq-lang" data-act="lang" aria-label="Ganti bahasa">${window.METIQ_LANG === 'en' ? 'EN' : 'ID'}<svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M6 9h12l-6 7z"/></svg></button></span></header>
       <section class="mq-hero">
         <div class="mq-stage" aria-label="Meti dan teman-temannya"><span class="mq-sym a">+</span><span class="mq-sym b">×</span><span class="mq-sym c">=</span><span class="mq-sym d">7</span>
           <div class="st st-meti">${MQ.svg('hello', { size: 190 })}</div>
@@ -3822,17 +3820,28 @@ Ketik nama untuk konfirmasi: ${x.name}`);
   }
   const bellHTML = () => { const seen = getSeen(), n = notifItems().filter((i) => i.at > seen).length; return `<a class="bell" href="#/notifikasi" aria-label="Notifikasi${n ? `, ${n} baru` : ''}">🔔${n ? `<b>${n > 9 ? '9+' : n}</b>` : ''}</a>`; };
   // Avatar akun yang sedang masuk, tampil di kanan atas halaman guru/orang tua.
+  // Avatar akun yang sedang masuk + menu singkat. Muncul di beranda dan halaman guru/orang tua.
   const accountChip = () => {
     const ses = session.get();
+    if (!ses.role) return '';
+    let av = '👪', name = 'Akun', home = '#/', homeLabel = 'Beranda', del = '';
     if (ses.role === 'guru') {
       const t = S.teacher(ses.id) || {};
-      return `<a class="acc-chip" href="#/guru/ringkasan" aria-label="Dasbor guru"><span class="av sm">${avHTML(t.avatar || 'svg:ustadzah')}</span><b>${esc(String(t.name || 'Guru').split(' ')[0])}</b></a>`;
-    }
-    if (ses.role === 'ortu') {
+      av = avHTML(t.avatar || 'svg:ustadzah'); name = t.name || 'Guru';
+      home = '#/guru/ringkasan'; homeLabel = 'Dasbor guru'; del = '<a href="#/hapus-akun">Hapus akun</a>';
+    } else if (ses.role === 'ortu') {
       const kids = parentKidsOf(ses), k = kids.find((x) => x.id === ses.kid) || kids[0];
-      return `<a class="acc-chip" href="#/ortu/anak" aria-label="Akun orang tua"><span class="av sm">${k ? avHTML(k.avatar) : '👪'}</span><b>${esc(k ? k.name : 'Orang tua')}</b></a>`;
+      av = k ? avHTML(k.avatar) : '👪'; name = k ? k.name : 'Orang tua';
+      home = '#/ortu/anak'; homeLabel = 'Anak saya'; del = '<a href="#/hapus-akun">Hapus akun</a>';
+    } else if (ses.role === 'siswa') {
+      const k = S.student(ses.id);
+      av = avHTML((k && k.avatar) || 'svg:anak'); name = (k && k.name) || 'Murid';
+      home = '#/belajar'; homeLabel = 'Lanjut belajar';
     }
-    return '';
+    return `<div class="mq-accwrap">
+      <button class="acc-chip" data-act="accmenu" aria-haspopup="true" aria-expanded="false" aria-label="Menu akun"><span class="av sm">${av}</span><b>${esc(String(name).split(' ')[0])}</b><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M6 9h12l-6 7z"/></svg></button>
+      <div class="mq-accpop" id="accpop" hidden><a href="${home}">${homeLabel}</a>${del}<button class="link" data-act="logout">Keluar</button></div>
+    </div>`;
   };
   const topRight = () => `<span class="topr">${accountChip()}<a class="help" href="#/panduan" aria-label="Panduan">❓</a>${bellHTML()}<button class="link" data-act="logout">Keluar</button></span>`;
 
@@ -4562,7 +4571,7 @@ Ketik nama untuk konfirmasi: ${x.name}`);
     const seq = ++routeSeq;
     S.setMode(cloudOn());
     if (session.get().demo) tlog('view', { p: a === 'guru' ? 'guru/' + (b || '') : a || 'beranda', ...(a === 'latihan' || a === 'main' || a === 'pelajaran' ? { s: b } : {}) });
-    const needsData = a === 'kelas' || a === 'sesi' || a === 'belajar' || a === 'asesmen' || a === 'permainan' || a === 'main' || a === 'hadiah' || a === 'laporanku' || a === 'latihan' || (a === 'ortu' && (b === 'laporan' || b === 'anak')) || (a === 'guru' && b && b !== 'masuk' && b !== 'daftar') || a === 'avatar' || a === 'notifikasi' || a === 'tugas' || a === 'aku' || a === 'ujian' || a === 'profesi' || a === 'misi' || (a === 'harga' && session.get().role === 'ortu' && session.get().ptoken) || (!a && session.get().role === 'ortu' && !session.get().demo && !!(session.get().ptoken || session.get().pcode));
+    const needsData = a === 'kelas' || a === 'sesi' || a === 'belajar' || a === 'asesmen' || a === 'permainan' || a === 'main' || a === 'hadiah' || a === 'laporanku' || a === 'latihan' || (a === 'ortu' && (b === 'laporan' || b === 'anak')) || (a === 'guru' && b && b !== 'masuk' && b !== 'daftar') || a === 'avatar' || a === 'notifikasi' || a === 'tugas' || a === 'aku' || a === 'ujian' || a === 'profesi' || a === 'misi' || (a === 'harga' && session.get().role === 'ortu' && session.get().ptoken) || (!a && cloudOn() && ['guru', 'ortu', 'siswa'].includes(session.get().role));
     if (needsData && !(await ensure())) return;
     if (seq !== routeSeq) return;
     // Anak tanpa kelas: Ayah/Bunda masuk dengan Gmail sekali di HP ini sebelum lanjut belajar
@@ -4618,6 +4627,8 @@ Ketik nama untuk konfirmasi: ${x.name}`);
   document.addEventListener('click', (e) => {
     const kp = document.getElementById('kidpop');
     if (kp && !kp.hidden && !e.target.closest('.mq-kidwrap')) kp.hidden = true;
+    const ap = document.getElementById('accpop');
+    if (ap && !ap.hidden && !e.target.closest('.mq-accwrap')) ap.hidden = true;
     const el = e.target.closest('[data-act]');
     const row = e.target.closest('[data-href]');
     if (!el && row && !e.target.closest('a')) return go(row.dataset.href);
@@ -4807,7 +4818,10 @@ Ketik nama untuk konfirmasi: ${x.name}`);
     else if (act === 'tdays') { ss.set('tdays', +el.dataset.d); return route(); }
     else if (act === 'famset') famSet();
     else if (act === 'famdel') famDel(el.dataset.id);
-    else if (act === 'kidmenu') {
+    else if (act === 'accmenu') {
+      const pop = document.getElementById('accpop');
+      if (pop) { pop.hidden = !pop.hidden; el.setAttribute('aria-expanded', String(!pop.hidden)); }
+    } else if (act === 'kidmenu') {
       const pop = document.getElementById('kidpop');
       if (pop) { pop.hidden = !pop.hidden; el.setAttribute('aria-expanded', String(!pop.hidden)); }
     } else if (act === 'pkid') {
