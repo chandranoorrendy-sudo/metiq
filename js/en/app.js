@@ -250,17 +250,13 @@
           <div class="st st-nahla"><div class="fly">${MQ.svg('cheer', { size: 86, who: 'nahla', enter: false })}</div></div>
           <div class="st st-lumo"><div class="jump">${MQ.svg('happy', { size: 92, who: 'lumo', enter: false })}</div><svg class="wave" viewBox="0 0 240 30" preserveAspectRatio="none" aria-hidden="true"><path d="M0 15 Q15 3 30 15 T60 15 T90 15 T120 15 T150 15 T180 15 T210 15 T240 15 V30 H0Z"/></svg></div></div>
         <h1>Learning math is <span>fun!</span></h1>
-        <p>Short practice, level up, and collect rewards with Meti.</p>
-        ${kid ? `<a class="mq-resume" href="#/belajar"><span class="av">${avHTML(kid.avatar)}</span><span class="grow">${esc(kid.name)}<small style="display:block;font-weight:700;color:#6a7f7a">Continue learning</small></span>›</a>` : ''}
-        <div class="mq-cta">${kid
-    ? '<a class="mq-btn pulse" href="#/belajar"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M7 4.5v15a1 1 0 0 0 1.5.86l12.4-7.5a1 1 0 0 0 0-1.72L8.5 3.64A1 1 0 0 0 7 4.5z"/></svg>Keep learning</a><a class="mq-cta-link" href="#/kode"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round" d="M3 7.5A1.5 1.5 0 0 1 4.5 6h15A1.5 1.5 0 0 1 21 7.5V10a2 2 0 0 0 0 4v2.5a1.5 1.5 0 0 1-1.5 1.5h-15A1.5 1.5 0 0 1 3 16.5V14a2 2 0 0 0 0-4z"/><path fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" d="M9.5 12.5l2 2 3.5-4"/></svg>Learning code</a>'
-    : '<a class="mq-btn pulse" href="#/siswa-baru"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M7 4.5v15a1 1 0 0 0 1.5.86l12.4-7.5a1 1 0 0 0 0-1.72L8.5 3.64A1 1 0 0 0 7 4.5z"/></svg>Start learning</a><a class="mq-cta-link" href="#/kode"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round" d="M3 7.5A1.5 1.5 0 0 1 4.5 6h15A1.5 1.5 0 0 1 21 7.5V10a2 2 0 0 0 0 4v2.5a1.5 1.5 0 0 1-1.5 1.5h-15A1.5 1.5 0 0 1 3 16.5V14a2 2 0 0 0 0-4z"/><path fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" d="M9.5 12.5l2 2 3.5-4"/></svg>I already have a code</a>'}</div>
-        ${kid ? '' : '<p class="mq-land-alt"><a class="mq-link" href="#/mulai/siswa">Try it first with sample data</a></p><p class="mq-land-alt gshow" hidden><button class="mq-link" data-act="gkids">🔑 Continue learning with a parent\'s Gmail<span class="chev" aria-hidden="true">›</span></button></p>'}
-        <div class="mq-role-label">Choose how to start</div>
-        <div class="mq-role-links" aria-label="Masuk sebagai orang tua atau guru">
-          <a class="mq-role-card mq-role-parent" href="#/ortu"><span aria-hidden="true">👪</span><span class="grow"><b>Orang tua</b><small>Lihat laporan anak dengan kode dari guru</small></span><span aria-hidden="true">›</span></a>
-          <a class="mq-role-card mq-role-teacher" href="#/guru"><span aria-hidden="true">🎓</span><span class="grow"><b>Guru</b><small>Masuk atau buat akun guru gratis</small></span><span aria-hidden="true">›</span></a>
+        <p>TK–SMA practice with reports for teachers and parents.</p>
+        ${kid ? `<a class="mq-resume" href="#/belajar"><span class="av">${avHTML(kid.avatar)}</span><span class="grow">${esc(kid.name)}<small style="display:block;font-weight:700;color:#6a7f7a">Continue learning</small></span>›</a>
+        <div class="mq-cta"><a class="mq-btn pulse" href="#/belajar"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M7 4.5v15a1 1 0 0 0 1.5.86l12.4-7.5a1 1 0 0 0 0-1.72L8.5 3.64A1 1 0 0 0 7 4.5z"/></svg>Lanjut belajar</a><a class="mq-cta-link" href="#/kode"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round" d="M3 7.5A1.5 1.5 0 0 1 4.5 6h15A1.5 1.5 0 0 1 21 7.5V10a2 2 0 0 0 0 4v2.5a1.5 1.5 0 0 1-1.5 1.5h-15A1.5 1.5 0 0 1 3 16.5V14a2 2 0 0 0 0-4z"/><path fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" d="M9.5 12.5l2 2 3.5-4"/></svg>Learning code</a></div>`
+    : `<div class="mq-roles3" aria-label="Pilih cara masuk">
+          <a class="mq-r3 murid" href="#/siswa-baru"><span class="em" aria-hidden="true">🎒</span><span class="grow"><b>Student</b><small>Start learning or enter a class code</small></span><span class="go" aria-hidden="true">›</span></a> <a class="mq-r3 ortu" href="#/ortu"><span class="em" aria-hidden="true">👪</span><span class="grow"><b>Parent</b><small>See your child's report</small></span><span class="go" aria-hidden="true">›</span></a> <a class="mq-r3 guru" href="#/guru"><span class="em" aria-hidden="true">🎓</span><span class="grow"><b>Teacher</b><small>Sign in or create a teacher account</small></span><span class="go" aria-hidden="true">›</span></a>
         </div>
+        <p class="mq-land-alt"><a class="mq-link" href="#/mulai/siswa">Try it with sample data</a></p>`}
       </section>
       ${installGuideHTML()}
       <section class="mq-feat">
@@ -3805,7 +3801,20 @@
     return [];
   }
   const bellHTML = () => { const seen = getSeen(), n = notifItems().filter((i) => i.at > seen).length; return `<a class="bell" href="#/notifikasi" aria-label="Notifications${n ? `, ${n} new` : ''}">🔔${n ? `<b>${n > 9 ? '9+' : n}</b>` : ''}</a>`; };
-  const topRight = () => `<span class="topr"><a class="help" href="#/panduan" aria-label="Guide">❓</a>${bellHTML()}<button class="link" data-act="logout">Log out</button></span>`;
+  // Avatar akun yang sedang masuk, tampil di kanan atas halaman guru/orang tua.
+  const accountChip = () => {
+    const ses = session.get();
+    if (ses.role === 'guru') {
+      const t = S.teacher(ses.id) || {};
+      return `<a class="acc-chip" href="#/guru/ringkasan" aria-label="Dasbor guru"><span class="av sm">${avHTML(t.avatar || 'svg:ustadzah')}</span><b>${esc(String(t.name || 'Teacher').split(' ')[0])}</b></a>`;
+    }
+    if (ses.role === 'ortu') {
+      const kids = parentKidsOf(ses), k = kids.find((x) => x.id === ses.kid) || kids[0];
+      return `<a class="acc-chip" href="#/ortu/anak" aria-label="Parent accounts"><span class="av sm">${k ? avHTML(k.avatar) : '👪'}</span><b>${esc(k ? k.name : 'Parent')}</b></a>`;
+    }
+    return '';
+  };
+  const topRight = () => `<span class="topr">${accountChip()}<a class="help" href="#/panduan" aria-label="Guide">❓</a>${bellHTML()}<button class="link" data-act="logout">Log out</button></span>`;
 
   function viewNotifications() {
     const x = session.get();
