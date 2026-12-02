@@ -220,6 +220,17 @@
     return list.filter(Boolean);
   }
   // Profil anak aktif di kanan atas beranda, dengan menu "Ganti anak" untuk semua anak di akun yang sama.
+  // Masuk sebagai anak dari akun orang tua: pakai kode kelas bila ada, atau kode belajar untuk anak tanpa kelas.
+  function enterAsKid(k) {
+    const ses = session.get(), c = k && S.cls(k.classId);
+    const code = c ? c.code : (k && k.code);
+    if (!k || !code) return false;
+    const back = ses.ptoken ? { role: 'ortu', ptoken: ses.ptoken, pid: ses.pid }
+      : ses.demo ? { role: 'ortu', id: ses.id, kids: ses.kids, demo: true }
+        : { role: 'ortu', pcode: ses.pcode, kids: ses.kids };
+    session.set({ role: 'siswa', id: k.id, code, demo: ses.demo || undefined, back });
+    return true;
+  }
   function parentChipHTML(kids, active) {
     const p = S.db.parent || {};
     const item = (k) => `<button class="mq-kiditem ${k.id === active.id ? 'on' : ''}" data-act="pkid" data-id="${esc(k.id)}"><span class="av mq-kidav sm">${avHTML(k.avatar)}</span><span class="grow"><b>${esc(k.name)}</b><small>${esc((S.cls(k.classId) || {}).name || '')}</small></span>${k.id === active.id ? '<span class="tick" aria-hidden="true">✓</span>' : ''}</button>`;
@@ -255,7 +266,7 @@
         <p>Latihan TK–SMA dengan laporan untuk guru dan orang tua.</p>
         ${kid ? `<a class="mq-resume" href="#/belajar"><span class="av">${avHTML(kid.avatar)}</span><span class="grow">${esc(kid.name)}<small style="display:block;font-weight:700;color:#6a7f7a">Lanjutkan belajarmu</small></span>›</a>
         <div class="mq-cta"><a class="mq-btn pulse" href="#/belajar"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M7 4.5v15a1 1 0 0 0 1.5.86l12.4-7.5a1 1 0 0 0 0-1.72L8.5 3.64A1 1 0 0 0 7 4.5z"/></svg>Lanjut belajar</a><a class="mq-cta-link" href="#/kode"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round" d="M3 7.5A1.5 1.5 0 0 1 4.5 6h15A1.5 1.5 0 0 1 21 7.5V10a2 2 0 0 0 0 4v2.5a1.5 1.5 0 0 1-1.5 1.5h-15A1.5 1.5 0 0 1 3 16.5V14a2 2 0 0 0 0-4z"/><path fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" d="M9.5 12.5l2 2 3.5-4"/></svg>Kode belajar</a></div>`
-    : pKid && pKid.classId ? `<a class="mq-resume" href="#/belajar" data-act="askid" data-id="${pKid.id}"><span class="av">${avHTML(pKid.avatar)}</span><span class="grow">${esc(pKid.name)}<small style="display:block;font-weight:700;color:#6a7f7a">Lanjutkan belajarmu</small></span>›</a>
+    : pKid ? `<a class="mq-resume" href="#/belajar" data-act="askid" data-id="${pKid.id}"><span class="av">${avHTML(pKid.avatar)}</span><span class="grow">${esc(pKid.name)}<small style="display:block;font-weight:700;color:#6a7f7a">Lanjutkan belajarmu</small></span>›</a>
         <div class="mq-cta"><a class="mq-btn pulse" href="#/belajar" data-act="askid" data-id="${pKid.id}"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M7 4.5v15a1 1 0 0 0 1.5.86l12.4-7.5a1 1 0 0 0 0-1.72L8.5 3.64A1 1 0 0 0 7 4.5z"/></svg>Lanjut belajar</a><button class="mq-cta-link" data-act="kidmenu">Ganti murid</button></div>
         <p class="mq-land-alt"><a class="mq-link" href="#/mulai/siswa">Coba dulu dengan data contoh</a></p>`
     : `<div class="mq-roles3" aria-label="Pilih cara masuk">
@@ -403,6 +414,9 @@
 
   // Mulai belajar tanpa kelas: cukup nama, lalu anak mendapat kode belajar pribadi.
   function viewStudentStart() {
+    // Orang tua yang sudah memilih anak langsung masuk ke dasbor anak itu, tidak perlu mengetik nama lagi.
+    const ses = session.get();
+    if (ses.role === 'ortu' && ses.kid && enterAsKid(S.student(ses.kid))) return go('#/belajar');
     app.innerHTML = `<form data-form="newkid">${mqBack('#/')}
       <main class="mq-screen"><div class="mq-ob-body">
         <div class="mq-big-say"><div class="mq-bubble"><p>Hai! Siapa <b class="hl">namamu</b>?</p></div>${MQ.svg('hello', { size: 170 })}</div>
@@ -3843,6 +3857,7 @@ Ketik nama untuk konfirmasi: ${x.name}`);
       const k = S.student(ses.id);
       av = avHTML((k && k.avatar) || 'svg:anak'); name = (k && k.name) || 'Murid';
       home = '#/belajar'; homeLabel = 'Lanjut belajar';
+      if (ses.back) extra = '<button class="link" data-act="backparent">Kembali ke akun orang tua</button>';
     }
     return `<div class="mq-accwrap">
       <button class="acc-chip" data-act="accmenu" aria-haspopup="true" aria-expanded="false" aria-label="Menu akun"><span class="av sm">${av}</span><b>${esc(String(name))}</b><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M6 9h12l-6 7z"/></svg></button>
@@ -4842,9 +4857,7 @@ Ketik nama untuk konfirmasi: ${x.name}`);
       const pop = document.getElementById('kidpop'); if (pop) pop.hidden = true;
       viewHome();
     } else if (act === 'askid') {
-      const ses = session.get(), k = S.student(el.dataset.id), c = k && S.cls(k.classId);
-      if (!k || !c) return;
-      session.set({ role: 'siswa', id: k.id, code: c.code, demo: ses.demo || undefined, back: ses.demo ? { role: 'ortu', id: ses.id, kids: ses.kids, demo: true } : { role: 'ortu', ptoken: ses.ptoken, pid: ses.pid } });
+      if (!enterAsKid(S.student(el.dataset.id))) return toast('Kode belajar anak tidak ditemukan. Minta guru mengirim ulang.');
       go('#/belajar');
     } else if (act === 'backparent') {
       const ses = session.get(); if (ses.back) session.set(ses.back); go('#/ortu/anak');
