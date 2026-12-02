@@ -5206,6 +5206,12 @@ Ketik nama untuk konfirmasi: ${x.name}`);
   fracWatch.observe(document.body, { childList: true, subtree: true });
   fracScan();
 
+  // Buka Metiq selalu dari beranda/dasbor saat aplikasi baru dibuka, bukan dari
+  // halaman kode kelas. Berguna untuk instalasi pertama dan tautan lama.
+  if (/^#\/(siswa-baru|siswa|kode)\/?$/.test(location.hash)) {
+    const boot = session.get(), to = boot.role === 'siswa' ? '#/belajar' : '#/';
+    try { history.replaceState(null, '', location.pathname + location.search + to); } catch (e) { /* biarkan hash apa adanya */ }
+  }
   window.addEventListener('hashchange', route);
   route();
 })();
