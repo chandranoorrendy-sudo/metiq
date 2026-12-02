@@ -105,7 +105,9 @@
     const voice = idVoice(); if (!voice) return;
     const t = strip(text).replace(/−/g, ' minus ').replace(/\+/g, ' plus ').replace(/=/g, ' equals ').replace(/×/g, ' times ');
     speechSynthesis.cancel();
-    const u = new SpeechSynthesisUtterance(t); u.lang = 'en-US'; u.rate = 0.9; u.pitch = 1.1;
+    // Browser TTS biasanya memakai suara dewasa. Pitch dan tempo yang lebih tinggi
+    // memberi karakter lebih muda untuk bacaan soal (suara tetap bergantung perangkat).
+    const u = new SpeechSynthesisUtterance(t); u.lang = 'en-US'; u.rate = 1.02; u.pitch = 1.48;
     u.voice = voice; u.lang = voice.lang;
     speechSynthesis.speak(u);
   }  // Audio rekaman (cerita TK): diputar berurutan dan tidak bergantung pada suara bawaan perangkat
@@ -114,7 +116,7 @@
   function playClips(list, delay) {
     stopClips(); if ('speechSynthesis' in window) speechSynthesis.cancel();
     clipQ = (list || []).filter(Boolean);
-    const next = () => { const src = clipQ.shift(); if (!src) { clipEl = null; return; } const a = new Audio(src); clipEl = a; a.onended = next; a.onerror = next; const p = a.play(); if (p && p.catch) p.catch(() => { if (clipEl === a) clipEl = null; }); };
+    const next = () => { const src = clipQ.shift(); if (!src) { clipEl = null; return; } const a = new Audio(src); a.playbackRate = 1.12; if ('preservesPitch' in a) a.preservesPitch = false; else if ('webkitPreservesPitch' in a) a.webkitPreservesPitch = false; a.onended = next; a.onerror = next; const p = a.play(); if (p && p.catch) p.catch(() => { if (clipEl === a) clipEl = null; }); };
     if (delay) clipT = setTimeout(next, delay); else next();
   }
 
@@ -122,7 +124,7 @@
   // Tombol emas di strip mode coba: siswa langsung mulai sungguhan (tanpa persetujuan), guru mengajukan akun guru
   const realBtn = () => { const r = session.get().role; return r === 'siswa' ? '<button class="mq-real" data-act="realstart" aria-label="Start learning for real"><span class="sp">✨</span>Start for real</button>' : r === 'guru' ? '<button class="mq-real" data-act="realsignup" data-k="guru" aria-label="Free teacher sign-up"><span class="sp">✨</span>Free teacher sign-up</button>' : ''; };
   const shell = (inner, opts = {}) => `
-    <header class="top"><a href="#/" class="logo"><img class="logo-i" src="icons/icon.svg?v=${window.METIQ_ASSET_VERSION}" alt="">Metiq<span class="alpha">Beta</span></a>${opts.right || ''}</header>
+    <header class="top"><a href="#/" class="logo"><img class="logo-i" src="icons/icon.svg?v=${window.METIQ_ASSET_VERSION}" alt="">Metiq</a>${opts.right || ''}</header>
     <main class="wrap ${opts.cls || ''}">${session.get().demo ? `<div class="demobar">🧪 <span class="grow"><b>Demo mode</b>${tryInfo() && tryInfo().name ? ` · ${esc(tryInfo().name)}` : ''} · sample data on this device</span>${realBtn()}<button class="link" data-act="logout">Log out</button></div>` : ''}${inner}</main>`;
 
   /* ---------- Analitik (dipakai guru dan orang tua) ---------- */
@@ -240,7 +242,7 @@
     const pKids = parentKidsOf(ses), pKid = pKids.find((k) => k.id === ses.kid) || pKids[0] || null;
     const tlink = '<a class="mq-tlink" href="#/guru">I\'m a teacher<svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 3 1 9l11 6 9-4.9V17h2V9L12 3zm-6 9.7V16c0 1.7 2.7 3.5 6 3.5s6-1.8 6-3.5v-3.3l-6 3.3-6-3.3z"/></svg></a>';
     app.innerHTML = `<div class="mq-land">
-      <header class="mq-lhead"><a class="mq-logo" href="#/"><img src="icons/icon.svg?v=${window.METIQ_ASSET_VERSION}" alt="">Metiq<span class="alpha">Beta</span></a><nav class="mq-lnav" aria-label="Navigasi utama"><a href="#/permainan">Games</a><a href="#/profesi">Careers</a><a href="#/olimpiade">Olympiad</a></nav><span class="mq-lright">${pKid ? parentChipHTML(pKids, pKid) : tlink}<button class="mq-lang" data-act="lang" aria-label="Switch language">${window.METIQ_LANG === 'en' ? 'EN' : 'ID'}<svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M6 9h12l-6 7z"/></svg></button></span></header>
+      <header class="mq-lhead"><a class="mq-logo" href="#/"><img src="icons/icon.svg?v=${window.METIQ_ASSET_VERSION}" alt="">Metiq</a><nav class="mq-lnav" aria-label="Navigasi utama"><a href="#/permainan">Permainan</a><a href="#/profesi">Profesi</a><a href="#/olimpiade">Olimpiade</a></nav><span class="mq-lright">${pKid ? parentChipHTML(pKids, pKid) : tlink}<button class="mq-lang" data-act="lang" aria-label="Switch language">${window.METIQ_LANG === 'en' ? 'EN' : 'ID'}<svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M6 9h12l-6 7z"/></svg></button></span></header>
       <section class="mq-hero">
         <div class="mq-stage" aria-label="Meti and friends"><span class="mq-sym a">+</span><span class="mq-sym b">×</span><span class="mq-sym c">=</span><span class="mq-sym d">7</span>
           <div class="st st-meti">${MQ.svg('hello', { size: 190 })}</div>
@@ -256,21 +258,22 @@
         ${kid ? '' : '<p class="mq-land-alt"><a class="mq-link" href="#/mulai/siswa">Try it first with sample data</a></p><p class="mq-land-alt gshow" hidden><button class="mq-link" data-act="gkids">🔑 Continue learning with a parent\'s Gmail<span class="chev" aria-hidden="true">›</span></button></p>'}
         <div class="mq-role-label">Choose how to start</div>
         <div class="mq-role-links" aria-label="Masuk sebagai orang tua atau guru">
-          <a class="mq-role-card mq-role-parent" href="#/ortu"><span aria-hidden="true">👪</span><span class="grow"><b>Parent</b><small>See your child's report with a code from the teacher</small></span><span aria-hidden="true">›</span></a> <a class="mq-role-card mq-role-teacher" href="#/guru"><span aria-hidden="true">🎓</span><span class="grow"><b>Teacher</b><small>Sign in or create a free teacher account</small></span><span aria-hidden="true">›</span></a>
+          <a class="mq-role-card mq-role-parent" href="#/ortu"><span aria-hidden="true">👪</span><span class="grow"><b>Orang tua</b><small>Lihat laporan anak dengan kode dari guru</small></span><span aria-hidden="true">›</span></a>
+          <a class="mq-role-card mq-role-teacher" href="#/guru"><span aria-hidden="true">🎓</span><span class="grow"><b>Guru</b><small>Masuk atau buat akun guru gratis</small></span><span aria-hidden="true">›</span></a>
         </div>
       </section>
       ${installGuideHTML()}
       <section class="mq-feat">
-        <div style="--bg:#e6fffa"><span class="em">${IC.target}</span>Questions that match your level</div>
-        <div style="--bg:#fff3c4"><span class="em">${IC.film}</span>Animated lessons</div>
-        <div style="--bg:#ffe3ec"><span class="em">${IC.gift}</span>Collect rewards</div>
+        <div style="--bg:#e6fffa"><span class="em">${IC.target}</span>Soal pas dengan levelmu</div>
+        <div style="--bg:#fff3c4"><span class="em">${IC.film}</span>Pelajaran beranimasi</div>
+        <div style="--bg:#ffe3ec"><span class="em">${IC.gift}</span>Kumpulkan hadiah</div>
       </section>
       <section class="mq-lgr"><h2>Math from Pre-K to high school</h2>${landGradesHTML()}</section>
       <section class="mq-stats" id="landstats" hidden></section>
       ${landTeachHTML()}
       <section class="mq-testi"><h2>What people say</h2>${marquee(TESTI.map(([who, role, text]) => `<figure><blockquote>${esc(text)}</blockquote><figcaption><b>${esc(who)}</b>${esc(role)}</figcaption></figure>`).join(''))}</section>
       ${landFaqHTML()}
-      <footer class="mq-lfoot"><nav aria-label="Tautan bantuan dan kebijakan"><a href="#/panduan/siswa">Help</a><a href="#/ajukan/status">Check status</a><a href="#/harga">Pricing</a><a href="privasi.html">Privacy</a></nav><small>© 2026 Metiq · Math made fun</small></footer>
+      <footer class="mq-lfoot"><nav aria-label="Tautan bantuan dan kebijakan"><a href="#/panduan/siswa">Bantuan</a><a href="#/ajukan/status">Cek status</a><a href="#/harga">Harga</a><a href="privasi.html">Privasi</a></nav><small>© 2026 Metiq · Math made fun</small></footer>
     </div>`;
     loadLandingStats(); gReveal();
   }
@@ -516,15 +519,15 @@
     app.innerHTML = mqPage(`
       <div class="mq-bar">
         <div class="mq-bar-class"><button class="mq-chip grade" data-act="gsheet" aria-label="Choose a grade">${gname(g)} <small>▾</small></button></div>
-        <div class="mq-bar-progress" aria-label="Adventure progress">
-          <button class="mq-metric streak" data-act="tip" data-t="🧭 You've learned ${streakOf(st.id)} days in a row" aria-label="Learning streak: ${streakOf(st.id)} days"><span class="mq-metric-icon" aria-hidden="true">🧭</span><span class="mq-metric-copy"><small>Adventure days</small><b>${streakOf(st.id)} <i>days</i></b></span></button>
-          <button class="mq-metric stars" data-act="tip" data-t="🏅 Stars from practice, chapter tests, and games" aria-label="Star collection: ${S.starsOf(st.id)}"><span class="mq-metric-icon" aria-hidden="true">🏅</span><span class="mq-metric-copy"><small>Star collection</small><b>${S.starsOf(st.id)} <i>collected</i></b></span></button>
-          <button class="mq-ring ${mins >= goal ? 'done' : ''}" style="--p:${Math.min(100, (mins / goal) * 100)}" data-act="tip" data-t="🎯 Today's goal: ${Math.min(goal, Math.floor(mins))} of ${goal} minutes" aria-label="Daily goal"><span>🎯</span></button>
+        <div class="mq-bar-progress" aria-label="Kemajuan petualangan">
+          <button class="mq-metric streak" data-act="tip" data-t="🧭 Kamu sudah belajar ${streakOf(st.id)} hari berturut-turut" aria-label="Rangkaian belajar: ${streakOf(st.id)} hari"><span class="mq-metric-icon" aria-hidden="true">🧭</span><span class="mq-metric-copy"><small>Hari jelajah</small><b>${streakOf(st.id)} <i>hari</i></b></span></button>
+          <button class="mq-metric stars" data-act="tip" data-t="🏅 Bintang dari latihan, ujian bab, dan permainan" aria-label="Koleksi bintang: ${S.starsOf(st.id)}"><span class="mq-metric-icon" aria-hidden="true">🏅</span><span class="mq-metric-copy"><small>Koleksi bintang</small><b>${S.starsOf(st.id)} <i>terkumpul</i></b></span></button>
+          <button class="mq-ring ${mins >= goal ? 'done' : ''}" style="--p:${Math.min(100, (mins / goal) * 100)}" data-act="tip" data-t="🎯 Target hari ini: ${Math.min(goal, Math.floor(mins))} dari ${goal} menit" aria-label="Daily goal"><span>🎯</span></button>
         </div>
         <div class="mq-account-tools">
-          <a class="mq-profile-link" href="#/aku" aria-label="Account profile: ${esc(st.name)}"><span class="av">${avHTML(st.avatar)}</span><span class="mq-profile-name">${esc(st.name)}</span></a>
+          <a class="mq-profile-link" href="#/aku" aria-label="Profil akun ${esc(st.name)}"><span class="av">${avHTML(st.avatar)}</span><span class="mq-profile-name">${esc(st.name)}</span></a>
           <button class="mq-tool-btn mq-music-btn" data-act="musictoggle" aria-pressed="${window.MUSIC.enabled()}"><span class="em" aria-hidden="true">${window.MUSIC.enabled() ? '🎵' : '🔇'}</span><span class="t mq-visually-hidden">${window.MUSIC.label(window.MUSIC.enabled())}</span></button>
-          <button class="mq-tool-btn mq-lang-btn" data-act="lang" aria-label="Change language">EN</button>
+          <button class="mq-tool-btn mq-lang-btn" data-act="lang" aria-label="Switch language">${window.METIQ_LANG === 'en' ? 'EN' : 'ID'}</button>
         </div>
       </div>
       <section class="isle-hi"><div class="who">${MQ.svg('hello', { size: 76, who: buddy || undefined })}</div>
@@ -836,8 +839,8 @@
       app.innerHTML = mqPage(`${top('Preferences', '#/pengaturan')}
         <section class="mq-card"><h3>🎯 Daily learning goal</h3><div class="mq-goalchips">${[[5, 'Relaxed'], [10, 'Regular'], [15, 'Serious'], [20, 'Amazing']].map(([m, l]) => `<button class="${m === goal ? 'on' : ''}" data-act="goal" data-m="${m}">${m} min<small>${l}</small></button>`).join('')}</div></section>
         <div class="mq-list"><button data-act="soundtoggle"><span class="em">${window.SFX.enabled() ? '🔔' : '🔕'}</span><span class="t">${window.SFX.enabled() ? 'Sound effects on' : 'Sound effects off'}</span></button>
-          <button data-act="musictoggle"><span class="em">${window.MUSIC.enabled() ? '🎵' : '🔇'}</span><span class="t">${window.MUSIC.label(window.MUSIC.enabled())}</span></button>
-          <a href="#/avatar/saya"><span class="em">🖼️</span>Change profile picture<span class="go">›</span></a></div>`, 'aku');
+          <button data-act="musictoggle" aria-pressed="${window.MUSIC.enabled()}"><span class="em">${window.MUSIC.enabled() ? '🎵' : '🔇'}</span><span class="t">${window.MUSIC.label(window.MUSIC.enabled())}</span></button>
+          <a href="#/avatar/saya"><span class="em">🖼️</span>Ganti gambar profil<span class="go">›</span></a></div>`, 'aku');
       return;
     }
     if (sub === 'sekolah') {
@@ -1239,6 +1242,7 @@
     root.querySelectorAll('.mq-dropslot').forEach((b) => { b.addEventListener('dragover', (e) => e.preventDefault()); b.addEventListener('drop', (e) => { e.preventDefault(); const id = +e.dataTransfer.getData('text/plain'), i = +b.dataset.i; P.tileSlots = P.tileSlots.map((x) => x === id ? null : x); P.tileSlots[i] = id; renderDigitInput(); refreshCheck(); }); });
   }
   function nextQ() {
+    if ('speechSynthesis' in window) speechSynthesis.cancel();
     if (P.test) { if (P.count >= TEST_N) return renderChest(); P.sk = SKILLS[P.test.queue[P.count]]; }
     else if (!P.diag && P.count >= ROUND) return renderRound();
     let q, guard = 0;
@@ -1262,9 +1266,10 @@
       : P.mode === 'digits' ? '<div id="mqdigits" class="mq-digits"></div>'
       : P.mode === 'draw' ? '<div id="mqdraw" class="mq-draw"></div>'
       : `<div class="mq-ans">${q.unit ? `<span class="u">${q.unit}</span>` : ''}<input class="mq-disp mq-entry" id="indisp" type="text" inputmode="${practiceInteger(q.answer) === null ? 'text' : 'numeric'}" autocomplete="off" spellcheck="false" aria-label="Ketik jawaban" value="${P.input}"></div>`;
+    const buddy = unitBuddy(UNITS.find((u) => u.id === P.sk.unit)) || 'meti';
     box.innerHTML = `<h2 class="mq-title">${P.mode === 'choice' ? 'Choose the answer' : P.mode === 'slide' || P.mode === 'slideChoice' ? 'Geser untuk menjawab' : P.mode === 'digits' ? 'Susun angka' : P.mode === 'draw' ? 'Gambar jawaban' : P.mode === 'hold' ? 'Tekan dan tahan' : P.mode === 'dragChoice' ? 'Seret jawaban' : 'Ketik jawaban'}</h2>
       ${P.diag && D && D.n === 0 ? '<p class="mq-hint">It\'s okay if you don\'t know yet. Just take a guess!</p>' : ''}
-      <div class="mq-say"><div id="mqm">${MQ.svg('normal', { size: choice ? 92 : 76, enter: false })}</div><div class="mq-bubble"><button class="mq-spk${q.audio ? ' aud' : ''}" data-act="say" aria-label="Listen to the question">${IC.spk}</button><span>${q.text}</span></div></div>
+      <div class="mq-say"><div id="mqm"${buddy === 'lumo' ? ' class="mq-water-stage"' : ''}>${MQ.svg('ask', { size: choice ? 92 : 76, who: buddy === 'meti' ? undefined : buddy, motion: 'question' })}</div><div class="mq-bubble"><button class="mq-spk${q.audio ? ' aud' : ''}" data-act="say" aria-label="Listen to the question">${IC.spk}</button><span>${q.text}</span></div></div>
       ${q.vis ? `<div class="mq-vis">${q.vis}</div>` : ''}
       ${canCoret ? '<button class="mq-coretcta" data-act="coret">✏️ Scratch paper</button>' : ''}
       ${opts}`;
@@ -1334,7 +1339,12 @@
     document.getElementById('mqcombo').textContent = P.combo >= 3 ? `STREAK ×${P.combo}` : '';
     document.querySelectorAll('.mq-opt').forEach((b) => { const v = q.options[+b.dataset.i]; b.classList.remove('sel'); if (v === q.answer) b.classList.add('right'); else if (v === given) b.classList.add('wrong'); b.disabled = true; });
     document.querySelectorAll('.mq-key').forEach((b) => { b.disabled = true; });
-    const m = document.getElementById('mqm'); m.innerHTML = MQ.svg(ok ? 'happy' : 'oops', { size: 92, enter: false }); m.firstChild.classList.add('mq-react');
+    const m = document.getElementById('mqm');
+    const buddy = unitBuddy(UNITS.find((u) => u.id === P.sk.unit)) || 'meti';
+    m.innerHTML = MQ.svg(ok ? 'cheer' : 'think', { size: 92, who: buddy === 'meti' ? undefined : buddy, motion: ok ? 'correct' : 'try-again' });
+    const reply = document.querySelector('.mq-bubble');
+    const buddyLine = ok ? ['Hebat! Kamu berhasil!', 'Yuk, lanjut ke tantangan berikutnya!', 'Wah, makin jago!'][P.count % 3] : 'Tidak apa-apa, kita coba lagi bersama!';
+    if (reply) { const spk = reply.querySelector('.mq-spk'); if (spk) spk.remove(); reply.innerHTML = `<span class="mq-buddy-line" role="status">${buddyLine}</span>`; }
     const finished = ok ? myAsg.filter(asgDone) : [];
     if (!adabOn() && prizeBoard(P.sid, P.sk.grade).open > pzBefore) setTimeout(() => toast('🧩 You got a new puzzle piece!'), 1200);
     finished.forEach((a) => markDone(a.id, P.sid, 'siswa'));
@@ -1361,7 +1371,9 @@
     pq.style.paddingBottom = fb.offsetHeight + 24 + 'px';
     window.scrollTo({ top: 0, behavior: 'smooth' });
     // Cerita TK: pujian saat benar, penjelasan dibacakan saat belum tepat
-    if (q.audio) playClips(ok ? [q.audioOk] : q.audioExplain, ok ? 450 : 700);
+    const feedbackAudio = ok ? q.audioOk : q.audioExplain;
+    if (feedbackAudio) playClips([feedbackAudio], ok ? 450 : 700);
+    else if (MQ.sayText) MQ.sayText(buddy, buddyLine);
   }
   /* ---------- Bintang, ujian bab (peti harta karun), dan logo bab ---------- */
   // Aturan bintang (dasar hadiah nyata, jadi dibuat sulit "dikebut"):
@@ -2644,7 +2656,7 @@
         </tbody></table></div></section>`; }).join('')}`;
   }
 
-  /* ---------- Mode coba (versi Beta): data contoh lokal untuk siswa, orang tua, dan guru ---------- */
+  /* ---------- Mode coba: data contoh lokal untuk siswa, orang tua, dan guru ---------- */
   const TRY_CODE = '1234';
   // Formulir nama sebelum masuk mode coba (siswa, orang tua, guru)
   function viewTryStart(role) {
@@ -4640,9 +4652,9 @@
       if (!had) { slot.innerHTML = nodePop(el.dataset.id, +el.dataset.x); slot.scrollIntoView({ behavior: 'smooth', block: 'nearest' }); }
       return;
     }
-    if (act === 'musictoggle') { const on = window.MUSIC.toggle(); el.querySelector('.em').textContent = on ? '🎵' : '🔇'; el.querySelector('.t').textContent = window.MUSIC.label(on); return; }
     if (act === 'goal') { ls.set('metiq_goal_' + session.get().id, +el.dataset.m); return route(); }
     if (act === 'soundtoggle') { const on = window.SFX.toggle(); el.querySelector('.em').textContent = on ? 'ðŸ””' : 'ðŸ”•'; el.querySelector('.t').textContent = on ? 'Sound on' : 'Sound off'; return; }
+    if (act === 'musictoggle') { const on = window.MUSIC.toggle(), label = window.MUSIC.label(on); el.setAttribute('aria-pressed', on); el.setAttribute('aria-label', label); el.title = label; el.querySelector('.em').textContent = on ? '🎵' : '🔇'; el.querySelector('.t').textContent = label; return; }
     // Mengulang asesmen awal atau membuka asesmen akhir: khusus admin (peneliti) agar data pretest terjaga
     const adminDo = (msg, work) => { if (!isResearchNow()) return toast('Super admins only'); el.disabled = true; return work().then(() => { toast(msg); route(); }).catch((e) => { el.disabled = false; toast(e.status ? esc(e.message) : 'Can\'t connect to the server'); }); };
     if (act === 'diagreset') {
