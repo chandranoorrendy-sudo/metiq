@@ -221,9 +221,15 @@
   }
   // Profil anak aktif di kanan atas beranda, dengan menu "Ganti anak" untuk semua anak di akun yang sama.
   // Masuk sebagai anak dari akun orang tua: pakai kode kelas bila ada, atau kode belajar untuk anak tanpa kelas.
-  function enterAsKid(k) {
-    const ses = session.get(), c = k && S.cls(k.classId);
-    const code = c ? c.code : (k && k.code);
+  // Bila bundel lama belum memuat kode belajar, muat ulang data orang tua sekali sebelum menyerah.
+  async function enterAsKid(k) {
+    const ses = session.get();
+    if (!k) return false;
+    const codeOf = (x) => (S.cls(x.classId) || {}).code || x.code;
+    let code = codeOf(k);
+    if (!code && cloudOn() && ses.ptoken) {
+      try { await ensure(true); k = S.student(k.id); code = k && codeOf(k); } catch (e) { /* tetap coba kode yang ada */ }
+    }
     if (!k || !code) return false;
     const back = ses.ptoken ? { role: 'ortu', ptoken: ses.ptoken, pid: ses.pid }
       : ses.demo ? { role: 'ortu', id: ses.id, kids: ses.kids, demo: true }
@@ -413,10 +419,10 @@
   }
 
   // Mulai belajar tanpa kelas: cukup nama, lalu anak mendapat kode belajar pribadi.
-  function viewStudentStart() {
+  async function viewStudentStart() {
     // Orang tua yang sudah memilih anak langsung masuk ke dasbor anak itu, tidak perlu mengetik nama lagi.
     const ses = session.get();
-    if (ses.role === 'ortu' && ses.kid && enterAsKid(S.student(ses.kid))) return go('#/belajar');
+    if (ses.role === 'ortu' && ses.kid && await enterAsKid(S.student(ses.kid))) return go('#/belajar');
     app.innerHTML = `<form data-form="newkid">${mqBack('#/')}
       <main class="mq-screen"><div class="mq-ob-body">
         <div class="mq-big-say"><div class="mq-bubble"><p>Hai! Siapa <b class="hl">namamu</b>?</p></div>${MQ.svg('hello', { size: 170 })}</div>
@@ -4857,8 +4863,11 @@ Ketik nama untuk konfirmasi: ${x.name}`);
       const pop = document.getElementById('kidpop'); if (pop) pop.hidden = true;
       viewHome();
     } else if (act === 'askid') {
-      if (!enterAsKid(S.student(el.dataset.id))) return toast('Kode belajar anak tidak ditemukan. Minta guru mengirim ulang.');
-      go('#/belajar');
+      e.preventDefault();
+      enterAsKid(S.student(el.dataset.id)).then((ok) => {
+        if (ok) return go('#/belajar');
+        toast('Kode belajar anak tidak ditemukan. Minta guru mengirim ulang.');
+      });
     } else if (act === 'backparent') {
       const ses = session.get(); if (ses.back) session.set(ses.back); go('#/ortu/anak');
     } else if (act === 'punlink') {
