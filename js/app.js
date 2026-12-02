@@ -3828,7 +3828,7 @@ Ketik nama untuk konfirmasi: ${x.name}`);
   const accountChip = () => {
     const ses = session.get();
     if (!ses.role) return '';
-    let av = '👪', name = 'Akun', home = '#/', homeLabel = 'Beranda', del = '';
+    let av = '👪', name = 'Akun', home = '#/', homeLabel = 'Beranda', del = '', extra = '';
     if (ses.role === 'guru') {
       const t = S.teacher(ses.id) || {};
       av = avHTML(t.avatar || 'svg:ustadzah'); name = t.name || 'Guru';
@@ -3837,6 +3837,8 @@ Ketik nama untuk konfirmasi: ${x.name}`);
       const kids = parentKidsOf(ses), k = kids.find((x) => x.id === ses.kid) || kids[0];
       av = k ? avHTML(k.avatar) : '👪'; name = k ? k.name : 'Orang tua';
       home = '#/ortu/anak'; homeLabel = 'Anak saya'; del = '<a href="#/hapus-akun">Hapus akun</a>';
+      // Ganti akun: pilih anak lain di akun orang tua yang sama tanpa keluar.
+      if (kids.length > 1) extra = `<div class="acc-lab">Ganti akun</div>${kids.map((x) => `<button class="acc-kid ${k && x.id === k.id ? 'on' : ''}" data-act="ackid" data-id="${esc(x.id)}"><span class="av sm">${avHTML(x.avatar)}</span><b>${esc(x.name)}</b>${k && x.id === k.id ? '<span class="tick" aria-hidden="true">✓</span>' : ''}</button>`).join('')}<div class="acc-sep" aria-hidden="true"></div>`;
     } else if (ses.role === 'siswa') {
       const k = S.student(ses.id);
       av = avHTML((k && k.avatar) || 'svg:anak'); name = (k && k.name) || 'Murid';
@@ -3844,7 +3846,7 @@ Ketik nama untuk konfirmasi: ${x.name}`);
     }
     return `<div class="mq-accwrap">
       <button class="acc-chip" data-act="accmenu" aria-haspopup="true" aria-expanded="false" aria-label="Menu akun"><span class="av sm">${av}</span><b>${esc(String(name))}</b><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M6 9h12l-6 7z"/></svg></button>
-      <div class="mq-accpop" id="accpop" hidden><a href="${home}">${homeLabel}</a>${del}<button class="link" data-act="logout">Keluar</button></div>
+      <div class="mq-accpop" id="accpop" hidden>${extra}<a href="${home}">${homeLabel}</a>${del}<button class="link" data-act="logout">Keluar</button></div>
     </div>`;
   };
   const topRight = () => `<span class="topr">${accountChip()}<a class="help" href="#/panduan" aria-label="Panduan">❓</a>${bellHTML()}<button class="link" data-act="logout">Keluar</button></span>`;
@@ -4825,6 +4827,12 @@ Ketik nama untuk konfirmasi: ${x.name}`);
     else if (act === 'accmenu') {
       const pop = document.getElementById('accpop');
       if (pop) { pop.hidden = !pop.hidden; el.setAttribute('aria-expanded', String(!pop.hidden)); }
+    } else if (act === 'ackid') {
+      const ses = session.get();
+      session.set(Object.assign({}, ses, { kid: el.dataset.id }));
+      const pop = document.getElementById('accpop'); if (pop) pop.hidden = true;
+      if (/^#\/ortu\/laporan/.test(location.hash)) return go('#/ortu/laporan/' + el.dataset.id);
+      return route();
     } else if (act === 'kidmenu') {
       const pop = document.getElementById('kidpop');
       if (pop) { pop.hidden = !pop.hidden; el.setAttribute('aria-expanded', String(!pop.hidden)); }
