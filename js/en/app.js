@@ -128,7 +128,7 @@
   // Tombol emas di strip mode coba: siswa langsung mulai sungguhan (tanpa persetujuan), guru mengajukan akun guru
   const realBtn = () => { const r = session.get().role; return r === 'siswa' ? '<button class="mq-real" data-act="realstart" aria-label="Start learning for real"><span class="sp">✨</span>Start for real</button>' : r === 'guru' ? '<button class="mq-real" data-act="realsignup" data-k="guru" aria-label="Free teacher sign-up"><span class="sp">✨</span>Free teacher sign-up</button>' : ''; };
   const shell = (inner, opts = {}) => `
-    <header class="top"><a href="#/" class="logo"><img class="logo-i" src="icons/icon.svg?v=${window.METIQ_ASSET_VERSION}" alt="">Metiq</a>${opts.right || ''}</header>
+    <header class="top"><span class="topleft"><a href="#/" class="logo"><img class="logo-i" src="icons/icon.svg?v=${window.METIQ_ASSET_VERSION}" alt="">Metiq</a><button class="top-back" data-act="goback" aria-label="Back">${IC.back}</button></span>${opts.right || ''}</header>
     <main class="wrap ${opts.cls || ''}">${session.get().demo ? `<div class="demobar">🧪 <span class="grow"><b>Demo mode</b>${tryInfo() && tryInfo().name ? ` · ${esc(tryInfo().name)}` : ''} · sample data on this device</span>${realBtn()}<button class="link" data-act="logout">Log out</button></div>` : ''}${inner}</main>`;
 
   /* ---------- Analitik (dipakai guru dan orang tua) ---------- */
@@ -425,7 +425,7 @@
     const m = app.querySelector('main.wrap'); if (m) m.classList.add('mq-has-nav');
     app.insertAdjacentHTML('beforeend', studentNav(active));
   }
-  const mqPage = (inner, active) => `<div class="mq-page">${inner}</div>${studentNav(active)}`;
+  const mqPage = (inner, active) => `<div class="mq-page"><div class="mq-appbar"><a class="mq-apphome" href="#/" aria-label="Metiq home"><img src="icons/icon.svg?v=${window.METIQ_ASSET_VERSION}" alt=""><b>Metiq</b></a><button class="mq-appback" data-act="goback" aria-label="Back">${IC.back}</button></div>${inner}</div>${studentNav(active)}`;
 
   // Layar penuh dengan tombol kembali dan maskot (masuk kelas, pilih nama)
   const mqBack = (href) => `<div class="mq-top"><a class="mq-ico" href="${href}" aria-label="Back">${IC.back}</a></div>`;
@@ -1038,7 +1038,7 @@
   let P = null;
   const ROUND = 20; // soal per putaran latihan
   const mmss = (ms) => { const s = Math.round(ms / 1000); return `${Math.floor(s / 60)}:${String(s % 60).padStart(2, '0')}`; };
-  const lessonShell = (pct, quit, diag) => `<div class="mq-top"><button class="mq-ico" data-act="${quit}" aria-label="Log out">${IC.x}</button>
+  const lessonShell = (pct, quit, diag) => `<div class="mq-top"><a class="mq-ico" href="#/" aria-label="Metiq home"><img class="mq-homeimg" src="icons/icon.svg?v=${window.METIQ_ASSET_VERSION}" alt=""></a><button class="mq-ico" data-act="${quit}" aria-label="Log out">${IC.x}</button>
       <div class="mq-prog" id="mqprog" ${diag ? 'data-diag="1"' : ''}><i id="sbar" style="width:${pct}%"></i></div>
       <button class="mq-ico mq-coretbtn" id="mqcoret" data-act="coret" aria-label="Scratch paper" hidden>✏️</button><button class="mq-ico psound" data-act="sound" aria-label="Sound">${window.SFX.enabled() ? '🔔' : '🔕'}</button></div>
     <div class="mq-combo" id="mqcombo"></div>
@@ -2852,7 +2852,7 @@
       let r;
       if (kind === 'guru' && String(fd.get('admin') || '').trim()) {
         r = await Cloud.rpc('teacher_register', { p_name: name, p_email: fd.get('email'), p_password: fd.get('pass'), p_class_name: fd.get('className') || 'Grade 1', p_admin_code: String(fd.get('admin')).trim() });
-        if (r.token) { session.set({ role: 'guru', id: r.teacherId, token: r.token }); return go('#/guru/kelola'); }
+        if (r.token) { session.set({ role: 'guru', id: r.teacherId, token: r.token }); return afterAuth('#/guru/kelola'); }
       } else {
         const details = { note: fd.get('note') || '' };
         if (kind === 'guru') details.className = fd.get('className') || '';
@@ -2866,8 +2866,8 @@
       // server belum menjalankan SQL 008: guru dan orang tua tetap bisa mendaftar dengan cara lama (langsung aktif)
       if (e.status === 404 && (kind === 'guru' || kind === 'ortu')) {
         try {
-          if (kind === 'guru') { const r = await Cloud.rpc('teacher_register', { p_name: name, p_email: fd.get('email'), p_password: fd.get('pass'), p_class_name: fd.get('className') || 'Grade 1' }); session.set({ role: 'guru', id: r.teacherId, token: r.token }); return go('#/guru/kelola'); }
-          const r = await Cloud.rpc('parent_register', { p_name: name, p_email: fd.get('email'), p_password: fd.get('pass') }); session.set({ role: 'ortu', ptoken: r.token, pid: r.parentId }); return go('#/ortu/anak');
+          if (kind === 'guru') { const r = await Cloud.rpc('teacher_register', { p_name: name, p_email: fd.get('email'), p_password: fd.get('pass'), p_class_name: fd.get('className') || 'Grade 1' }); session.set({ role: 'guru', id: r.teacherId, token: r.token }); return afterAuth('#/guru/kelola'); }
+          const r = await Cloud.rpc('parent_register', { p_name: name, p_email: fd.get('email'), p_password: fd.get('pass') }); session.set({ role: 'ortu', ptoken: r.token, pid: r.parentId }); return afterAuth('#/ortu/anak');
         } catch (e2) { return fail(e2); }
       }
       if (e.status === 404) { if (btn) btn.disabled = false; return toast('The server can\'t accept this request yet. Try again later or contact the Metiq admin.'); }
@@ -4573,14 +4573,14 @@
       }
       if (kind === 'kids') {
         const out = await Cloud.rpc('parent_google_kids', {}, token);
-        if ((out.kids || []).length === 1) { gUseKid(out.kids[0]); toast(`Hello, ${esc(out.kids[0].name)}! Let's keep learning.`); return go('#/belajar'); }
+        if ((out.kids || []).length === 1) { gUseKid(out.kids[0]); toast(`Hello, ${esc(out.kids[0].name)}! Let's keep learning.`); return afterAuth('#/belajar'); }
         try { sessionStorage.setItem('metiq_gkids', JSON.stringify(out)); } catch (e) {}
         return go('#/gmail/anak');
       }
       if (kind === 'report') {
         const out = await Cloud.rpc('parent_google_session', {}, token);
         session.set({ role: 'ortu', ptoken: out.token, pid: out.parentId }); loaded = { key: '', at: 0 };
-        return go('#/ortu/anak');
+        return afterAuth('#/ortu/anak');
       }
     } catch (e) { toast(e.status ? esc(e.message) : 'Can\'t connect to the server'); }
   }
@@ -4594,6 +4594,16 @@
   }
 
   const GATED = new Set(['belajar', 'bab', 'latihan', 'ujian', 'asesmen', 'tugas', 'aku', 'hadiah', 'laporanku', 'permainan', 'main', 'profesi', 'misi', 'olimpiade', 'pelajaran']);
+  // Setelah daftar/masuk, sisipkan beranda tepat di belakang halaman tujuan agar
+  // tombol Back (termasuk tombol Android) langsung kembali ke beranda, bukan ke
+  // formulir login/daftar.
+  function afterAuth(hash) {
+    try {
+      history.replaceState(null, '', '#/');
+      history.pushState(null, '', hash);
+      return route();
+    } catch (e) { return go(hash); }
+  }
   async function route() {
     clearInterval(timer);
     { const ov = document.getElementById('mqover'); if (ov) { ov.remove(); document.body.classList.remove('mq-noscroll'); } }
@@ -4674,6 +4684,10 @@
     if (!el) return;
     const act = el.dataset.act;
     if (['jnext', 'jretry', 'jsay', 'jopt', 'jkey', 'jcheck', 'jitem', 'jbin'].includes(act)) return jAct(act, el);
+    if (act === 'goback') {
+      if (history.length > 1) return history.back();
+      return go('#/');
+    }
     if (act === 'welcome') {
       try { localStorage.setItem('metiq_welcome_v1', '1'); } catch (e) { /* penyimpanan penuh */ }
       const to = el.dataset.to || '#/';
@@ -4851,7 +4865,7 @@
     else if (act === 'trykid') startDemo('siswa', '', '', [], el.dataset.s);
     else if (act === 'realstart') { tlog('view', { p: 'mulai' }); tflush(); session.set({}); S.setMode(cloudOn()); go('#/siswa-baru'); }
     else if (act === 'realsignup') { tlog('view', { p: 'daftar' }); tflush(); session.set({}); S.setMode(cloudOn()); go('#/ajukan/' + (el.dataset.k || '')); }
-    else if (act === 'reqlogin') { const r = JSON.parse(el.dataset.r); session.set({ role: 'siswa', id: r.studentId, code: r.classCode }); go('#/belajar'); }
+    else if (act === 'reqlogin') { const r = JSON.parse(el.dataset.r); session.set({ role: 'siswa', id: r.studentId, code: r.classCode }); return afterAuth('#/belajar'); }
     else if (act === 'schooledit') superEditSchool(el.dataset.id, el.dataset.n);
     else if (act === 'delclass') deleteClass(el.dataset.id);
     else if (act === 'shareclass') { const ctx = teacherCtx(); if (ctx) shareText(`Assalamu'alaikum. ${ctx.c.name} math practice is now on Metiq (free, works on phones):\n1. Open https://metiqmath.com\n2. Tap "I'm a student"\n3. Enter the class code: ${ctx.c.code}\n4. Choose your name`); }
@@ -5054,7 +5068,7 @@
         const r = await Cloud.rpc('student_start', { p_name: String(fd.get('name') || '').trim() });
         session.set({ role: 'siswa', id: r.id, code: r.code });
         loaded = { key: '', at: 0 };
-        return go('#/asesmen');
+        return afterAuth('#/asesmen');
       }
       if (kind === 'appfeedback') {
         const ses = session.get();
@@ -5072,7 +5086,7 @@
         const r = await Cloud.rpc('student_login', { p_code: code });
         session.set({ role: 'siswa', id: r.id, code: r.code || code });
         loaded = { key: '', at: 0 };
-        return go('#/belajar');
+        return afterAuth('#/belajar');
       }
       if (kind === 'classcode') return go('#/siswa/' + String(fd.get('code')).trim().toUpperCase());
       if (kind === 'parentcode') {
@@ -5082,7 +5096,7 @@
         const many = b.students.length > 1;
         session.set({ role: 'ortu', id: b.students[0].id, pcode: code, ...(many ? { kids: b.students.map((k) => k.id) } : {}) });
         S.loadBundle(b); loaded = { key: 'o' + code, at: Date.now() };
-        return go(many ? '#/ortu/anak' : '#/ortu/laporan');
+        return afterAuth(many ? '#/ortu/anak' : '#/ortu/laporan');
       }
       if (kind === 'plogin' || kind === 'pregister') {
         const r = kind === 'pregister'
@@ -5091,7 +5105,7 @@
         if (r.error) { done(); return toast(esc(r.error)); }
         if (r.pending) { saveRequest(r, fd.get('name')); return go('#/ajukan/status/' + r.code); }
         session.set({ role: 'ortu', ptoken: r.token, pid: r.parentId });
-        return go('#/ortu/anak');
+        return afterAuth('#/ortu/anak');
       }
       if (kind === 'plink') {
         const r = await Cloud.rpc('parent_link', { p_token: session.get().ptoken, p_parent_code: String(fd.get('code')).trim().toUpperCase() });
@@ -5107,7 +5121,7 @@
         if (r.error) { done(); return toast(esc(r.error)); }
         if (r.pending) { saveRequest(r, fd.get('name')); return go('#/ajukan/status/' + r.code); }
         session.set({ role: 'guru', id: r.teacherId, token: r.token });
-        return go('#/guru/ringkasan');
+        return afterAuth('#/guru/ringkasan');
       }
       const ctx = teacherCtx();
       if (!ctx) return done();
