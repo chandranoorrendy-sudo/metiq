@@ -1237,11 +1237,15 @@
         if (options.length === 4) { q.type = 'choice'; q.answer = String(answerNum); q.options = options; P.mode = requested === 'drag' ? 'dragChoice' : requested; }
         else P.mode = 'type';
       } else if (requested === 'slide') {
-        P.mode = 'slide';
         const span = Math.max(3, Math.ceil(Math.abs(answerNum) * .2));
         const min = answerNum < 0 ? answerNum - span : Math.max(0, answerNum - span), max = answerNum + span;
-        P.sliderValue = Math.max(min, Math.min(max, answerNum === min ? answerNum + 1 : answerNum - 1));
-        P.sliderMin = min; P.sliderMax = max;
+        // Angka besar sulit dipilih presisi lewat slider; pakai isian angka.
+        if (Math.abs(answerNum) > 20) P.mode = 'type';
+        else {
+          P.mode = 'slide';
+          P.sliderValue = Math.max(min, Math.min(max, answerNum === min ? answerNum + 1 : answerNum - 1));
+          P.sliderMin = min; P.sliderMax = max;
+        }
       } else if (requested === 'drag' && answerNum >= 0) {
         P.mode = 'digits';
         const digits = String(answerNum).split('');
@@ -1254,9 +1258,14 @@
         q.type = 'input'; q.answer = String(answerNum); delete q.options;
         if (requested === 'draw') P.mode = 'draw';
         else if (requested === 'slide') {
-          P.mode = 'slide'; const span = Math.max(3, Math.ceil(Math.abs(answerNum) * .2));
-          P.sliderMin = answerNum < 0 ? answerNum - span : Math.max(0, answerNum - span); P.sliderMax = answerNum + span;
-          P.sliderValue = answerNum === P.sliderMin ? answerNum + 1 : answerNum - 1;
+          const span = Math.max(3, Math.ceil(Math.abs(answerNum) * .2));
+          const min = answerNum < 0 ? answerNum - span : Math.max(0, answerNum - span), max = answerNum + span;
+          if (Math.abs(answerNum) > 20) P.mode = 'type';
+          else {
+            P.mode = 'slide';
+            P.sliderMin = min; P.sliderMax = max;
+            P.sliderValue = answerNum === min ? answerNum + 1 : answerNum - 1;
+          }
         } else P.mode = 'type';
       } else if (requested === 'slide' && q.options.length > 1) {
         P.mode = 'slideChoice';
