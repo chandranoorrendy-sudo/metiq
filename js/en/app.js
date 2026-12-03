@@ -2787,14 +2787,14 @@
     const linked = deviceKids().some((d) => d.sid === k.id);
     return `<section class="card realcard"><h2>👨‍👩‍👧 ${linked ? `These are ${esc(k.name)}'s results on this device` : 'This is a sample report'}</h2>
       <p class="small">${linked ? `This report contains the assessment, practice, and games ${esc(k.name)} did while trying as a student on this device.` : 'This report uses sample data.'} If your child already uses Metiq at school, ask the teacher for the <b>parent code</b> (6 letters/digits), then tap <b>Log out</b> and enter that code under <i>I'm a parent</i>. The real report will connect on any phone.</p>
-      <div class="row-btn left"><button class="btn sm" data-act="realsignup" data-k="ortu">Request a parent account →</button><button class="btn sm ghost" data-act="logout">Exit demo mode</button></div></section>`;
+      <div class="row-btn left"><button class="btn sm" data-act="realsignup" data-k="ortu">Daftar akun orang tua →</button><button class="btn sm ghost" data-act="logout">Exit demo mode</button></div></section>`;
   }
 
   /* ---------- Pengajuan akun sungguhan (disetujui super admin) ---------- */
   const REQ = {
     guru: { icon: '👩‍🏫', title: 'Teacher', desc: 'Free and active right away, with no approval needed. For school teachers, tutors, or anyone who teaches math.' },
     homeschool: { icon: '🏡', title: 'Homeschool families', desc: 'Free: sign up as a teacher, then add your children in the Students tab.' },
-    ortu: { icon: '👨‍👩‍👧', title: 'Parent', desc: 'Your child is already learning with a teacher on Metiq. One account to see all your children\'s reports.' },
+    ortu: { icon: '👨‍👩‍👧', title: 'Parent', desc: 'Akun orang tua aktif otomatis, tanpa persetujuan admin.' },
     siswa: { icon: '🧒', title: 'Student', desc: 'No class code from a teacher yet. The Metiq admin will place you in a suitable class.' },
   };
   const myRequests = () => ls.get('metiq_requests', []);
@@ -2926,7 +2926,7 @@
   }
   function superHTML(sub) {
     sub = ['pengajuan', 'sekolah', 'kelas', 'siswa', 'guru', 'ortu', 'penawaran'].includes(sub) ? sub : 'pengajuan';
-    const { ov, rq } = SUP, pend = rq.filter((r) => r.status === 'menunggu'), schools = ov.schools || [];
+    const { ov, rq } = SUP, pend = rq.filter((r) => r.status === 'menunggu' && r.kind !== 'ortu'), schools = ov.schools || [];
     const kpi = (l, v) => `<div class="kpi"><small>${l}</small><b>${v}</b></div>`;
     const sum = (k) => schools.reduce((t, s) => t + (s[k] || 0), 0);
     const subs = [['pengajuan', `✋ Requests${pend.length ? ` (${pend.length})` : ''}`], ['sekolah', '🏫 Schools & families'], ['kelas', '📚 Classes'], ['siswa', '🧒 Students'], ['guru', '👩‍🏫 Teachers'], ['ortu', '👨‍👩‍👧 Parents'], ['penawaran', `📨 Quotes${(SUP.quotes || []).filter((q) => q.status === 'baru').length ? ` (${(SUP.quotes || []).filter((q) => q.status === 'baru').length})` : ''}`]];
@@ -2952,7 +2952,7 @@
           <form data-form="decide" data-id="${r.id}" data-kind="${r.kind}" class="form">${extra}<label>Note <small class="muted">(optional, visible to the requester)</small><input name="note" maxlength="300"></label>
             <div class="row-btn left"><button class="btn" name="go" value="1">✅ Approve</button><button class="btn ghost" name="go" value="0">Reject</button></div></form></section>`;
       };
-      body = `${pend.length ? pend.map(card).join('') : '<section class="card center"><p class="muted">No requests waiting. 🎉</p></section>'}
+      body = `<p class="small muted">Parent accounts are active automatically and need no approval. Parent requests no longer appear in this list.</p>${pend.length ? pend.map(card).join('') : '<section class="card center"><p class="muted">No requests waiting. 🎉</p></section>'}
         ${rq.length > pend.length ? `<section class="card"><h2>History</h2>${rq.filter((r) => r.status !== 'menunggu').slice(0, 60).map(card).join('')}</section>` : ''}`;
     } else if (sub === 'sekolah') {
       const max = Math.max(1, ...schools.map((s) => s.students));
