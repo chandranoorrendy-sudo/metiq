@@ -107,6 +107,7 @@
   function speak(text) {
     const voice = idVoice(); if (!voice) return;
     const t = strip(text).replace(/−/g, ' kurang ').replace(/\+/g, ' tambah ').replace(/=/g, ' sama dengan ').replace(/×/g, ' kali ');
+    stopClips();
     speechSynthesis.cancel();
     // Browser TTS biasanya memakai suara dewasa. Pitch dan tempo yang lebih tinggi
     // memberi karakter lebih muda untuk bacaan soal (suara tetap bergantung perangkat).
@@ -119,9 +120,15 @@
   function playClips(list, delay) {
     stopClips(); if ('speechSynthesis' in window) speechSynthesis.cancel();
     clipQ = (list || []).filter(Boolean);
-    const next = () => { const src = clipQ.shift(); if (!src) { clipEl = null; return; } const a = new Audio(src); a.playbackRate = 1.12; if ('preservesPitch' in a) a.preservesPitch = false; else if ('webkitPreservesPitch' in a) a.webkitPreservesPitch = false; a.onended = next; a.onerror = next; const p = a.play(); if (p && p.catch) p.catch(() => { if (clipEl === a) clipEl = null; }); };
+    const next = () => { const src = clipQ.shift(); if (!src) { clipEl = null; return; } const a = new Audio(src); clipEl = a; a.playbackRate = 1.12; if ('preservesPitch' in a) a.preservesPitch = false; else if ('webkitPreservesPitch' in a) a.webkitPreservesPitch = false; a.onended = next; a.onerror = next; const p = a.play(); if (p && p.catch) p.catch(() => { if (clipEl === a) clipEl = null; }); };
     if (delay) clipT = setTimeout(next, delay); else next();
   }
+  // Saat aplikasi diminimalkan/ditinggalkan, hentikan narasi yang sedang diputar.
+  document.addEventListener('visibilitychange', () => {
+    if (!document.hidden) return;
+    stopClips();
+    if ('speechSynthesis' in window) speechSynthesis.cancel();
+  });
 
 
   // Tombol emas di strip mode coba: siswa langsung mulai sungguhan (tanpa persetujuan), guru mengajukan akun guru

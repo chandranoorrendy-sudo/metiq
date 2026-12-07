@@ -75,6 +75,12 @@
   function unlockMusic() { musicUnlocked = true; startMusic(); }
   document.addEventListener('pointerdown', unlockMusic, { passive: true });
   document.addEventListener('keydown', unlockMusic);
+  // Musik latar berhenti saat aplikasi diminimalkan/ditinggalkan, lalu lanjut lagi
+  // ketika aplikasi aktif — kecuali sedang di halaman soal atau musik dimatikan.
+  document.addEventListener('visibilitychange', () => {
+    if (document.hidden) stopMusic();
+    else if (musicAllowed) startMusic();
+  });
 
   window.MUSIC = {
     enabled: musicEnabled,
