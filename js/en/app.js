@@ -1202,7 +1202,8 @@
     </div></main><div class="mq-foot"><div class="mq-foot-in"><button class="mq-btn" data-act="doaok">${esc(d.tombol || 'Start learning')}</button></div></div>`;
   }
   function mixedPracticeFormats() {
-    const left = { type: 4, choice: 4, slide: 3, drag: 3, hold: 3, draw: 3 }, out = [];
+    // Tidak ada format "slide": jawaban angka selalu diketik agar presisi.
+    const left = { type: 7, choice: 4, drag: 3, hold: 3, draw: 3 }, out = [];
     while (out.length < ROUND) {
       const available = shuf(Object.keys(left).filter((f) => left[f] > 0 && f !== out[out.length - 1]));
       const picked = available[0]; out.push(picked); left[picked]--;
