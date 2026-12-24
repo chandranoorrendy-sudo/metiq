@@ -1070,7 +1070,8 @@
 
   /* ---------- Latihan: satu soal per layar, pilih dulu lalu Periksa; benar, hampir benar, atau salah ---------- */
   let P = null;
-  const ROUND = 20; // soal per putaran latihan
+  const ROUND = 20, ROUND_KECIL = 10; // soal per putaran latihan; TK, kelas 1, dan drill harian memakai putaran pendek
+  const roundLen = (sk, daily) => (daily || sk.grade <= 1 ? ROUND_KECIL : ROUND);
   const mmss = (ms) => { const s = Math.round(ms / 1000); return `${Math.floor(s / 60)}:${String(s % 60).padStart(2, '0')}`; };
   const lessonShell = (pct, quit, diag) => `<div class="mq-top"><a class="mq-ico" href="#/" aria-label="Beranda Metiq"><img class="mq-homeimg" src="icons/icon.svg?v=${window.METIQ_ASSET_VERSION}" alt=""></a><button class="mq-ico" data-act="${quit}" aria-label="Keluar">${IC.x}</button>
       <div class="mq-prog" id="mqprog" ${diag ? 'data-diag="1"' : ''}><i id="sbar" style="width:${pct}%"></i></div>
@@ -1215,7 +1216,7 @@
     const p = S.progress(st.id, id);
     let daily = null; try { daily = JSON.parse(sessionStorage.getItem('metiq_daily_run') || 'null'); } catch (e) {}
     const dailyRun = !!(daily && daily.sid === st.id && daily.skill === id && daily.day === isoDay(Date.now()));
-    P = { sid: st.id, sk, rid: 'r' + Date.now().toString(36) + Math.random().toString(36).slice(2, 6), score: p.score, score0: p.score, count: 0, correct: 0, combo: 0, start: Date.now(), msSum: 0, q: null, input: '', sel: -1, locked: false, daily: dailyRun, formatQueue: mixedPracticeFormats() };
+    P = { sid: st.id, sk, rid: 'r' + Date.now().toString(36) + Math.random().toString(36).slice(2, 6), score: p.score, score0: p.score, count: 0, correct: 0, combo: 0, start: Date.now(), msSum: 0, q: null, input: '', sel: -1, locked: false, daily: dailyRun, len: roundLen(sk, dailyRun), formatQueue: mixedPracticeFormats() };
     if (P.score >= 100 && !again && !P.daily) return renderMastered(true);
     app.innerHTML = lessonShell(0, 'quit', false);
     nextQ();
@@ -1329,7 +1330,7 @@
   function nextQ() {
     if ('speechSynthesis' in window) speechSynthesis.cancel();
     if (P.test) { if (P.count >= TEST_N) return renderChest(); P.sk = SKILLS[P.test.queue[P.count]]; }
-    else if (!P.diag && P.count >= ROUND) return renderRound();
+    else if (!P.diag && P.count >= P.len) return renderRound();
     let q, guard = 0;
     // latihan fakta berpola (urut, acak, bentuk lain); asesmen dan ujian bab tetap acak
     if (!P.test && !P.diag && window.METIQ_POLA && window.METIQ_POLA.has(P.sk.id)) q = window.METIQ_POLA.next(P.sid, P.sk.id);
@@ -1419,7 +1420,7 @@
     if (cloudOn()) Cloud.queue(P.sid, session.get().code, S.lastAnswer(), Object.assign({}, res));
     const before = P.test ? res.score : P.score; P.score = res.score;
     P.combo = ok ? P.combo + 1 : 0; if (ok) P.correct++;
-    document.getElementById('sbar').style.width = Math.min(100, (P.count / ROUND) * 100) + '%';
+    document.getElementById('sbar').style.width = Math.min(100, (P.count / (P.test ? TEST_N : P.len)) * 100) + '%';
     document.getElementById('mqprog').classList.toggle('combo', P.combo >= 3);
     document.getElementById('mqcombo').textContent = P.combo >= 3 ? `BERUNTUN ×${P.combo}` : '';
     document.querySelectorAll('.mq-opt').forEach((b) => { const v = q.options[+b.dataset.i]; b.classList.remove('sel'); if (v === q.answer) b.classList.add('right'); else if (v === given) b.classList.add('wrong'); b.disabled = true; });
