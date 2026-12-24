@@ -102,7 +102,7 @@
       ],
     },
     {
-      id: '5I', grade: 5, name: 'Common ratio', icon: '⚖️', color: '#66ffdb',
+      id: '5I', grade: 5, name: 'Ratios', icon: '⚖️', color: '#66ffdb',
       sg: '5B · Ratio', ixl: '— (IXL covers ratios in grade 6)', km: 'Numbers (ratios)',
       tip: 'When cooking, the ratio is 2 cups of rice : 3 cups of water. If there are 4 cups of rice, how much water?',
       skills: [

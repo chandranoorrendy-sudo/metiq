@@ -2,6 +2,8 @@
 module.exports = {
   all: [[/'id-ID'/g, "'en-US'"], [/localeCompare\(([^,()]+(?:\.[^,()]+)*), 'id'\)/g, "localeCompare($1, 'en')"], [/\.replace\('\.', ','\)/g, ''], [/keys: \[','\]/g, "keys: ['.']"], [/'(\d+),(\d+)'/g, "'$1.$2'"], [/\.replace\(\/\\.\/g, ''\)\.replace\(',', '\.'\)/g, ".replace(/,/g, '')"], [/\.replace\(',', '\.'\)/g, '']],
   exact: [
+  // 'Rasio' di kamus = 'Common ratio' (deret geometri, algebra2); judul bab kelas 5 berarti perbandingan
+  ['grade5.js', "id: '5I', grade: 5, name: 'Rasio'", "id: '5I', grade: 5, name: 'Ratios'"],
     ['olimpiade.js', "'N', 1, 'KPK', ()", "'N', 1, 'LCM', ()"],
     ['games.js', "'GENAP'", "'EVEN'"], ['games.js', "'GANJIL'", "'ODD'"], ['games.js', "'LANCIP'", "'ACUTE'"], ['games.js', "'TUMPUL'", "'OBTUSE'"],
     ['kit-hs.js', "'∫ dari $2 sampai $1 '", "'∫ from $2 to $1 '"], ['kit-hs.js', "' pangkat $1'", "' to the power of $1'"],
