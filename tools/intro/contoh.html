@@ -3,14 +3,15 @@
 <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&display=swap" rel="stylesheet"><link rel="stylesheet" href="css/intro.css">
 <style>body{margin:0;background:#f5f8f7;color:#17363c;font:600 1rem/1.5 Nunito,system-ui,sans-serif}main{max-width:600px;margin:0 auto;padding:32px 18px}h1{margin:0 0 6px;font-size:1.75rem;font-weight:900}main>p{margin:0 0 22px;color:#4c6468}#list button{display:flex;align-items:center;gap:14px;width:100%;margin-bottom:12px;padding:12px 18px 12px 12px;border:1px solid #dcebe5;border-radius:20px;background:#fff;color:inherit;font:inherit;text-align:left;cursor:pointer}#list button svg{flex:none;pointer-events:none}#list button span{flex:1}#list button b{display:block;font-size:1.1875rem;font-weight:900}#list button u{color:#147e73;font-weight:800;text-decoration:none}nav{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:18px}nav button{min-height:44px;padding:0 16px;border:1px solid #dcebe5;border-radius:14px;background:#fff;color:inherit;font:800 1rem Nunito,system-ui,sans-serif;cursor:pointer}nav button[aria-pressed=true]{background:#147e73;border-color:#147e73;color:#fff}</style></head>
 <body><main><h1>Pengantar bab</h1><p>Semua bab kelas 1 sampai 6. Nyalakan suara, lalu ketuk salah satu.</p><nav id="tabs"></nav><div id="list"></div></main>
-<script>window.METIQ_ASSET_VERSION = Date.now();</script>
+<script>window.METIQ_ASSET_VERSION = Date.now(); window.METIQ_LANG = /[?&]lang=en/.test(location.search) ? 'en' : 'id';</script>
 <script src="js/mascot.js"></script><script src="js/mascot-friends.js"></script><script src="js/intro.js"></script>
 <script>
-let g = 1;
+let g = 1; const EN = METIQ_LANG === 'en', KELAS = EN ? 'Grade ' : 'Kelas ';
+if (EN) { document.documentElement.lang = 'en'; document.title = 'Metiq chapter intros'; document.querySelector('h1').textContent = 'Chapter intros'; document.querySelector('main>p').textContent = 'Every chapter in grades 1 to 6. Turn the sound on, then tap one.'; }
 function show() {
   const D = METIQ_INTRO_TEXT;
-  tabs.innerHTML = [1, 2, 3, 4, 5, 6].map((n) => `<button data-g="${n}" aria-pressed="${n === g}">Kelas ${n}</button>`).join('');
-  list.innerHTML = Object.keys(D).filter((id) => D[id].grade === 'Kelas ' + g).map((id) => `<button data-id="${id}">${METIQ_MASCOT.face(56, 'happy', D[id].who === 'meti' ? undefined : D[id].who)}<span><small>Bab ${id}</small><b>${D[id].title}</b></span><u>Tonton</u></button>`).join('');
+  tabs.innerHTML = [1, 2, 3, 4, 5, 6].map((n) => `<button data-g="${n}" aria-pressed="${n === g}">${KELAS}${n}</button>`).join('');
+  list.innerHTML = Object.keys(D).filter((id) => D[id].grade === KELAS + g).map((id) => `<button data-id="${id}">${METIQ_MASCOT.face(56, 'happy', D[id].who === 'meti' ? undefined : D[id].who)}<span><small>${EN ? 'Chapter' : 'Bab'} ${id}</small><b>${D[id].title}</b></span><u>${EN ? 'Watch' : 'Tonton'}</u></button>`).join('');
 }
 METIQ_INTRO.load().then(show);
 tabs.onclick = (e) => { const b = e.target.closest('button'); if (b) { g = +b.dataset.g; show(); } };

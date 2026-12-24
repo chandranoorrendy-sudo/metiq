@@ -1,0 +1,125 @@
+@A|6,7*,8|Counting|Numbers to 10
+w Look, there are so many {a}fish in my pond. I want to feed them all. I wonder {q}how many there are.
+u 🍬 counting candy|🧦 finding pairs of socks|🎂 counting birthday candles
+d Counting means {a}finding out how many things there are, one by one. Count each thing {b}only once, and don't skip any.
+h Point to the first one and say one. Keep going. {a}One, {b}two, {c}three, {d}four, {e}five. The last number you say is the answer. So there are {z}five fish!
+t Count {a}these stars. {o}How many are there?
+o Let's count together. {a}One, two, three, four, five, six, seven. There are {z}seven stars!
+n Point to the stars one by one and {a}count slowly.
+
+@B|3,4*,5|Number bonds|Number bonds
+w I have {a}five marbles and two bags. If {b}three marbles go in the red bag, {q}how many go in the blue bag?
+u 🍪 sharing cookies|👐 counting on your fingers|🎒 packing your bag
+d A number can be {a}split into two parts. {b}Five can be split into {c}three and two. That's a number bond.
+h Let's find a pair that makes ten. Draw {a}ten boxes, then fill {b}seven. Now count the empty boxes. There are {c}three. So seven's partner is {z}three!
+t Six plus {a}what number makes {o}ten?
+o There are four {a}empty boxes. So six and {z}four make ten!
+n Try counting the boxes that are still {a}empty.
+
+@D|3,4*,5|Subtraction|Subtraction to 10
+w I have {a}six balloons. Oh no, {b}two balloons flew away! {q}How many are left?
+u 🍩 counting leftover donuts|🕯️ blowing out candles|🚌 seeing people get off the bus
+d Subtracting means {a}taking some away, then counting what's left. {b}Five take away one leaves {c}four. The sign is called minus.
+h Let's work out seven minus three. {a}Start at seven, then go back three steps. {b}Six, {c}five, {d}four. We stop at four. So seven minus three equals {z}four!
+t There are {a}six cupcakes, and {b}two get eaten. {o}How many are left?
+o Six cupcakes, {a}two eaten, and {z}four are left!
+n Cross out {a}two cupcakes, then count the ones that aren't crossed out.
+
+@E|13,14*,41|Numbers to 20|Numbers to 20
+w I collected {a}lots of shells at the beach. Counting them one by one takes so long. Is there {q}a faster way?
+u 🥚 counting eggs|📅 reading the date|🖍️ counting crayons
+d First, group {a}ten things together to make one ten. The leftovers are called {b}ones. Ten and three make {c}thirteen.
+h Look, there's {a}one stick of ten. Then there are {b}five loose cubes. Just put them together. Ten plus five equals {z}fifteen!
+t There is {a}one ten and {b}four ones. {o}What number is this?
+o {a}Ten plus {b}four makes {z}fourteen!
+n One stick is {a}ten. Then add {b}the loose cubes.
+
+@F|12,13*,14|Adding and subtracting to 20|Addition and subtraction to 20
+w I carried {a}eight seeds, then {b}five more. You only have ten fingers. How can we count them {q}the easy way?
+u 🏀 keeping score|🍡 counting snacks|📚 counting books
+d Here's the secret. {a}Make ten first! Counting on from ten is {b}easy. Ten plus three is {c}thirteen, just like that.
+h Let's work out eight plus five. {a}Eight needs {b}two more to make ten. Take those two from the five, and {c}three are left. Ten plus three equals {z}thirteen!
+t What is {a}nine plus {b}four? {o}How many altogether?
+o Nine takes {a}one from the four to make ten. {b}Three are left. So the answer is {z}thirteen!
+n Nine needs {a}one more to make ten. Then add {b}what's left of the four.
+
+@G|27,72,37*|Numbers to 100|Numbers to 100
+w I can see {a}so many flowers in the garden! There are forty-two. How do we {q}write that?
+u 🏠 reading house numbers|📖 finding a page in a book|👵 saying how old Grandma is
+d A two-digit number has {a}tens and {b}ones. The first digit tells the tens, and the second digit tells the ones.
+h Count the tens first. There are {a}four sticks, so that's forty. Then count the ones. There are {b}two cubes. So the number is {z}forty-two!
+t There are {a}three tens and {b}seven ones. {o}What number is this?
+o {a}Three tens make thirty. Add {b}seven ones, and you get {z}thirty-seven!
+n The tens go {a}first, and the ones go {b}second.
+
+@H|56,57*,75|Adding and subtracting to 100|Addition and subtraction to 100
+w I swam {a}twenty-three laps. The next day I swam {b}fourteen more. {q}How many laps is that altogether?
+u 🎟️ adding up tickets|🐣 counting baby chicks|🧩 counting puzzle pieces
+d The trick is to add {a}ones with ones, and {b}tens with tens. Don't mix them up!
+h Write them in columns, {a}twenty-three above fourteen. Add the ones. Three plus four equals {b}seven. Then the tens. Two plus one equals {c}three. So the answer is {z}thirty-seven!
+t What is {a}forty-two plus fifteen? {o}How many altogether?
+o Two plus five equals {a}seven. Four plus one equals {b}five. So the answer is {z}fifty-seven!
+n Add the ones first, {a}two plus five. Then the tens, {b}four plus one.
+
+@I|5,6*,8|Multiplying and dividing|Introduction to multiplication and division
+w There are {a}three plates. Each plate has {b}two cupcakes. I want to know how many there are {q}without counting one by one!
+u 👟 counting shoes|🚗 counting car wheels|🍓 sharing fruit
+d When every group {a}has the same amount, we can {b}add the same number again and again. Two, plus two, plus two.
+h First, count the groups. There are {a}four baskets. Look inside. Each one has {b}two apples. Now count by twos. {c}Two, {d}four, {e}six, {f}eight. So there are {z}eight apples altogether!
+t There are {a}two bags, and each one has {b}three candies. {o}How many altogether?
+o Three {a}plus three makes {z}six candies!
+n Add what's in both bags, {a}three plus three.
+
+@J|3 cm,4 cm*,5 cm|Measuring|Measurement
+w I found {a}two pencils. Which one is {b}longer? If you're not sure, how can you {q}find out?
+u 👕 choosing a shirt size|🌱 measuring a growing plant|🪑 building a chair
+d Measuring means finding out {a}how long something is. The tool is {b}a ruler, and the unit is the centimeter.
+h First, line up one end with {a}zero. Next, look at the other end. It stops right at {b}five. So it's {z}five centimeters long!
+t How long is {a}this crayon? Look closely at {o}the end.
+o The crayon starts at zero and ends at {a}four. So it's {z}four centimeters long!
+n Look at the number on the ruler, right at the {a}end of the crayon.
+
+@K|3 o'clock,7 o'clock*,12 o'clock|Telling time|Time
+w I'm meeting a friend at four o'clock. So I'm {a}not late, I need to know how to {q}read a clock!
+u 🏫 getting to school|📺 watching cartoons|🛏️ going to bed on time
+d A clock has two hands. {a}The short red hand points to the hour. {b}The long hand points to the minutes.
+h Look at the long hand. If it points to {a}twelve, it's exactly on the hour. Then look at the short hand. It points to {b}five. So it's {z}five o'clock!
+t The long hand is on {a}twelve, and the short hand is on seven. {o}What time is it?
+o The short hand points to {a}seven. So it's {z}seven o'clock!
+n Find the hand that is {a}short and red. The number it points to is the hour.
+
+@L|Rp5;000,Rp7;000*,Rp10;000|Money|Money
+w I want to buy {a}an ice cream for three thousand rupiah. I have {b}some money in my wallet. Do I {q}have enough?
+u 🍭 buying a snack at school|🐷 saving up|🛒 helping with the shopping
+d All money has {a}its value written on it. There are {b}coins, and there are {c}notes.
+h Start with the note that's {a}worth the most, five thousand. Then add two thousand to get {b}seven thousand. Add one thousand more to get {c}eight thousand. Altogether, that's {z}eight thousand rupiah!
+t Here is one {a}five thousand note and one {b}two thousand note. {o}How much is that?
+o Five thousand {a}plus two thousand makes {z}seven thousand rupiah!
+n Start with five thousand, then {a}add two thousand.
+
+@M|3,4*,5|Data and graphs|Data and graphs
+w My friends all like {a}different fruit. Which fruit should I bring to make {q}the most friends happy?
+u 🗳️ voting for a class leader|⚽ keeping track of goals|☀️ recording the weather
+d Data is {a}information we collect. To make it easy to read, we show it in {b}a picture or a graph.
+h Look at the pictures. Each picture means {a}one child. Three children picked apples, {b}five picked bananas, and two picked oranges. The longest row is {z}bananas. That's the favorite!
+t How many children picked {a}cats? Count {o}the pictures.
+o The cat row has {a}four pictures. So {z}four children picked cats!
+n Look only at the cat row, then {a}count the pictures.
+
+@N|3,4*,5|Shapes|Shapes and patterns
+w My hive is full of {a}hexagon rooms. Your wheels are {b}round, and your books are rectangles. Why do things have {q}different shapes?
+u 🧱 building with blocks|🎨 drawing pictures|🪁 making a kite
+d We can tell flat shapes apart by {a}their sides and {b}their corners. A side is a straight edge, and a corner is {c}where two sides meet.
+h Let's look at this triangle. {a}Count its sides. {b}One, {c}two, {d}three. It has three sides and three corners too. That's why it's called {z}a triangle!
+t Here is {a}a square. {o}How many sides does it have?
+o {a}One, two, three, four. A square has {z}four equal sides!
+n Trace {a}the edges one by one until you're back where you started.
+
+@O|1/2*,1/4,1/3|Simple fractions|Simple fractions
+w I have {a}one loaf of bread. I want to share it fairly with {b}Tito. How should I {q}cut it?
+u 🍊 splitting an orange|📄 folding paper|🍫 sharing chocolate
+d When something is cut into {a}two equal parts, each part is called {b}one half.
+h First, cut it into {a}equal parts. Next, count the pieces. There are {b}four. One piece out of four is called {z}one fourth!
+t This paper is folded into {a}two equal parts. How much of it {b}is red? {o}Take a look.
+o There are {a}two equal parts, and {b}one is red. That's {z}one half!
+n First count {a}all the parts, then count the {b}red ones.

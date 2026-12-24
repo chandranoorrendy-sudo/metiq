@@ -1,0 +1,195 @@
+# Tulisan di dalam gambar: Indonesia|Inggris. "6K:6 sisi" hanya berlaku untuk bab 6K. Angka, jam, dan rupiah diubah otomatis.
+1 benda = 1 hitungan|1 thing = 1 count
+5 ikan|5 fish
+7 bintang|7 stars
+puluhan|tens
+satuan|ones
+ratusan|hundreds
+ribuan|thousands
+satuan + satuan|ones + ones
+puluhan + puluhan|tens + tens
+8 apel|8 apples
+jam|hour
+menit|minutes
+jam tepat|on the hour
+pukul 5|5 o'clock
+pukul 7|7 o'clock
+Apel|Apples
+Pisang|Bananas
+Jeruk|Oranges
+Pisang paling banyak|Bananas win!
+Kucing|Cats
+Ikan|Fish
+Kelinci|Rabbits
+4 anak|4 children
+sisi|side
+sudut|corner
+segitiga|triangle
+4 sisi|4 sides
+4 bagian|4 parts
+semua bagian|all the parts
+diambil|parts we take
+tiga per delapan|three eighths
+pendek|short
+gram|gram
+kilogram|kilogram
+liter|liter
+berat|heavy
+25 menit|25 minutes
+pukul 3.20|3:20
+08.25|8:25
+dibayar|you pay
+harga|price
+kembalian|change
+🐠 = 5 ikan|🐠 = 5 fish
+Senin|Mon
+Selasa|Tue
+📕 = 2 buku|📕 = 2 books
+6 petak|6 squares
+12 petak|12 squares
+6 sisi|6 sides
+6K:6 sisi|6 faces
+0–4 ke bawah|0–4 round down
+5–9 ke atas|5–9 round up
+Sabtu|Saturday
+Minggu|Sunday
+lurus ke bawah|line them up
+sisa|remainder
+7 ÷ 3 = 2 sisa 1|7 ÷ 3 = 2 remainder 1
+3 sisa 2|3 remainder 2
+langkah 1|step 1
+langkah 2|step 2
+lima per enam|five sixths
+keliling|perimeter
+6J:keliling|circumference
+luas|area
+keliling = 16 cm|perimeter = 16 cm
+luas = 15 cm²|area = 15 cm²
+sejajar|parallel
+tegak lurus|perpendicular
+pas!|it fits!
+siku-siku|right angle
+garis sejajar|parallel lines
+1 jam = 60 menit|1 hour = 60 minutes
+1 menit = 60 detik|1 minute = 60 seconds
+mulai|start
+selesai|finish
+45 menit|45 minutes
+samakan satuan|same unit first
+2 m lebih panjang|2 m is longer
+Renang|Swim
+Lari|Run
+Musik|Music
+skala 5|scale: 5
+Musik = 20|Music = 20
+Renang = 15|Swim = 15
+banyak × harga|how many × price
+uang − total|money − total
+256 ribu|256 thousand
+4A:satuan|ones
+puluh ribuan|ten thousands
+tempatnya lurus|line up the places
+faktor 6: 1, 2, 3, 6|factors of 6: 1, 2, 3, 6
+kelipatan 6: 6, 12, 18, …|multiples of 6: 6, 12, 18, …
+14 lantai|14 floors
+23 jendela|23 windows
+1. bagi|1. divide
+2. kali|2. multiply
+3. kurang|3. subtract
+4. turunkan|4. bring down
+1. ( kurung )|1. ( parentheses )
+2. × dan ÷|2. × and ÷
+3. + dan −|3. + and −
+aturan: +2|rule: +2
+Sen|Mon
+Sel|Tue
+Rab|Wed
+Kam|Thu
+median = tengah|median = middle
+modus = tersering|mode = most often
+modus = 6|mode = 6
+1 hari = 24 jam|1 day = 24 hours
+3.30 sore|3:30 p.m.
+sore|afternoon
+luas A + luas B|area A + area B
+lancip|acute
+tumpul|obtuse
+kiri = kanan|left = right
+sama sisi|equilateral
+sama kaki|isosceles
+sembarang|scalene
+harga satuan|price of one
+harga ÷ banyak|price ÷ how many
+toko B lebih murah|store B is cheaper
+toko B|store B
+kira-kira 250 ÷ 20|about 250 ÷ 20
+12 bus|12 buses
+FPB|GCF
+KPK|LCM
+6 = FPB|6 = GCF
+6 buket|6 bouquets
+FPB = 4|GCF = 4
+FPB · KPK|GCF · LCM
+lebih dulu|do this first
+penyebutnya jadi 6|denominator is now 6
+penyebut 4|denominator 4
+½ dari ¾|½ of ¾
+atas × atas, bawah × bawah|top × top, bottom × bottom
+persepuluhan|tenths
+perseratusan|hundredths
+perseribuan|thousandths
+→ makin kecil|→ gets smaller
+12 kubus|12 cubes
+V = p × l × t|V = l × w × h
+luas = ½ × alas × tinggi|area = ½ × base × height
+rata-rata = 5|average = 5
+3 data|3 numbers
+banyak|many
+satu|one
+yang dicari|the one we want
+2 buku = 8.000|2 books = 8,000
+1 buku = 4.000|1 book = 4,000
+3 buku = 12.000|3 books = 12,000
+½ liter|½ liter
+ada 2|2 halves
+naik 8°|up 8°
+negatif|negative
+positif|positive
+→ makin besar|→ gets bigger
+100 km, 2 jam|100 km, 2 hours
+180 km, 3 jam|180 km, 3 hours
+2 jam|2 hours
+kecepatan|speed
+= jarak setiap 1 jam|= distance in 1 hour
+jarak ÷ waktu|distance ÷ time
+mobil lebih cepat|the car is faster
+60 km/jam|60 km/h
+km/jam|km/h
+10 dari 25|10 out of 25
+2x artinya 2 × x|2x means 2 × x
+jari-jari r|radius r
+diameter d|diameter d
+keliling = π × d|circumference = π × d
+alas × tinggi|base × height
+mean|mean
+rata-rata|average
+median|median
+di tengah|in the middle
+modus|mode
+tersering|most often
+modus = 8|mode = 8
+mustahil|impossible
+pasti|certain
+peluang =|probability =
+modal 20.000|cost 20,000
+jual 30.000|sold 30,000
+jual > modal|sold > cost
+jual < modal|sold < cost
+untung|profit
+rugi|loss
+bunga 10%|interest 10%
+modal Rp15.000|cost Rp15,000
+jual Rp20.000|sold Rp20,000
+modal 15.000|cost 15,000
+jual 20.000|sold 20,000
+untung Rp5.000|profit Rp5,000

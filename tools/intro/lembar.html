@@ -1,8 +1,8 @@
 <!DOCTYPE html><html lang="id"><head><meta charset="utf-8"><base href="../../"><title>Lembar periksa gambar pengantar</title><link rel="stylesheet" href="css/intro.css"><link href="https://fonts.googleapis.com/css2?family=Nunito:wght@700;900&display=swap" rel="stylesheet">
 <style>body{margin:0;font-family:Nunito}#s{display:grid;grid-template-columns:repeat(8,1fr);gap:3px}#s>div{font-size:10px;line-height:12px;background:#fff1cc;overflow:hidden}#s svg{width:100%;height:auto;display:block;overflow:hidden}</style></head><body><div id="s"></div>
-<script>window.METIQ_ASSET_VERSION=Date.now()</script><script src="js/mascot.js"></script><script src="js/mascot-friends.js"></script><script src="js/intro.js"></script>
+<script>window.METIQ_ASSET_VERSION=Date.now();window.METIQ_LANG=/[?&]lang=en/.test(location.search)?'en':'id'</script><script src="js/mascot.js"></script><script src="js/mascot-friends.js"></script><script src="js/intro.js"></script>
 <script>
-// ?bab=A,B : gambar akhir setiap adegan; juga menandai isi yang keluar kanvas
+// ?bab=A,B (&lang=en) : gambar akhir setiap adegan; juga menandai isi yang keluar kanvas
 const ids=(new URLSearchParams(location.search).get('bab')||'').split(',');
 METIQ_INTRO.load().then(()=>document.fonts.ready).then(()=>{const out=[];window.bad=[];
 const all=ids[0]==='semua'?Object.keys(METIQ_INTRO_TEXT):ids;

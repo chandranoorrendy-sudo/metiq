@@ -1,0 +1,131 @@
+@6A|7*,14,24|Powers and roots|Powers and roots
+w I want to make a square chessboard out of {a}sixty-four squares. {q}How many squares go on each side?
+u ♟️ making a game board|💻 learning about computers|🧊 working out the volume of a cube
+d A power is {a}a number multiplied by itself. Five squared means {b}five times five. A square root is {c}the opposite.
+h To find the square root of thirty-six, ask, {a}what number times itself makes thirty-six? Try {b}five times five, twenty-five. Too small. Try {c}six times six, thirty-six. Perfect! So the square root is {z}six!
+t What is the square root of {a}forty-nine? {o}What do you think?
+o {a}Seven times seven equals forty-nine. So the square root is {z}seven!
+n Find the number that {a}makes forty-nine when you multiply it by itself.
+
+@6B|2 × 9,2 × 3 × 3*,3 × 6|Prime factorization|Prime factorization, GCF, and LCM
+w Buildings are made of {a}bricks. So {q}what are numbers made of?
+u 🔐 keeping passwords safe|📆 matching up schedules|🎁 packing things in boxes
+d A prime number can only be divided by {a}one and itself. Some examples are {b}two, three, five, and seven. Other numbers are made by {c}multiplying primes.
+h Let's break down twelve with a factor tree. Twelve {a}divided by two is six. Six divided by two is {b}three. Three is prime, so {c}we stop. So twelve equals {z}two times two times three!
+t Which one is {a}the prime factorization {o}of eighteen?
+o Eighteen divided by two is {a}nine. Nine is {b}three times three. So it's {z}two times three times three!
+n Every factor {a}has to be prime. Nine and six {b}can still be broken down.
+
+@6C|1/6,6*,2/3|Advanced fractions and decimals|Advanced fractions and decimals
+w I have {a}three liters of honey. One small bottle holds {b}half a liter. {q}How many bottles can I fill?
+u 🍶 filling bottles|✂️ cutting fabric|🧪 measuring ingredients
+d Dividing by one half means asking, {a}how many halves fit inside? In {b}one whole, there are two. So dividing by a half is the same as {c}multiplying by two.
+h Let's work out two thirds divided by four fifths. {a}Keep the two thirds. {b}Change divide to times. {c}Flip four fifths to get five fourths. Multiply to get ten twelfths, which {z}simplifies to five sixths!
+t What is three {a}divided by one half? {o}What do you get?
+o One whole has {a}two halves. Three times two equals {z}six!
+n How many halves are in three? {a}One whole has two halves.
+
+@6D|−8,2*,8|Integers|Integers
+w At the North Pole, it can be {a}five degrees below zero. If it warms up by {b}eight degrees, {q}what's the temperature?
+u 🌡️ reading cold temperatures|🏢 riding an elevator|🤿 measuring how deep the sea is
+d Negative numbers are {a}to the left of zero, and positive numbers are {b}to the right. The further right you go, {c}the bigger the number.
+h Let's work out negative three plus five. Start at {a}negative three. Adding means jumping {b}to the right, five steps. {c}We land on two. So the answer is {z}positive two!
+t What is negative four {a}plus six? {o}What do you get?
+o Start at negative four and jump {a}right six steps. We land on {z}two!
+n Start at negative four on the number line, then {a}jump right six steps.
+
+@6E|(−2; 3)*,(3; −2),(2; −3)|Four-quadrant coordinates|Four-quadrant coordinates
+w This ship is {a}to the left of the harbor, not the right. How do we write {q}where it is?
+u 🧭 steering a ship|🎮 making video games|🌍 reading a world map
+d Now the axes keep going {a}left and down, into the negative numbers. That makes {b}four areas, called quadrants.
+h Let's find the point negative three, two. The first number is negative, so go {a}left three. The second number is positive, so go {b}up two. And the point is {z}in quadrant two!
+t What are {a}the coordinates {o}of the red point?
+o From zero, go left {a}two, so that's negative two. Then go up {b}three. So the coordinates are {z}negative two, three!
+n Going left means {a}negative. Write the across number first, then the {b}up number.
+
+@6F|50 km/h,60 km/h*,90 km/h|Rates and speed|Ratios, rates, and speed
+w A scooter goes {a}one hundred kilometers in two hours. A car goes {b}one hundred eighty kilometers in three hours. {q}Which one is faster?
+> a card 🛵 @80,80 ; a t 100_km,_2_hours 28 @255,80 ; b card 🚗 @80,185 ; b t 180_km,_3_hours 28 @255,185 ; q ask @200,265
+u 🚗 planning a trip|🏃 measuring how fast you run|🚰 filling a water tank
+d Speed is {a}how far you go in {b}one unit of time. To find it, take the distance and {c}divide by the time.
+h For the scooter, {a}one hundred divided by two is {b}fifty kilometers per hour. For the car, {c}one hundred eighty divided by three is {d}sixty kilometers per hour. So {z}the car is faster!
+t A scooter goes {a}one hundred twenty kilometers in {b}two hours. {o}What is its speed?
+o One hundred twenty {a}divided by two equals {z}sixty kilometers per hour!
+n Divide the distance by the time, {a}one hundred twenty divided by two.
+
+@6G|25%,40%*,60%|Advanced percents|Advanced percents
+w I visited {a}twenty-five flowers, and {b}ten of them were roses. {q}What percent is that?
+u 🏷️ comparing discounts|🧾 working out tax|📝 finding your test score
+d To find a percent, {a}write it as a fraction, then change the denominator to {b}one hundred.
+h What percent is three out of twenty? Write {a}three twentieths. Twenty times {b}five is one hundred. Three also gets {c}multiplied by five, so that's fifteen. Fifteen out of one hundred equals {z}fifteen percent!
+t Ten {a}out of twenty-five is {o}what percent?
+o Twenty-five {a}times four is one hundred. Ten times four is {b}forty. So it's {z}forty percent!
+n Make the denominator one hundred. Twenty-five gets {a}multiplied by four, so the top {b}gets multiplied by four too.
+
+@6H|10,13*,7|Algebraic expressions|Algebraic expressions
+w Every {a}box has the same number of candies, but I don't know how many yet. There are {b}two boxes and {c}three extra candies. {q}How do we write that?
+u 🤖 writing computer programs|📱 working out a phone plan|🔢 making formulas
+d When we don't know a number, we name it with {a}a letter, like x. Two boxes is written {b}two x. Add three candies, and it's {c}two x plus three.
+h If x equals four, what is three x plus two? {a}Swap x for four. {b}Three times four is twelve. {c}Add two. So the answer is {z}fourteen!
+t If x equals five, {a}what is {o}two x plus three?
+o {a}Two times five is ten. {b}Add three, and you get {z}thirteen!
+n Two x means {a}two times five, not twenty-five. Then {b}add three.
+
+@6I|6*,8,22|Equations|Equations and inequalities
+w I'm thinking of {a}a number. If you add five, you get {b}twelve. {q}What number am I thinking of?
+u 🕵️ solving mysteries|💵 finding a price|🎯 working out a goal
+d An equation is like {a}a balanced scale. Whatever you do to one side, {b}do to the other side too.
+h Let's find x when two x plus three equals eleven. {a}Subtract three from both sides, so two x equals {b}eight. Then {c}divide both sides by two. So x equals {z}four!
+t Look at this equation. {a}Two x equals twelve. {o}What is x?
+o {a}Divide both sides by two. Twelve divided by two means x equals {z}six!
+n Two times what number makes twelve? {a}Divide both sides by two.
+
+@6J|22 cm,44 cm*,154 cm|Angles and circles|Angles and circles
+w My wheel {a}goes around once. {q}How far do I move?
+u 🚲 measuring a wheel|🎂 decorating a cake|⌚ making a clock
+d The distance from the center to the edge is called {a}the radius. The distance from edge to edge through the center is {b}the diameter, twice the radius. The distance around the outside is {c}the circumference.
+> 0.3 shape circ 105 @130,130 #w ; a ln 0 -94 6 @130,130 #r ; a chip radius_r 22 @315,60 #r ; b ln 188 0 6 @36,130 #b ; b chip diameter_d 22 @315,125 #b ; c chip circumference 18 @315,190 #k ; b+1.5 t d_=_2_×_r 36 @200,270
+h The circumference is always {a}a little more than three times the diameter. That number is called {b}pi, about twenty-two sevenths. If the diameter is {c}seven centimeters, twenty-two sevenths times seven gives a circumference of {z}twenty-two centimeters!
+> a t circumference_=_π_×_d 32 @200,50 ; b t π_≈ 50 @130,130 #r ; b fr 22 7 42 @230,130 ; c t d_=_7_cm 38 @200,212 #b ; z chip 22_cm 42 @200,272
+t This circle's diameter is {a}fourteen centimeters. {o}What is its circumference?
+o Twenty-two sevenths {a}times fourteen. Fourteen divided by seven is two. {b}Twenty-two times two equals {z}forty-four centimeters!
+n Circumference equals pi {a}times diameter. Divide fourteen by seven first, then {b}multiply by twenty-two.
+
+@6K|15 cm²*,16 cm²,30 cm²|Area and volume|Area and volume
+w I want to {a}wrap a present shaped like a box. {q}How much wrapping paper do I need?
+u 🎁 wrapping presents|🎨 painting a room|💧 finding how much water a tub holds
+d If you unfold a box, you can see {a}six faces. Surface area is {b}the area of all six faces added together.
+h Opposite faces are {a}always the same. Each edge of this cube is {b}three centimeters. The area of one face is three times three, {c}nine. There are {d}six faces. Six times nine equals {z}fifty-four square centimeters!
+t This parallelogram has a base of {a}five and a height of {b}three centimeters. {o}What is its area?
+o The area of a parallelogram is {a}base times height. Five times three equals {z}fifteen square centimeters!
+n Imagine sliding it into a rectangle. The area is just {a}base times height.
+
+@6L|4,5*,8|Statistics|Statistics
+w My team's scores are {a}seven, eight, eight, nine, and three. How can we sum them up with {q}just one number?
+u 📝 summing up scores|📊 reading survey results|🏀 rating a player
+d There are three ways. The mean is {a}the average. The median is {b}the middle value once they're in order. The mode is {c}the one that shows up most.
+> a chip mean 26 @90,70 #r ; a t average 32 @275,70 ; b chip median 26 @90,150 #b ; b t in_the_middle 32 @275,150 ; c chip mode 26 @90,230 ; c t most_often 32 @275,230
+h Let's try it. {a}Put them in order first, three, seven, eight, eight, nine. The one in the middle is {b}eight, so that's the median. The one that shows up most is also {c}eight, so that's the mode. The total is thirty-five. {d}Divided by five, the mean is {z}seven!
+t The numbers are {a}two, five, eight, four, six. {o}What is the median?
+o Put them in order first, {a}two, four, five, six, eight. The one in the middle is {z}five!
+n Don't just pick the one in the middle. {a}Put them in order first, from smallest to largest.
+
+@6M|1/3,1/2*,1/6|Probability|Probability
+w If I {a}roll a die, could I get {b}a six? {q}How likely is it?
+u ☔ predicting the weather|🎲 playing board games|🎁 entering a prize draw
+d Probability is {a}how likely something is to happen. Zero means {b}impossible, and one means {c}certain.
+> 0.3 nl 0 1 .5 1 2 @200,110 ; b dot 0 #b ; b chip impossible 22 @80,220 #b ; c dot 1 ; c chip certain 26 @335,220 #r
+h First, count all the possible results. A die has {a}six numbers. Then count the ones we want. We want a six, and there's only {b}one. So the probability is {z}one sixth!
+> a chip 1 32 @50,80 #s ; a+.15 chip 2 32 @110,80 #s ; a+.3 chip 3 32 @170,80 #s ; a+.45 chip 4 32 @230,80 #s ; a+.6 chip 5 32 @290,80 #s ; a+.75 chip 6 32 @350,80 #s ; b chip 6 32 @350,80 #r ; z t probability_= 30 @125,195 ; z fr 1 6 58 @270,195
+t This bag has {a}two red balls and {b}two blue balls. {o}What is the probability of picking a red one?
+o There are {a}four balls altogether, and {b}two are red. Two fourths equals {z}one half!
+n Count {a}all the balls first for the bottom number. Then the {b}red balls go on top.
+
+@6N|profit Rp5;000*,loss Rp5;000,profit Rp35;000|Financial literacy|Financial literacy
+w I'm selling juice. I spent {a}twenty thousand to make it, and I earned {b}thirty thousand. Did I {q}make money or lose money?
+u 🏪 starting a small business|🏦 saving money at a bank|🛍️ finding the best price
+d If you earn {a}more than you spent, that's a profit. If you earn {b}less than you spent, that's a loss.
+h You save one hundred thousand, and the interest is {a}ten percent a year. Ten percent of one hundred thousand is {b}ten thousand. That's the interest. {c}Add it to your savings. So a year later you have {z}one hundred ten thousand rupiah!
+t It cost {a}fifteen thousand to make, and it sold for {b}twenty thousand. {o}Is that a profit or a loss, and how much?
+o It sold for more than it cost, so it's {a}a profit. Twenty thousand minus fifteen thousand is a profit of {z}five thousand rupiah!
+n Compare the selling price and the cost. Which is {a}bigger? Then find the difference.

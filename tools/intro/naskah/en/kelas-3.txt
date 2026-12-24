@@ -1,0 +1,137 @@
+@3A|60,600*,6;000|Numbers to 10,000|Numbers to 10,000
+w There are {a}three thousand, five hundred twenty-four people at the concert. See the five? {b}What is it {q}worth?
+u 🏟️ counting a crowd|⛰️ reading the height of a mountain|📆 saying what year it is
+d A four-digit number has four places, {a}thousands, {b}hundreds, {c}tens, and {d}ones. The place tells you {e}what the digit is worth.
+h Look at {a}four thousand, two hundred thirty-seven. The four is in the thousands place, so it's worth {b}four thousand. The two is in the hundreds, worth {c}two hundred. The three is in the tens, worth {d}thirty. Then seven ones. Add them all up, and you're back to {z}the same number!
+t In {a}two thousand, six hundred eighteen, {o}what is the six worth?
+o The six is in the {a}hundreds place. So it's worth {z}six hundred!
+> 0 tab thousands,hundreds,tens,ones/2,6,1,8 19 @200,110 ; a box0 76 6 @200,150 #r ; !z chip 600 48 @200,230
+n Look, {a}which place is the six in? Ones, tens, or hundreds?
+
+@3B|300,400*,350|Rounding and estimating|Rounding and estimating
+w I want to buy {a}a book for twenty-nine thousand and {b}a pencil for eleven thousand. I have forty thousand. {q}Is that enough?
+u 🛒 estimating the total at the store|⏱️ guessing how long a trip takes|🔎 checking your answers
+d An estimate is {a}an answer that's close enough. Round the numbers first so they're {b}quick to add.
+h Round two hundred seventy to the nearest hundred. It's between {a}two hundred and three hundred. Look at the {b}tens digit, which is seven. Seven is more than five, so {c}round up. That's about {z}three hundred!
+t Round {a}three hundred eighty to the nearest hundred. {o}What do you get?
+o The tens digit is {a}eight, so round up to {z}four hundred!
+n Is three hundred eighty {a}closer to three hundred, or closer to four hundred?
+
+@3C|1;590,1;690*,1;680|Adding and subtracting to 10,000|Addition and subtraction to 10,000
+w On Saturday, {a}one thousand, two hundred people came to the park. On Sunday, {b}two thousand, three hundred came. {q}How many is that altogether?
+u 🎡 counting visitors|🏃 adding up your steps|💰 counting your savings
+d It works the same way for big numbers. Line up {a}digits in the same place, one under the other. Then add {b}from right to left.
+h Start with the ones. Six plus three equals {a}nine. Four plus two equals {b}six. Three plus five equals {c}eight. Last, two plus one equals {d}three. So the answer is {z}three thousand, eight hundred sixty-nine!
+t What is {a}one thousand, two hundred seventy plus four hundred twenty? {o}What do you get?
+o Zero plus zero is zero. Seven plus two is {a}nine. Two plus four is {b}six. The answer is {z}one thousand, six hundred ninety!
+n Add each column, starting on the right. The tens are {a}seven plus two, and the hundreds are two plus four.
+
+@3D|24,28*,32|Multiplication rules|Meaning and properties of multiplication
+w Here are {a}four boxes with {b}six balls in each. If we had six boxes with four balls in each, {q}would we get the same number?
+u 📦 counting what's in the boxes|🪑 setting out chairs|🧠 doing math in your head
+d You can {a}switch the numbers around, and the answer stays the same. You can also {b}break a multiplication into {c}easier parts.
+h Let's work out seven times six. Is that tricky? Break {a}seven into five and two. Five times six equals {b}thirty. Two times six equals {c}twelve. Thirty plus twelve equals {z}forty-two!
+t What is {a}four times seven? {o}What do you get?
+o Break it up. {a}Two times seven is fourteen. Two times seven again, {b}fourteen. Together that's {z}twenty-eight!
+n Break four into two and two. {a}Two times seven, then add {b}two times seven again.
+
+@3E|48,54*,56|Times tables|Multiplication tables to 12
+w One {a}octopus has eight arms. If there are {b}six octopuses, {q}how many arms is that?
+u ⏰ reading minutes on a clock|🛒 working out prices|🎲 playing number games
+d Times tables help us {a}find answers fast. You don't have to learn them all at once. Start with {b}the ones you already know.
+h Let's find six times eight. You know {a}five times eight is forty. Just add {b}one more eight. Forty plus eight equals {z}forty-eight!
+t What is {a}six times nine? {o}What do you get?
+o Five times nine is {a}forty-five. Add {b}one more nine, and you get {z}fifty-four!
+n Start with five times nine, which is {a}forty-five. Then add {b}one more nine.
+
+@3F|3 remainder 2*,4 remainder 1,2 remainder 5|Division|Division
+w I have {a}fourteen acorns for {b}four friends. If I share them equally, will they {q}all be used up?
+u 🍬 sharing candy|🚐 splitting people into cars|📦 packing things in boxes
+d Dividing means making equal groups. Sometimes there are some {a}left over. We call that {b}the remainder.
+> 0.3 grp 3 2 🍪 @170,110 ; a e 🍪 44 @360,110 ; b chip remainder 18 @345,175 #r ; b t 7_÷_3_=_2_remainder_1 32 @200,245
+h Let's divide seventeen by five. Find the multiple of five that's {a}closest, but not bigger. {b}Three times five equals fifteen. Seventeen minus fifteen {c}leaves two. So the answer is {z}three remainder two!
+t What is {a}fourteen divided by four? {o}What do you get?
+o {a}Three times four equals twelve. Fourteen minus twelve {b}leaves two. The answer is {z}three remainder two!
+n Find the multiple of four that's closest to {a}fourteen, but not bigger. Then {b}see what's left.
+
+@3G|69*,66,96|Column multiplication and division|Column multiplication and division
+w There are {a}three hives. Each hive has {b}twenty-four bees. {q}How many bees is that altogether?
+u 📦 counting what's in the boxes|🚌 counting passengers|📖 counting pages
+d To multiply a two-digit number, {a}multiply the ones first, then {b}multiply the tens.
+h Let's work out twenty-four times three. Four times three equals twelve. {a}Write two, carry {b}one. Then two times three equals six, {c}plus one makes seven. The answer is {z}seventy-two!
+t What is {a}twenty-three times three? {o}What do you get?
+o Three times three equals {a}nine. Two times three equals {b}six. The answer is {z}sixty-nine!
+n Multiply the ones first, {a}three times three. Then the tens, {b}two times three.
+
+@3H|7,14,28*|Word problems|Word problems and missing numbers
+w Meti has {a}six shells. I have {b}three times as many. Then I give five to Nahla. {q}How many do I have left?
+u 🔍 solving puzzles|🛒 planning your shopping|🗺️ making plans
+d A two-step problem means we need to {a}work out two things. The answer from the first step helps with {b}the second step.
+h Draw {a}one bar for six. Three times as many means {b}three bars. Step one, three times six equals {c}eighteen. Step two, {d}take away the five that were given away. Eighteen minus five leaves {z}thirteen!
+t Ani has {a}seven stickers. Beni has {b}four times as many. {o}How many does Beni have?
+o There are {a}four bars, with seven in each. Four times seven equals {z}twenty-eight!
+n Beni has four bars, and each bar is worth seven. Work out {a}four times seven.
+
+@3J|5/8*,5/16,1/8|Comparing and adding fractions|Comparing and adding fractions
+w I ate {a}two sixths of a pizza. Tito ate {b}three sixths. Who ate more, and {q}how much did we eat altogether?
+u 🍕 sharing pizza|🥤 mixing drinks|⛽ reading a fuel gauge
+d When the denominators are the same, the pieces are {a}the same size. So we only need to look at {b}the numerators.
+h Let's add two sixths and three sixths. {a}Two pieces plus {b}three pieces makes five pieces. The denominator {c}stays six, because the size of the pieces hasn't changed. So the answer is {z}five sixths!
+t What is {a}two eighths plus three eighths? {o}What do you get?
+o Two pieces plus three pieces makes {a}five pieces. The denominator stays eight. So it's {z}five eighths!
+n Just add {a}the numerators. The pieces are the same size, so the denominator stays the same.
+
+@3K|10 cm,20 cm*,24 cm|Area and perimeter|Area and perimeter
+w I want to put {a}a fence around my garden, and plant {b}grass inside it. Do I work them out {q}the same way?
+u 🏡 fencing a garden|🖼️ making a picture frame|🎨 painting a wall
+d Perimeter is {a}the total length around the edge. Area is {b}how many squares fit inside.
+h This rectangle is {a}five centimeters long and {b}three centimeters wide. For the perimeter, five plus three plus five plus three equals {c}sixteen centimeters. For the area, five times three equals {z}fifteen square centimeters!
+t It's {a}six centimeters long and {b}four centimeters wide. {o}What is the perimeter?
+o Six plus four plus six plus four {a}equals {z}twenty centimeters!
+n Add up {a}all four sides, not just two.
+
+@3L|parallel lines*,perpendicular lines,crossing lines|Lines and angles|Lines, angles, and quadrilaterals
+w Train {a}tracks run side by side and never {b}meet. {q}What do we call lines like that?
+u 🏗️ building a house|🛤️ laying train tracks|📐 drawing a floor plan
+d Two lines that never meet are called {a}parallel. Two lines that make a square corner are called {b}perpendicular.
+h To check for a right angle, use {a}the corner of a piece of paper. Put it against the angle. If it {b}fits perfectly, that's {c}a right angle. Books, doors, and windows {z}all have right angles!
+t These two lines {a}never meet. {o}What are they called?
+o They're {a}always the same distance apart and never meet. They're {z}parallel lines!
+n These lines are like {a}train tracks. They're always the same distance apart.
+
+@3M|30 minutes,45 minutes*,55 minutes|Time|Time
+w The movie starts at {a}four ten and ends at {b}four fifty. {q}How long is it?
+u 🎬 watching a movie|🚌 waiting for the bus|🍳 boiling eggs
+d One hour equals {a}sixty minutes. One minute equals {b}sixty seconds. To find how long something takes, count from {c}start to finish.
+> a t 1_hour_=_60_minutes 34 @200,70 ; b t 1_minute_=_60_seconds 34 @200,140 ; c chip start 26 @90,230 #b ; c+.3 t → 60 @200,230 #r ; c+.5 chip finish 26 @310,230
+h Let's count from three fifteen to four o'clock. Start at {a}three fifteen and jump to {b}three thirty. That's fifteen minutes. Then jump to {c}four o'clock. That's thirty minutes. Altogether, that's {z}forty-five minutes!
+t Class starts at {a}eight o'clock and ends at {b}eight forty-five. {o}How long is the class?
+o The hour is the same, eight. From zero to {a}forty-five minutes. So it lasts {z}forty-five minutes!
+n The hour is the same. Just look at {a}how far the minute hand has moved.
+
+@3N|300 cm*,30 cm,3;000 cm|Length, weight, and volume|Length, weight, and volume
+w This rope is {a}two meters long, and that rope is {b}one hundred fifty centimeters. {q}Which one is longer?
+u 📏 comparing lengths|🧁 measuring for a recipe|🎒 weighing your bag
+d Before you compare, {a}use the same unit. One meter is {b}one hundred centimeters. One kilogram is {c}one thousand grams.
+h Change two meters into centimeters. To go from meters to centimeters, {a}multiply by one hundred. Two times one hundred equals {b}two hundred centimeters. Two hundred is more than one hundred fifty. So {z}the two meter rope is longer!
+t {a}Three meters is how many {o}centimeters?
+o {a}Three times one hundred equals {z}three hundred centimeters!
+n One meter is one hundred centimeters. So work out {a}three times one hundred.
+
+@3O|10,15*,20|Data and charts|Data and charts
+w I'm asking {a}one hundred dolphins about their hobbies. If each box stands for just one, {b}my chart will be so tall! {q}What can I do?
+u 📺 reading the news|🌧️ looking at rainfall|🏪 keeping track of sales
+d We use {a}a scale on the bar chart. For example, {b}each line is worth five. So the numbers {c}go up by fives.
+h First, read {a}the labels and numbers. Each line is worth five. Find the {b}music bar and look at the top. It lines up with {c}twenty. So {z}twenty dolphins like music!
+t How many like {a}swimming? Look at {o}the top of the bar.
+o The top of the swimming bar lines up with {a}fifteen. So the answer is {z}fifteen!
+n Each line is worth five. Count {a}five, ten, and so on, up to the top of the bar.
+
+@3P|Rp8;000,Rp12;000*,Rp15;000|Money|Money
+w I'm buying {a}three pastries for four thousand each. I have {b}twenty thousand. {q}How much change will I get?
+u 🏪 shopping at a store|🎁 buying a present|💡 planning your pocket money
+d When you buy {a}several of the same thing, {b}multiply the price. To find the change, {c}subtract.
+h First, find the total. {a}Three times four thousand equals {b}twelve thousand. Next, find the change. {c}Twenty thousand minus twelve thousand equals {z}eight thousand rupiah!
+t One pencil costs {a}three thousand. You buy {b}four pencils. {o}What's the total?
+o {a}Four times three thousand equals {z}twelve thousand rupiah!
+n One pencil costs three thousand. {a}Multiply that by four pencils.

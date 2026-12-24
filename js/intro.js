@@ -2,7 +2,7 @@
  *   METIQ_INTRO.has('C')                      ada pengantar untuk bab ini?
  *   METIQ_INTRO.open('C', { onStart, onClose })   dipanggil dari ketukan pengguna supaya suara boleh berbunyi
  *   METIQ_INTRO.load()                        muat teks dan gambar lebih dulu (dipanggil saat halaman bab dibuka)
- * Teks dan waktu setiap kata: js/intro-<bahasa>.js, gambar: js/intro-pics.js (keduanya dibuat tools/intro/buat-suara.py),
+ * Teks dan waktu setiap kata: js/intro-<bahasa>.js, gambar: js/intro-pics.js dan js/intro-pics-en.js (keduanya dibuat tools/intro/buat-suara.py),
  * alat gambar: js/intro-draw.js, gambar khusus: js/intro-scenes.js. Semuanya baru dimuat saat diperlukan.
  * Gambar mengikuti waktu suara: setiap gerak dihitung dari detik ke-t, jadi jeda dan ulang selalu pas.
  */
@@ -17,14 +17,14 @@
   const STEP = { why: 0, why2: 0, what: 1, how: 2, try: 3, ok: 3, no: 3, end: 3 };
   const TAIL = 0.7; // jeda setelah kalimat terakhir
   const text = () => window.METIQ_INTRO_TEXT || {};
-  const LANGS = ['id']; // tambahkan 'en' setelah js/intro-en.js dan audio/intro/en ada
+  const LANGS = ['id', 'en']; // bahasa yang punya js/intro-<bahasa>.js dan audio/intro/<bahasa>
   const GRADES = /^([A-O]|2[A-P]|3[A-P]|4[A-P]|5[A-O]|6[A-N])$/; // SD kelas 1-6
   const VER = window.METIQ_ASSET_VERSION ? '?v=' + window.METIQ_ASSET_VERSION : '';
   let loading = null;
   function load() {
     if (loading) return loading;
     const one = (f) => new Promise((ok, no) => { const s = document.createElement('script'); s.src = `js/${f}.js${VER}`; s.onload = ok; s.onerror = () => { s.remove(); no(new Error(f)); }; document.head.appendChild(s); });
-    loading = Promise.all([one('intro-' + LANG), one('intro-pics'), one('intro-scenes')]).then(() => one('intro-draw')).catch((e) => { loading = null; throw e; });
+    loading = Promise.all([one('intro-' + LANG), one(LANG === 'en' ? 'intro-pics-en' : 'intro-pics'), one('intro-scenes')]).then(() => one('intro-draw')).catch((e) => { loading = null; throw e; });
     return loading;
   }
   // [teks, waktu kata (1/100 detik), isyarat, lama] menjadi bentuk yang dipakai pemutar

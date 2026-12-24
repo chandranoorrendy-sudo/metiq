@@ -1,0 +1,144 @@
+@2A|243*,234,342|Numbers to 1,000|Numbers to 1,000
+w There are {a}three hundred twenty-five ants in my nest. That's a lot! How can we count that many {q}without getting mixed up?
+u 📖 finding a page in a book|🏃 measuring how far you run|🧱 counting bricks
+d We make groups. Ten ones make {a}one ten. Ten tens make {b}one hundred.
+h Count the biggest groups first. There are {a}three hundreds, so three hundred. There are {b}two tens, so twenty. There are {c}five ones. Put them together to get {z}three hundred twenty-five!
+t There are {a}two hundreds, {b}four tens, and {c}three ones. {o}What number is this?
+o Two hundred, {a}forty, and three. That makes {z}two hundred forty-three!
+n Write {a}the hundreds first, then the tens, and last the ones.
+
+@2B|5,6*,20|Equality|Number facts and equality
+w On this scale, the left side has {a}eight plus four. The right side only has {b}seven. {q}How much more will make it balance?
+u ⚖️ weighing groceries|🤝 sharing fairly|🎮 evening up the score
+d The equals sign doesn't mean here comes the answer. It means {a}the left and right sides are {b}the same, like a balanced scale.
+h First, work out the side that's complete. Eight plus four equals {a}twelve. The right side must also be {b}twelve. Seven plus what makes twelve? {c}Five. Now it's {z}balanced!
+t {a}Nine plus five equals eight plus {o}what number?
+o Nine plus five is {a}fourteen. Eight plus {z}six is fourteen too!
+n Work out the left side first. It makes {a}fourteen. The right side has to make fourteen too.
+
+@2C|61,71,72*|Adding to 200|Addition to 200
+w This morning I visited {a}forty-seven flowers. In the afternoon I visited {b}twenty-five more. {q}How many is that altogether?
+u 🏅 adding up points|🚌 counting passengers|📚 counting pages
+d Sometimes there are {a}more than ten ones. We can {b}trade ten ones for one ten. This is called regrouping.
+h Start with the ones. {a}Seven plus five equals twelve. Write {b}two, then {c}carry one over to the tens. Now the tens. One plus four plus two equals {d}seven. So the answer is {z}seventy-two!
+t What is {a}thirty-eight plus thirty-four? {o}What do you get?
+o Eight plus four equals twelve. {a}Write two, carry one. One plus three plus three equals {b}seven. The answer is {z}seventy-two!
+n The ones make twelve. Don't forget to {a}carry the one and add it to the tens.
+
+@2D|27*,33,37|Subtracting to 100|Subtraction to 100
+w I have {a}fifty-two shells. I gave {b}twenty-seven to a friend. {q}How many do I have left?
+u 🔋 checking how much battery is left|📅 counting the days left|🍬 counting leftover candy
+d If there {a}aren't enough ones, we can borrow. One ten is {b}traded for ten ones.
+h Start with the ones. Two minus seven, {a}not enough. So borrow one ten. {b}Five becomes four, and two becomes {c}twelve. Twelve minus seven equals {d}five. Four minus two equals {e}two. So there are {z}twenty-five left!
+t What is {a}sixty-three minus thirty-six? {o}What do you get?
+o Three isn't enough to take away six, so {a}borrow. Thirteen minus six equals {b}seven. Five minus three equals {c}two. The answer is {z}twenty-seven!
+n Three isn't enough to take away six. {a}Borrow one ten, so it becomes thirteen minus six.
+
+@2E|582*,572,682|Adding and subtracting to 1,000|Addition and subtraction to 1,000
+w The library has {a}two hundred thirty-six storybooks and {b}one hundred forty-two comics. {q}How many is that altogether?
+u 🎫 counting visitors|🧱 counting blocks|🚴 adding up distances
+d It works just like two-digit numbers. Now we have {a}ones, {b}tens, and {c}hundreds. Work from {d}right to left.
+h Ones first. Six plus two equals {a}eight. Then the tens. Three plus four equals {b}seven. Last, the hundreds. Two plus one equals {c}three. So the answer is {z}three hundred seventy-eight!
+t What is {a}three hundred forty-seven plus two hundred thirty-five? {o}What do you get?
+o Seven plus five equals twelve. {a}Write two, carry one. One plus four plus three makes {b}eight. Three plus two makes {c}five. The answer is {z}five hundred eighty-two!
+n Start with the ones. Seven plus five equals twelve, so {a}carry one to the tens.
+
+@2F|14,24*,34|Bar models|Word problems with bar models
+w I have {a}eighteen seeds. My friend Meti has {b}five more than me. {q}How many seeds does Meti have?
+u 🧮 understanding word problems|💰 comparing savings|📏 comparing heights
+d A bar model is {a}a drawing of long boxes that show amounts. The picture tells us whether to {b}add or subtract.
+h Draw {a}Tito's bar, eighteen. Meti's bar is just as long, {b}plus five more. We want to know {c}Meti's whole bar. So eighteen plus five equals {z}twenty-three!
+t Dina has {a}twenty stickers. Budi has {b}four more than Dina. {o}How many does Budi have?
+o Budi's bar is {a}twenty plus four. So Budi has {z}twenty-four stickers!
+n Look at Budi's bar. It's {a}twenty long, with four more added on.
+
+@2G|15*,8,10|Multiplication|Multiplication
+w The garden has {a}four rows of flowers. Each row has {b}five flowers. Is there a quick way to count {q}them all?
+u 🥚 counting eggs|🪑 setting out chairs|🍫 counting squares of chocolate
+d Multiplying is {a}adding the same number over and over. Five plus five plus five is written {b}three times five.
+h Let's work out four times five. Count the rows. There are {a}four. Count what's in each row. There are {b}five. Then count by fives. {c}Five, {d}ten, {e}fifteen, {f}twenty. So the answer is {z}twenty!
+t There are {a}three rows, and each row has {b}five stars. {o}What is three times five?
+o {a}Five, ten, fifteen. So three times five equals {z}fifteen!
+n Count by fives, {a}three times.
+
+@2H|3,4*,6|Division|Division
+w I have {a}twelve little fish for {b}three dolphins. To be fair, {q}how many should each dolphin get?
+u 🍕 sharing food|👫 making teams|🃏 dealing cards
+d Dividing means {a}making equal groups. {b}Eight divided by two gives {c}four in each group.
+h Let's share twelve among three. Give them out {a}one at a time, taking turns, until they're all gone. Look, each group gets {b}four. We can check with multiplication. {c}Three times four equals twelve. It works! So the answer is {z}four!
+t {a}Twenty candies are shared among {b}five children. {o}How many does each child get?
+o {a}Five times four equals twenty. So each child gets {z}four candies!
+n Think, five times what number makes {a}twenty?
+
+@2I|3/4*,1/4,4/3|Fractions|Fractions
+w My cake is cut into {a}four equal pieces. Three pieces are {b}still here. How do we write {q}how much is left?
+u 🍕 slicing a pizza|🥛 pouring half a glass|🧵 cutting ribbon
+d A fraction is written with two numbers. The bottom number shows {a}all the equal parts. The top number shows the parts we {b}take.
+h Count all the equal parts. There are {a}eight, so write that at the bottom. Count the red parts. There are {b}three, so write that at the top. So the fraction is {z}three eighths!
+t {o}How much of this bar {a}is red?
+o There are {a}four parts, and {b}three are red. So it's {z}three fourths!
+n The bottom number is for {a}all the parts. The top number is for the {b}red parts.
+
+@2J|cm*,m,kg|Length|Length (cm and m)
+w I want to build {a}a small shelf and measure {b}a soccer field. Should I use {q}the same unit for both?
+u 🚪 measuring a door|🏊 finding the length of a pool|🎀 cutting ribbon
+d We measure short things in {a}centimeters. We measure long things in {b}meters. One meter equals {c}one hundred centimeters.
+h This ribbon is {a}one hundred twenty centimeters long. Take {b}one hundred centimeters. That's one meter. What's left is {c}twenty centimeters. So its length is {z}one meter and twenty centimeters!
+t To measure {a}a pencil, which unit {o}works best?
+o A pencil is {a}short, so we use {z}centimeters!
+n A pencil is {a}very short. A meter is too long, and kilograms measure weight.
+
+@2K|g,kg*,cm|Weight and volume|Weight and volume
+w Ants like me are strong! But which is {a}heavier, {b}a watermelon or {c}a strawberry? {q}How do we measure it?
+u 🍚 buying rice|🧴 filling a water bottle|🧁 measuring flour
+d We weigh light things in {a}grams, and heavy things in {b}kilograms. Water and other liquids are measured in {c}liters.
+h Put the object on {a}one side of the scale. Add weights to {b}the other side until it balances. Here we have two kilograms and one kilogram. {c}Add them up. So it weighs {z}three kilograms!
+t Which unit is best for weighing {a}a goat? {o}What do you think?
+o A goat is {a}heavy, so we use {z}kilograms!
+n A goat is {a}heavy. Grams are too light, and centimeters measure length.
+
+@2L|3:04,3:20*,4:15|Time and calendar|Time and calendar
+w The train leaves at {a}eight fifteen. I look at {b}the clock on the wall. Is it {q}time to go yet?
+u 🚂 catching a train|📅 counting days until a holiday|🍪 baking cookies
+d For the long hand, each number on the clock is worth {a}five minutes. One means five, two means {b}ten, and three means {c}fifteen minutes.
+h Look at {a}the short hand first. It just passed eight, so the hour is eight. Then the long hand points to {b}five. Five times five equals {c}twenty-five minutes. So the time is {z}eight twenty-five!
+t The short hand is {a}just past three, and the long hand is on {b}four. {o}What time is it?
+o Four means {a}four times five, which is twenty minutes. So it's {z}three twenty!
+n The long hand is on four. Work out {a}four times five to find the minutes.
+
+@2M|Rp3;000*,Rp4;000,Rp17;000|Money|Money
+w I'm buying {a}a toy for seventeen thousand. I pay with {b}twenty thousand. {q}How much change do I get?
+u 🛍️ shopping at a store|🧾 checking your change|🐷 counting your savings
+d Change is {a}the money you pay {b}minus the price. If you pay the exact amount, {c}there's no change.
+h Count up from the price. From {a}seventeen thousand, add {b}one thousand to get eighteen thousand. Add {c}two thousand more to get twenty thousand. One thousand and two thousand, so the change is {z}three thousand rupiah!
+t A book costs {a}seven thousand rupiah. You pay {b}ten thousand. {o}How much change do you get?
+o From seven thousand to {a}ten thousand, you need {z}three thousand more. That's the change!
+n Work out ten thousand {a}minus seven thousand.
+
+@2N|8,10,12*|Data and charts|Data and charts
+w I'm counting sea animals. There are so many, {a}from fish to starfish! If I draw every single one, {q}my paper isn't big enough.
+u 🌦️ recording the weather|🏆 comparing scores|🍦 finding the favorite flavor
+d We use {a}a scale. For example, one picture can stand for {b}two things. So {c}three pictures mean six things.
+h First, read {a}the key. One picture means five fish. Next, count {b}the pictures. Monday has three pictures. Then multiply. {c}Three times five equals {z}fifteen fish!
+t One picture means {a}two books. There are {b}six pictures. {o}How many books is that?
+o Six pictures {a}times two makes {z}twelve books!
+n Each picture is worth two. Work out {a}six times two.
+
+@2O|5,6*,8|Shapes and area|Shapes, area, and patterns
+w I want to cover {a}the floor of my hive with tiles. To fit it perfectly, {q}how many tiles do I need?
+u 🧩 doing a puzzle|🎁 wrapping a present|🏠 laying tiles
+d Area is {a}how many squares it takes to cover a shape. {b}Count the squares, and that's the area.
+h Look at this rectangle. There are {a}three rows. Each row has {b}four squares. Count by fours. {c}Four, {d}eight, {e}twelve. So the area is {z}twelve squares!
+t This shape is {a}a hexagon. {o}How many sides does it have?
+o {a}Hex means six, so a hexagon has {z}six sides!
+n Count {a}the edges one by one until you get back to the start.
+
+@2P|40,50*,47|Rounding|Rounding and estimating
+w I swam {a}thirty-eight meters. When a friend asks, I say {b}about forty meters. {q}Is that okay?
+u 🛒 estimating the total at the store|👥 guessing how many people there are|🚗 estimating a distance
+d Rounding means finding {a}the ten that's {b}closest. It makes the number {c}easier to work with.
+h Let's round thirty-four. It's between {a}thirty and forty. Look at the ones. If it's {b}less than five, round down. If it's {c}five or more, round up. The ones digit is four. So it becomes {z}thirty!
+> 0.3 nl 30 40 1 10 @200,120 ; a dot 34 34 ; b chip 0–4_round_down 19 @105,205 #b ; c chip 5–9_round_up 19 @295,205 #r ; z hop 34 30 ; z t 34_≈_30 42 @200,270
+t Round {a}forty-seven to the nearest ten. {o}What do you get?
+o The ones digit is {a}seven, so round up to {z}fifty!
+n Is forty-seven {a}closer to forty, or closer to fifty?

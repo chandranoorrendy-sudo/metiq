@@ -1,0 +1,26 @@
+{
+  "C": { "title": "Addition to 10", "options": ["5", "6", "7"], "answer": 1, "labels": { "topic": "Addition" }, "say": {
+    "why": "Hi, I'm Nahla! There are {a}three mangoes in my basket. Then Mom gives me {b}two more mangoes. {q}How many mangoes do I have now?",
+    "why2": "To find out, let's learn about {f}addition. This helps with {x}counting toys, {y}counting cakes, and {z}counting friends who come to play.",
+    "what": "Adding means {join}putting together. {a}Three mangoes are put together with {b}two mangoes. We write it with a {plus}plus sign.",
+    "how": "Here's how. First, start with the bigger number, {start}three. Next, count on two steps. {h1}Four, {h2}five. The last number is the answer. So three plus two equals {ans}five!",
+    "try": "Now it's your turn! What is {a}four {p}plus {b}two? {o}How many altogether?",
+    "ok": "Great job! Start at {start}four, then {h1}five, {h2}six. The answer is {ans}six!",
+    "no": "Almost! Start at {start}four, then count on two steps. {h1}Five, {h2}six. Try again!" } },
+  "3I": { "title": "Understanding fractions", "options": ["2/3", "5/2", "2/5"], "answer": 2, "labels": { "topic": "Fractions", "den": "denominator", "num": "numerator" }, "say": {
+    "why": "Hi, I'm Nahla! I have one {m}big sweet pancake. There are {k}four friends who want some. How can we cut it into {cut}equal pieces?",
+    "why2": "One piece is smaller than one whole pancake. To write that down, we need {f}fractions. They help with {x}cutting cake, {y}measuring ingredients, and {z}telling time.",
+    "what": "A fraction shows part of one whole thing. This pancake is cut into {cut}four equal pieces. {one}One piece is called {f}one fourth, or a quarter.",
+    "how": "Here's how to write a fraction. First, count {n}all the equal parts. There are eight. Write that {den}at the bottom. It's called the denominator. Next, count the {k}red parts. There are five. Write that {num}at the top. It's called the numerator. So the fraction is {ans}five eighths!",
+    "try": "Now it's your turn! Look at {bar}this picture. How much of it is {col}red? {o}What's the fraction?",
+    "ok": "Great job! There are {n}five equal parts, and {k}two are red. So the fraction is {ans}two fifths!",
+    "no": "Almost! First count {n}all the parts for the bottom number. Then count the {k}red ones for the top number. Try again!" } },
+  "5J": { "title": "Percent", "options": ["Rp500", "Rp5,000", "Rp10,000"], "answer": 1, "labels": { "topic": "Percent", "sale": "SALE", "disc": "discount", "pay": "you pay", "of": "of" }, "say": {
+    "why": "Hi, I'm Tito! These shoes cost {p}two hundred thousand rupiah. Wow, they're {d}twenty-five percent off! So {q}how much do I have to pay?",
+    "why2": "To get it right, let's learn about {f}percents. They're everywhere. There are {x}discounts in stores, {y}phone batteries, and even {z}the chance of rain.",
+    "what": "Percent means {g}out of one hundred. Imagine one hundred little squares. Twenty-five percent means {c}twenty-five of the hundred squares. That's the same as {e}one fourth.",
+    "how": "Here's how. First, draw {bar}a bar for the full price, one hundred percent. Next, split it into {cut}four equal parts, because twenty-five percent is one fourth. Then find one part. Two hundred thousand divided by four is {one}fifty thousand. That's {disc}the discount. So you pay {ans}one hundred fifty thousand rupiah!",
+    "try": "Now it's your turn! What is {a}ten percent {b}of fifty thousand rupiah? {o}What do you get?",
+    "ok": "Great job! Ten percent means {n}one tenth. Fifty thousand divided by ten is {ans}five thousand rupiah!",
+    "no": "Almost! Ten percent means {n}one tenth. Split the bar into ten equal parts, then take {k}one part. Try again!" } }
+}

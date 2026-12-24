@@ -1,0 +1,147 @@
+@4A|7;000,70;000*,700;000|Numbers to 1,000,000|Numbers to 1,000,000
+w This trip is {a}three hundred forty-five thousand meters long. That number is {b}so long. {q}How do we read it?
+u 🏙️ reading how many people live in a city|🏠 reading prices|🛰️ learning about space
+d Count {a}three digits from the right and put a comma. Read the left group as {b}thousands, and the right group {c}the usual way.
+h Let's read this number. Put in the comma first, so it's {a}two five six, comma, seven eight zero. Read the left group, {b}two hundred fifty-six thousand. Then the right group, {c}seven hundred eighty. All done. {z}Easy, right?
+> 0.3 t 256780 60 @200,50 ~a ; a t 256,780 76 @200,70 ; b chip 256_thousand 26 @120,160 #b ; c chip 780 32 @295,160 #o ; z t 200,000_+_50,000_+_6,000_+_780 23 @200,240
+t In {a}four hundred seventy-two thousand, {o}what is the seven worth?
+o The seven is in the {a}ten thousands place. So it's worth {z}seventy thousand!
+n The seven is in the {a}ten thousands place. How many zeros come after it?
+
+@4B|61;780*,51;780,61;680|Adding and subtracting large numbers|Adding and subtracting large numbers
+w Ant City has {a}twenty-four thousand, five hundred residents. Bee City has {b}thirteen thousand, two hundred. {q}How many is that altogether?
+u 🏘️ counting people in a town|🏟️ counting a crowd|💵 adding up costs
+d The bigger the numbers, the more important it is to {a}line up the places. After that, add {b}from the ones, as usual.
+h Let's start on the right. Zero plus zero is {a}zero. Zero plus zero is {b}zero. Five plus two is {c}seven. Four plus three is {d}seven. Two plus one is {e}three. So the answer is {z}thirty-seven thousand, seven hundred!
+t What is {a}forty-five thousand, three hundred eighty plus sixteen thousand, four hundred? {o}What do you get?
+o Eight plus zero is eight. Three plus four is {a}seven. Five plus six is eleven, {b}carry one. One plus four plus one is six. So it's {z}sixty-one thousand, seven hundred eighty!
+n Careful, five thousand plus six thousand is {a}eleven thousand. {b}Carry one to the ten thousands.
+
+@4C|1; 2; 3; 6*,1; 2; 6,2; 3; 6|Factors and multiples|Factors and multiples
+w I have {a}twelve jars of honey. I want to set them out in {b}neat rows. {q}How many ways can I do it?
+u 🪑 arranging rows of chairs|📦 packing things in boxes|🔔 planning a schedule
+d A factor is a number that {a}divides another number with nothing left over. A multiple is {b}what you get when you count by a number.
+h Let's find the factors of twelve {a}in pairs. One times twelve. {b}Two times six. {c}Three times four. That's all of them. So the factors are {z}one, two, three, four, six, and twelve!
+t What are all {a}the factors {o}of six?
+o One times six, and {a}two times three. So the factors are {z}one, two, three, and six!
+n Find all the pairs. One times six, and {a}two times three. Don't leave any out.
+
+@4D|262,276*,286|Multiplication|Multiplication
+w This building has {a}fourteen floors. Each floor has {b}twenty-three windows. {q}How many windows is that?
+u 🏢 counting windows|🍫 counting what's in the boxes|🧵 working out how much fabric you need
+d Two-digit numbers can be {a}split into tens and ones. Multiply {b}each part, then {c}add them up.
+h Let's work out twenty-three times fourteen. Multiply by {a}four first. That's {b}ninety-two. Then multiply by {c}ten. That's {d}two hundred thirty. Add them together to get {z}three hundred twenty-two!
+t What is {a}twenty-three times twelve? {o}What do you get?
+o Twenty-three times two is {a}forty-six. Twenty-three times ten is {b}two hundred thirty. Together that's {z}two hundred seventy-six!
+n Split twelve into ten and two. {a}Multiply by two first, then {b}multiply by ten. After that, add them up.
+
+@4E|31,32*,42|Division|Division
+w There are {a}eighty-four pearls. They go into {b}four boxes, the same number in each. {q}How many go in each box?
+u 🎁 sharing out presents|💸 splitting a bill fairly|🚌 making equal groups
+d In long division, we work {a}from the leftmost digit. The steps are {b}divide, {c}multiply, {d}subtract, then {e}bring down.
+h Let's divide seventy-two by three. Seven divided by three gives {a}two. Two times three is {b}six, with one left. {c}Bring down the two to make twelve. Twelve divided by three gives {d}four. So the answer is {z}twenty-four!
+t What is {a}sixty-four divided by two? {o}What do you get?
+o Sixty divided by two is {a}thirty. Four divided by two is {b}two. So the answer is {z}thirty-two!
+n Split it into sixty and four. Divide {a}each one by two.
+
+@4F|20,14*,24|Order of operations|Multi-step problems and order of operations
+w Two friends work out {a}two plus three times four. One says {b}twenty, and the other says {c}fourteen. {q}Who is right?
+u 🛒 adding up your shopping|🎮 working out a score|🤖 writing computer programs
+d So that everyone gets the same answer, there are {a}rules. First, {b}anything in parentheses. Second, {c}multiply and divide. Last, {d}add and subtract.
+h Back to our problem. There's a plus and a times. {a}Multiply first. Three times four equals {b}twelve. Then {c}add two. Two plus twelve equals {z}fourteen!
+t What is {a}twenty minus three times two? {o}What do you get?
+o Multiply first. {a}Three times two equals six. Twenty minus six equals {z}fourteen!
+n Remember, {a}multiplying comes before subtracting.
+
+@4G|17,18,19*|Number patterns|Number patterns
+w On the first day {a}three flowers bloomed, then {b}five, then {c}seven. {q}How many will bloom tomorrow?
+u 📅 working out a schedule|🎵 following a rhythm|🧶 knitting a design
+d A number pattern follows {a}a rule. If you know the rule, you can {b}find the next number.
+h Look at this pattern, five, nine, thirteen. Find {a}the difference. From five to nine is {b}plus four. From nine to thirteen is also {c}plus four. So next is thirteen plus four, {z}seventeen!
+t This pattern goes {a}four, nine, fourteen. {o}What comes next?
+o The difference is {a}always five. Fourteen plus five equals {z}nineteen!
+n Find {a}the difference between two numbers next to each other. What is nine minus four?
+
+@4H|2/8,4/8*,1/8|Equivalent fractions|Equivalent fractions and mixed numbers
+w I ate {a}half a cake. Tito ate {b}two fourths of a cake the same size. {q}Who ate more?
+u 🍰 cutting a cake|🧪 measuring ingredients|🎼 reading music
+d Equivalent fractions {a}look different, but they're {b}the same size. One half equals two fourths, and that equals {c}four eighths.
+h Here's the trick. Multiply {a}the top and bottom by {b}the same number. Take two thirds. The top times two is {c}four. The bottom times two is {d}six. So two thirds equals {z}four sixths!
+t One half {a}equals how many {o}eighths?
+o Two times four is eight. {a}One times four is four. So one half equals {z}four eighths!
+n Two times four is eight. So {a}the top gets multiplied by four too.
+
+@4I|2/5,6/5*,3/15|Fraction operations|Fraction operations
+w Every day I drink {a}two fifths of a bottle of honey. In {b}three days, {q}how many bottles is that?
+u 🍯 scaling a recipe|🏃 adding up how far you ran|🎀 measuring ribbon
+d Multiplying a fraction by a whole number is just {a}adding it again and again. You only multiply {b}the numerator.
+h When the denominators are different, {a}make them the same first. Take one half plus one fourth. One half is the same as {b}two fourths. Two fourths {c}plus one fourth equals {z}three fourths!
+t What is three {a}times two fifths? {o}What do you get?
+o {a}Three times two equals six. The denominator stays five. So it's {z}six fifths!
+n Just multiply {a}the numerator. The denominator doesn't change.
+
+@4J|0.3,0.7*,7.0|Decimals|Decimals
+w I'm {a}zero point three centimeters tall. Wait, why is there {b}a dot in the number? {q}What does it mean?
+u ⚖️ reading a scale|🏃 timing a race|🌡️ taking your temperature
+d Decimals are {a}another way to write tenths. Three tenths is written {b}zero point three.
+h Which is bigger, zero point five or zero point three five? Add a zero so {a}they're the same length, zero point five zero. Compare {b}the tenths. Five is more than three. So {z}zero point five is bigger!
+t How do we write {a}seven tenths {o}as a decimal?
+o Seven {a}tenths goes right after the decimal point. So it's {z}zero point seven!
+n Tenths are written {a}one place after the decimal point.
+
+@4K|4,6*,9|Data and statistics|Data and statistics
+w Every morning I write down {a}the sea temperature. I want to know, is it {b}going up or {q}going down?
+u 🌡️ tracking the temperature|🌱 recording how a plant grows|🏅 looking at your scores
+d A line graph shows {a}how something changes over time. The median is {b}the middle value, and the mode is {c}the value that shows up most.
+> a lin 1:2,2:4,3:3,4:5 1 @200,110 *.8 ; b chip median_=_middle 16 @100,265 #b ; c chip mode_=_most_often 16 @300,265
+h Let's find the median of these five numbers. {a}Put them in order first, from smallest to largest. {b}Two, three, five, seven, eight. Then take the one {c}right in the middle. The median is {z}five!
+t The scores are {a}four, six, six, nine. {o}What is the mode?
+o The mode is the one that shows up most. {a}Six shows up twice. So the mode is {z}six!
+n Look for the number that {a}shows up the most.
+
+@4L|14:00,16:00*,18:00|Time and units|Time and measures
+w My boat ticket says {a}fifteen thirty. But the clock on the wall only goes up to {b}twelve! {q}What time is that?
+u ✈️ reading a timetable|🍳 following a recipe|🗺️ measuring distances
+d A day has {a}twenty-four hours. After twelve noon, we {b}keep counting, thirteen, fourteen, and so on.
+h Let's change fifteen thirty. Take away {a}twelve. Fifteen minus twelve equals {b}three. The minutes {c}stay at thirty. So it's {z}three thirty in the afternoon!
+t How do you write {a}four in the afternoon {o}in twenty-four hour time?
+> 0.3 clock 4 0 90 @130,130 ; a chip afternoon 22 @318,130 #o ; o ask @200,265
+o It's the afternoon, so {a}four plus twelve equals {z}sixteen!
+n For the afternoon and evening, {a}add twelve.
+
+@4M|24 m²,28 m²*,40 m²|Area and perimeter|Area and perimeter
+w This floor is {a}shaped like the letter L. I want to put down {b}a carpet. How do I find {q}its area?
+u 🏠 laying carpet|🌾 measuring a field|🧱 counting tiles
+d A tricky shape can be {a}cut into rectangles. Find the area of {b}each part, then {c}add them up.
+h Cut it into two parts. Part A is {a}two by five meters, so its area is {b}ten. Part B is {c}four by three meters, so its area is {d}twelve. Ten plus twelve equals {z}twenty-two square meters!
+t Part A is {a}sixteen square meters, and part B is {b}twelve square meters. {o}What is the total area?
+o Just add them. {a}Sixteen plus twelve equals {z}twenty-eight square meters!
+n The total area is the area of A {a}plus the area of B.
+
+@4N|40°,50°*,60°|Angles and directions|Angles and directions
+w When I fly, I {a}turn to the right. Is it a small turn or {b}a big one? {q}How do we measure it?
+u 🧭 finding your way|🛹 riding a skateboard|⚽ aiming a ball
+d We measure angles in {a}degrees. A right angle is {b}ninety degrees. Smaller than that is {c}acute, and bigger than that is {d}obtuse.
+h These two angles make {a}a straight line. A straight line is {b}one hundred eighty degrees. We already know one of them, {c}one hundred twenty. Just subtract. One hundred eighty minus one hundred twenty equals {z}sixty degrees!
+t This right angle is split in two. One part is {a}forty degrees. {o}How big is the other part?
+o A right angle is ninety degrees. {a}Ninety minus forty equals {z}fifty degrees!
+n A right angle is {a}ninety degrees. Take away forty.
+
+@4O|2,4*,8|Triangles and symmetry|Triangles, quadrilaterals, and symmetry
+w My left and right wings {a}look exactly the same! Fold them down the middle, and {b}they match perfectly. What else {q}is like that?
+u 🦋 exploring nature|✂️ cutting paper shapes|🏛️ designing buildings
+d That fold line is called {a}a line of symmetry. When you fold along it, the two halves {b}match up exactly.
+h We can name a triangle by its sides. If {a}all three sides are equal, it's equilateral. If {b}two sides are equal, it's isosceles. If {c}they're all different, it's {z}scalene!
+t How many lines {a}of symmetry {o}does this square have?
+o Up and down, side to side, and {a}two diagonals. Altogether, that's {z}four!
+n Try folding it up and down, then side to side. Don't forget the {a}diagonal folds from corner to corner.
+
+@4P|store A,store B*,same price|Money skills|Money and financial literacy
+w Store A sells {a}three juices for nine thousand. Store B sells {b}five juices for ten thousand. {q}Which is the better deal?
+u 🛒 finding the best price|🐷 planning your savings|🎒 buying school supplies
+d To be fair, compare {a}the price of just one. To find it, take the price and {b}divide by how many there are.
+> a chip price_of_one 34 @200,80 ; b t price_÷_how_many 38 @200,180
+h Let's find the price of one juice. Store A, nine thousand {a}divided by three is {b}three thousand. Store B, ten thousand {c}divided by five is {d}two thousand. So {z}store B is cheaper!
+t Store A sells {a}two loaves for eight thousand. Store B sells {b}three loaves for nine thousand. {o}Which is cheaper?
+o At store A, one loaf is {a}four thousand. At store B, one loaf is {b}three thousand. So {z}store B is cheaper!
+n Find the price of {a}one loaf at each store, then compare.

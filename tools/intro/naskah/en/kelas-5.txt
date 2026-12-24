@@ -1,0 +1,128 @@
+@5A|300,3;000*,30;000|Powers of ten|Large numbers and powers of ten
+w A big city can have {a}ten million people. That's {b}so many zeros! Is there {q}a shorter way to write it?
+u 🌍 reading populations|🔭 measuring how far away planets are|💻 reading file sizes
+d A power of ten is {a}ten multiplied by itself again and again. Ten to the third power means {b}ten times ten times ten, which is {c}one thousand.
+h The little number at the top tells you {a}how many zeros. Ten to the fourth power has four zeros, so it's {b}ten thousand. For five times ten to the fourth power, {c}write five, then {d}add four zeros. So the answer is {z}fifty thousand!
+t What is three {a}times ten to the third power? {o}What do you get?
+o Ten to the third power is {a}one thousand. Three times one thousand equals {z}three thousand!
+n The third power means {a}three zeros after the one.
+
+@5B|13*,12,15|Multiplication and division|Multiplication and division
+w There are {a}two hundred fifty-two students going on a trip. One bus holds {b}twenty-one students. {q}How many buses do we need?
+u 🚌 renting buses|📦 packing orders|🧾 working out costs
+d Dividing by a two-digit number is easier if you {a}estimate first. Twenty-one is {b}about twenty.
+h Look at twenty-five first. Twenty-one fits {a}once, with {b}four left over. Bring down the two to make {c}forty-two. Twenty-one fits {d}twice, exactly. So we need {z}twelve buses!
+> 0.3 t 252_÷_21 48 @200,40 ; a col 252/−21. 44 @110,130 ; a t 1 60 @260,110 #r ; c col -..42/.−42 44 @110,230 #b ; d t 2 60 @300,110 #b ; z chip 12_buses 30 @305,215
+t What is one hundred fifty-six {a}divided by twelve? {o}What do you get?
+o {a}Ten times twelve is one hundred twenty. That leaves thirty-six, which is {b}three times twelve. So the answer is {z}thirteen!
+n Start with {a}ten times twelve. Then see {b}how many more twelves fit in what's left.
+
+@5C|2,4*,6|GCF and LCM|GCF and LCM
+w I have {a}twelve red flowers and {b}eighteen yellow flowers. I want to make bouquets that are all the same. {q}What's the most I can make?
+u 💐 making gift bags|🚨 timing blinking lights|📆 planning a chore chart
+d To {a}split things into equal groups, we use the GCF, the greatest common factor. To find {b}when things line up again, we use the LCM, the least common multiple.
+h The factors of twelve are {a}one, two, three, four, six, and twelve. The factors of eighteen are {b}one, two, three, six, nine, and eighteen. The {c}biggest one they share is six. So we can make {z}six bouquets!
+t What is the GCF of {a}eight and twelve? {o}What do you think?
+o The factors of eight are {a}one, two, four, and eight. Twelve {b}also has one, two, and four. The biggest is {z}four!
+n Write the factors of {a}both numbers, then {b}find the biggest one they share.
+
+@5D|26,20*,13|Expressions|Expressions and order of operations
+w I'm buying {a}three packs. Each pack has {b}two pencils and one book. How can I write that in {q}one line of math?
+u 🎮 making games|🧮 using a calculator|💰 adding up your shopping
+d An expression is {a}a line of math without an equals sign. {b}Parentheses mean do this part {c}first.
+h Let's work out two times, open parenthesis, seven minus three, close parenthesis, plus five. {a}Parentheses first. Seven minus three {b}equals four. Then multiply. {c}Two times four is eight. Last, add five to get {z}thirteen!
+t Four times, {a}open parenthesis, two plus three, close parenthesis. {o}What do you get?
+o Parentheses first. {a}Two plus three is five. Four times five equals {z}twenty!
+n Do the part {a}in parentheses first, then multiply.
+
+@5E|2/5,5/6*,1/6|Adding and subtracting fractions|Adding and subtracting fractions
+w I'm mixing {a}half a cup of honey with {b}a third of a cup of milk. {q}How many cups is that?
+u 🧁 mixing batter|⏳ adding up time|🪵 measuring wood
+d The pieces are {a}different sizes, so we can't add them yet. We need to {b}make the denominators the same first.
+h Let's add one half and one fourth. Find a number that both two and four go into, and that's {a}four. One half becomes {b}two fourths. Now add. Two fourths {c}plus one fourth equals {z}three fourths!
+> 0.3 fr 1 2 50 @90,80 ; 0.3 t + 46 @145,80 ; 0.3 fr 1 4 50 @200,80 #b ; b fr 2 4 50 @90,210 ; c t + 46 @145,210 ; c fr 1 4 50 @200,210 #b ; z t = 46 @255,210 ; z fr 3 4 50 @315,210 #t ; a chip denominator_4 18 @310,80
+t What is one half {a}plus one third? {o}What do you get?
+o The denominator becomes six. {a}Three sixths plus {b}two sixths equals {z}five sixths!
+n Change both to sixths first. One half becomes {a}three sixths, and one third becomes {b}two sixths.
+
+@5F|2/8,3/8*,4/6|Multiplying and dividing fractions|Multiplying and dividing fractions
+w There's {a}three fourths of a pizza left. I eat {b}half of that. How much of the whole pizza {q}did I eat?
+u 🍕 sharing leftovers|📐 shrinking a picture|🧪 cutting a recipe in half
+d Multiplying fractions means taking {a}a part of a part. {b}One half of one third is {c}one sixth.
+h It's easy. {a}Top times top, bottom times bottom. Let's do two thirds times four fifths. {b}Two times four is eight. {c}Three times five is fifteen. So the answer is {z}eight fifteenths!
+t What is one half {a}times three fourths? {o}What do you get?
+o {a}One times three is three. {b}Two times four is eight. So the answer is {z}three eighths!
+n Multiply {a}top times top, then {b}bottom times bottom.
+
+@5G|3.2*,3.3,4|Understanding decimals|Understanding decimals
+w The first runner's time is {a}nine point five eight seconds. The second runner's time is {b}nine point six seconds. {q}Who is faster?
+u 🏃 comparing race times|💊 measuring medicine|🔬 measuring tiny things
+d After the decimal point come {a}tenths, {b}hundredths, then {c}thousandths. The further right you go, {d}the smaller the value.
+h Compare nine point five eight and nine point six. The first digit is the same, {a}nine. Look at {b}the tenths, five and six. {c}Five is smaller. So nine point five eight is {z}smaller, and that means faster!
+t Round {a}three point two four to the nearest tenth. {o}What do you get?
+o Look at the hundredths, {a}four. It's less than five, so round down to {z}three point two!
+n Look at the digit {a}after the tenths. Five or more, round up. Less than five, round down.
+
+@5H|3.75*,37.5,3.30|Decimal operations|Decimal operations
+w I'm buying {a}two point five kilograms of apples and {b}one point two five kilograms of oranges. {q}How much is that altogether?
+u ⚖️ weighing fruit|⛽ filling up with gas|📏 joining pieces of rope
+d The key is to {a}line up the decimal points. If the lengths are different, {b}add a zero at the end. The value {c}doesn't change.
+h Let's work out three point four minus one point two five. Write {a}three point four zero. Zero isn't enough, so {b}borrow. Ten minus five is {c}five. Three minus two is {d}one. Three minus one is two. So the answer is {z}two point one five!
+t What is two point five {a}plus one point two five? {o}What do you get?
+o Two point five is the same as {a}two point five zero. Add one point two five, and you get {z}three point seven five!
+n Line up the decimal points, and {a}add a zero to the end of two point five.
+
+@5I|1 : 2,2 : 3*,3 : 2|Ratios|Ratios
+w To make a tasty drink, {a}one glass of syrup is mixed with {b}four glasses of water. If I make more, how do I keep {q}the taste the same?
+u 🥤 mixing drinks|🎨 mixing paint|🗺️ reading a map scale
+d A ratio {a}compares two amounts. Two apples and three oranges is written {b}two to three.
+h Ratios can be simplified, just like fractions. Take six to eight. {a}Divide both by the same number, {b}two. Six divided by two is {c}three. Eight divided by two is {d}four. So the ratio is {z}three to four!
+t There are {a}four red balls and {b}six blue balls. {o}What is the simplest ratio?
+o Four to six. {a}Divide both by two. That gives {z}two to three!
+n Divide both by the same number. Four and six {a}can both be divided by two.
+
+@5K|(2; 3)*,(3; 2),(2; 2)|The coordinate plane|The coordinate plane
+w I found {a}treasure on the sea floor! How do I tell my friends {q}exactly where it is?
+u 🗺️ reading a map|🎮 moving a game character|♟️ playing chess
+d A coordinate plane has two number lines. The one {a}going across is the x-axis, and the one {b}going up is the y-axis. Every point is written with {c}two numbers.
+h Let's find the point four, two. Start {a}at zero. For the first number, move {b}right four. For the second number, go {c}up two. And {z}there's the point!
+t What are {a}the coordinates {o}of the red point?
+o From zero, go right {a}two, then up {b}three. So the coordinates are {z}two, three!
+n Count to the {a}right first, then {b}up. Don't mix them up.
+
+@5L|9 cm³,24 cm³*,26 cm³|Volume|Volume of cubes and cuboids
+w I want to fill {a}this box with sugar shaped like {b}little cubes. {q}How many will fit?
+u 📦 filling a box|🐠 filling an aquarium|🧊 making ice cubes
+d Volume is {a}how many unit cubes it takes to {b}fill a space completely.
+h Count one layer first. It's four long and three wide, so one layer has {a}twelve cubes. It's {b}two layers high. Twelve times two equals {c}twenty-four. So volume equals {z}length times width times height!
+t This box is {a}four long, {b}three wide, and {c}two centimeters high. {o}What is its volume?
+o {a}Four times three is twelve. {b}Twelve times two equals {z}twenty-four cubic centimeters!
+n Multiply all three. {a}Length times width, {b}then times height.
+
+@5M|12 cm²*,24 cm²,10 cm²|Triangles and angles|Triangles and angles
+w I want to make {a}a triangle flag out of cloth. {q}How much cloth do I need?
+u 🚩 making flags|⛵ making a sail|🏠 designing a roof
+d Look at this rectangle. If you {a}cut it from corner to corner, you get {b}two matching triangles. So the area of a triangle is {c}half of the rectangle!
+h The base is {a}six, and the height is {b}five centimeters. Multiply first. Six times five is {c}thirty. Then {d}divide by two to get {z}fifteen square centimeters!
+t The base is {a}six, and the height is {b}four centimeters. {o}What is the area of the triangle?
+o Six times four is {a}twenty-four. {b}Divide by two to get {z}twelve square centimeters!
+n Don't forget to {a}divide by two, because a triangle is {b}half a rectangle.
+
+@5N|6,7*,8|Averages and charts|Averages and charts
+w Today I caught {a}three fish, yesterday {b}seven, and the day before {c}five. If every day were the same, {q}how many would that be per day?
+u 📝 finding your average score|⚽ rating a player|🌧️ recording rainfall
+d Finding an average is like {a}leveling out stacks. The tall ones {b}give to the short ones, until {c}they're all the same.
+h First, add them all up. Three plus seven plus five equals {a}fifteen. Second, count how many numbers there are. {b}There are three. Third, divide. {c}Fifteen divided by three equals {z}five!
+t The scores are {a}six, seven, and eight. {o}What is the average?
+o The total is {a}twenty-one. {b}Divided by three, that's {z}seven!
+n {a}Add all three first, then {b}divide by three.
+
+@5O|Rp6;000,Rp12;000*,Rp18;000|Units, time, and money|Units, time, and money
+w Three kilograms of rice cost {a}forty-five thousand. I only need {b}two kilograms. {q}How much will that cost?
+u 🍚 buying groceries|🚿 working out how much water you use|⏱️ planning travel time
+d Use {a}the unit method. First find the value of {b}one. After that, it's easy to find {c}any amount.
+h Three kilograms cost forty-five thousand. {a}Divide by three first, so one kilogram is {b}fifteen thousand. Then {c}multiply by two. So two kilograms cost {z}thirty thousand rupiah!
+t Two books cost {a}eight thousand. {o}How much would {b}three books cost?
+> 0.3 t 📘📘 60 @110,90 ; a t =_Rp8,000 34 @290,90 ; b t 📘📘📘 60 @120,170 ; b t =_? 46 @270,170 ; o ask @200,250
+o One book is {a}four thousand. {b}Times three makes {z}twelve thousand rupiah!
+n Find the price of {a}one book first, then {b}multiply by three.

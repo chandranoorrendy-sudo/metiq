@@ -42,7 +42,8 @@
       S.to(n, 0.1, { x: 200 + Math.cos(a) * d * 1.25, y: 140 + Math.sin(a) * d * 0.85, s: 1, r: i * 40 + 200 }, 1.1);
     }
     S.pop(`<circle r="62" fill="${K.yel}"/><circle r="50" fill="#ffdf85"/>` + line('M-24 2L-7 20L26-18', K.ink, 12), 200, 132, 0.15);
-    S.pop(chip(data.title, 24, K.teal), 200, 236, 0.6);
+    const n = data.title.length, z = Math.min(24, 350 / (n * 0.54)); // judul panjang dikecilkan supaya muat
+    S.pop(chip(data.title, z, K.teal, K.w, Math.min(384, n * z * 0.62 + 34)), 200, 236, 0.6);
   };
 
   /* ---------- C: Penjumlahan sampai 10 ---------- */
@@ -156,10 +157,11 @@
   /* ---------- 5J: Persen ---------- */
   const shoe = `<path d="M-92 26C-96-6-92-40-84-54C-70-46-50-46-36-58C-20-32 6-14 44-8C78-3 92 8 92 28Z" fill="${K.blue}"/><path d="M-84-54C-70-46-50-46-36-58L-24-40C-46-28-70-28-88-34Z" fill="#2b66c4"/><path d="M58-5C80 0 92 10 92 28H54C50 14 50 4 58-5Z" fill="#fff"/><path d="M-60 20C-30 20 0 4 14-10" fill="none" stroke="#fff" stroke-width="9" stroke-linecap="round"/><path d="M-19-28L-32-16M-3-18L-15-5M14-10L4 3" stroke="#fff" stroke-width="5" stroke-linecap="round"/><rect x="-98" y="25" width="196" height="19" rx="9" fill="#fff"/><path d="M-90 38H90" stroke="#d5dfe8" stroke-width="4" stroke-linecap="round"/>`;
   const burst = (r) => { let d = ''; for (let i = 0; i < 28; i++) { const [x, y] = pt(i % 2 ? r : r * 0.86, (i / 28) * 2 * Math.PI); d += (i ? 'L' : 'M') + x.toFixed(1) + ' ' + y.toFixed(1); } return `<path d="${d}Z" fill="${K.red}"/>`; };
+  const N = (v) => (window.METIQ_LANG === 'en' ? v.replace(/(\d)\.(\d{3})/g, '$1,$2') : v); // Rp50.000 atau Rp50,000
   X['5J'] = {
     why(S, L) {
       const s = S.add(shoe, { x: -140, y: 168 }); S.to(s, 0.5, { x: 176 }, 0.9, 'back'); S.sfx(0.5, 'whoosh');
-      const p = S.pop(chip('Rp200.000', 28, '#fff', K.ink), 176, 262, S.at('p'), 'pop');
+      const p = S.pop(chip(N('Rp200.000'), 28, '#fff', K.ink), 176, 262, S.at('p'), 'pop');
       const b = S.pop(burst(62) + `<g transform="translate(0 -17)">${T(L.sale, 18, '#fff')}</g><g transform="translate(0 12)">${T('25%', 34, '#fff')}</g>`, 318, 82, S.at('d'), 'win'); b.base.r = -30; S.to(b, S.at('d'), { r: 8 }, 0.6, 'back');
       S.draw(line('M98 266L254 258', K.red, 6), S.at('q', -0.3), 0.3); S.pop(ask, 318, 262, S.at('q'), 'pop'); S.pulse(p, S.at('q'), 1.05);
     },
@@ -179,27 +181,27 @@
       const x0 = 30, W = 340, y = 116, q = W / 4;
       const b = S.add(rect(0, 0, W, 66, K.mint, 10), { x: x0, y, o: 0 }); S.to(b, S.at('bar'), { o: 1 }, 0.3); S.sfx(S.at('bar'), 'whoosh');
       S.draw(line(`M${x0} ${y - 12}Q${x0} ${y - 26} ${x0 + 14} ${y - 26}H${x0 + W - 14}Q${x0 + W} ${y - 26} ${x0 + W} ${y - 12}`, K.ink, 4), S.at('bar', 0.4), 0.7);
-      S.pop(T('100% = Rp200.000', 27), 200, y - 54, S.at('bar', 0.9), 'pop');
+      S.pop(T(N('100% = Rp200.000'), 27), 200, y - 54, S.at('bar', 0.9), 'pop');
       const red = S.add(rect(0, 0, q, 66, K.red, 10), { x: x0, y, o: 0 }); S.to(red, S.at('disc'), { o: 1 }, 0.3);
       S.draw(line([1, 2, 3].map((i) => `M${x0 + i * q} ${y}V${y + 66}`).join(''), '#fff', 6), S.at('cut'), 0.5); S.sfx(S.at('cut'), 'cut'); S.sfx(S.at('cut', 0.25), 'cut');
-      for (let i = 0; i < 4; i++) { const n = S.pop(T('25%', 24), x0 + q * (i + 0.5), y + 33, S.at('cut', 0.5 + i * 0.18), 'n' + i); S.hide(n, S.at('one', -0.1)); S.pop(T('50.000', 21), x0 + q * (i + 0.5), y + 33, S.at('one', i * 0.12), i ? null : 'pop'); }
-      S.pop(chip(L.disc, 20, K.red, '#fff', 88), x0 + q / 2, y + 92, S.at('disc'), 'pop');
+      for (let i = 0; i < 4; i++) { const n = S.pop(T('25%', 24), x0 + q * (i + 0.5), y + 33, S.at('cut', 0.5 + i * 0.18), 'n' + i); S.hide(n, S.at('one', -0.1)); S.pop(T(N('50.000'), 21), x0 + q * (i + 0.5), y + 33, S.at('one', i * 0.12), i ? null : 'pop'); }
+      S.pop(chip(L.disc, Math.min(20, 128 / L.disc.length), K.red, '#fff', 88), x0 + q / 2, y + 92, S.at('disc'), 'pop');
       const a = S.at('ans'), xa = x0 + q + 4;
       S.draw(line(`M${xa} ${y + 78}Q${xa} ${y + 92} ${xa + 14} ${y + 92}H${x0 + W - 14}Q${x0 + W} ${y + 92} ${x0 + W} ${y + 78}`, K.teal, 5), a, 0.5);
-      S.pop(T(L.pay, 22, K.teal), x0 + q * 2.5, y + 114, a); S.pop(chip('Rp150.000', 34, K.teal), x0 + q * 2.5, y + 158, a, 'win');
+      S.pop(T(L.pay, 22, K.teal), x0 + q * 2.5, y + 114, a); S.pop(chip(N('Rp150.000'), 34, K.teal), x0 + q * 2.5, y + 158, a, 'win');
     },
-    try(S, L) { S.pop(T('10%', 72, K.red), 200, 84, S.at('a'), 'pop'); S.pop(T(`${L.of} Rp50.000`, 38), 200, 158, S.at('b'), 'pop'); S.pop(ask, 200, 234, S.at('o'), 'pop'); },
+    try(S, L) { S.pop(T('10%', 72, K.red), 200, 84, S.at('a'), 'pop'); S.pop(T(N(`${L.of} Rp50.000`), 38), 200, 158, S.at('b'), 'pop'); S.pop(ask, 200, 234, S.at('o'), 'pop'); },
     ok(S, L) { ten(S, L, true); }, no(S, L) { ten(S, L, false); },
   };
   // batang 10 bagian; satu bagian = 10%
   function ten(S, L, ans) {
     const x0 = 30, w = 34, y = 124, k = ans ? S.at('n', 0.8) : S.at('k');
-    S.pop(T(`10% ${L.of} Rp50.000`, 30), 200, 44, 0.01);
-    S.pop(T('100% = Rp50.000', 20), 200, 96, 0.4);
+    S.pop(T(N(`10% ${L.of} Rp50.000`), 30), 200, 44, 0.01);
+    S.pop(T(N('100% = Rp50.000'), 20), 200, 96, 0.4);
     S.add(rect(x0, y, w * 10, 60, K.mint, 8)); const r = S.add(rect(x0, y, w, 60, K.red, 8), { o: 0 }); S.to(r, k, { o: 1 }, 0.3); S.sfx(k, 'pop');
     S.draw(line(Array.from({ length: 9 }, (_, i) => `M${x0 + (i + 1) * w} ${y}V${y + 60}`).join(''), '#fff', 4), S.at('n'), 0.6); S.sfx(S.at('n'), 'cut');
     S.pop(T('10%', 20, K.red), x0 + w / 2 + 2, y + 80, k);
     S.draw(line(`M${x0 + w / 2} ${y + 98}V${y + 122}H${ans ? 118 : 164}`, K.red, 4), k + 0.3, 0.4);
-    S.pop(ans ? chip('Rp5.000', 34, K.teal) : ask, 200, y + 122, ans ? S.at('ans') : k + 0.6, ans ? 'win' : 'pop');
+    S.pop(ans ? chip(N('Rp5.000'), 34, K.teal) : ask, 200, y + 122, ans ? S.at('ans') : k + 0.6, ans ? 'win' : 'pop');
   }
 })();

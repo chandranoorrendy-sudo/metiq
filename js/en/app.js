@@ -802,7 +802,7 @@
       ${chest}`, 'belajar');
     setTimeout(() => { const c = document.querySelector('.quest.cur'); if (c && c.getBoundingClientRect().bottom > innerHeight - 110) c.scrollIntoView({ block: 'center' }); }, 80);
     if (window.METIQ_INTRO.has(u.id)) {
-      document.querySelector('.place-hero').insertAdjacentHTML('afterend', `<button class="qlesson intro-entry" data-act="intro" data-u="${u.id}"><span class="em">🎬</span><span class="grow"><b>Tonton pengantar</b><small>Kenapa kita belajar ini dan bagaimana caranya</small></span><u aria-hidden="true">›</u></button>`); // di luar templat agar kunci terjemahan tidak bergeser
+      document.querySelector('.place-hero').insertAdjacentHTML('afterend', `<button class="qlesson intro-entry" data-act="intro" data-u="${u.id}"><span class="em">🎬</span><span class="grow"><b>Watch the intro</b><small>Why we learn this and how it works</small></span><u aria-hidden="true">›</u></button>`); // di luar templat agar kunci terjemahan tidak bergeser
       const key = 'metiq_intro_' + st.id; let seen = []; try { seen = JSON.parse(localStorage.getItem(key)) || []; } catch (e) { /* mode privat */ }
       const fresh = !seen.includes(u.id) && !info.ss.some((s) => s.att);
       window.METIQ_INTRO.load().then(() => {
@@ -4858,7 +4858,7 @@
     else if (act === 'drawzero') { if (!P || P.locked) return; P.drawCount = 0; P.drawTouched = true; renderDrawInput(); refreshCheck(); }
     else if (act === 'next') nextQ();
     else if (act === 'again') viewPractice(P.sk.id, true);
-    else if (act === 'intro') window.METIQ_INTRO.load().then(() => playIntro(el.dataset.u)).catch(() => toast('Pengantar belum bisa dimuat. Periksa internetmu, lalu coba lagi.'));
+    else if (act === 'intro') window.METIQ_INTRO.load().then(() => playIntro(el.dataset.u)).catch(() => toast('The intro couldn\'t load. Check your internet and try again.'));
     else if (act === 'say') { if (P.q.audio) playClips(P.q.audio); else speak(P.q.speak || P.q.text.replace(/<table class="mtbl mv">[\s\S]*?<\/table>/g, '')); }  // tabel tegak (versi HP) tidak ikut dibacakan
     else if (act === 'pickav') saveAvatar(el.dataset.t, el.dataset.a);
     else if (act === 'mgo') { const sec = document.getElementById('ms-' + el.dataset.i); if (sec) sec.scrollIntoView({ behavior: 'smooth', block: 'start' }); }
