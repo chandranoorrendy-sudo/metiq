@@ -811,6 +811,20 @@
       <ol class="quests">${info.ss.map((s, i) => `<li>${quest(s, i)}</li>`).join('')}</ol>
       ${chest}`, 'belajar');
     setTimeout(() => { const c = document.querySelector('.quest.cur'); if (c && c.getBoundingClientRect().bottom > innerHeight - 110) c.scrollIntoView({ block: 'center' }); }, 80);
+    if (window.METIQ_INTRO.has(u.id)) {
+      document.querySelector('.place-hero').insertAdjacentHTML('afterend', `<button class="qlesson intro-entry" data-act="intro" data-u="${u.id}"><span class="em">🎬</span><span class="grow"><b>Tonton pengantar</b><small>Kenapa kita belajar ini dan bagaimana caranya</small></span><u aria-hidden="true">›</u></button>`); // di luar templat agar kunci terjemahan tidak bergeser
+      const key = 'metiq_intro_' + st.id; let seen = []; try { seen = JSON.parse(localStorage.getItem(key)) || []; } catch (e) { /* mode privat */ }
+      const fresh = !seen.includes(u.id) && !info.ss.some((s) => s.att);
+      window.METIQ_INTRO.load().then(() => {
+        // pertama kali membuka bab: putar sendiri, selama anak masih di halaman ini dan peramban mengizinkan suara
+        if (!fresh || location.hash !== '#/bab/' + u.id || (navigator.userActivation && !navigator.userActivation.isActive)) return;
+        if (playIntro(u.id)) { try { localStorage.setItem(key, JSON.stringify(seen.concat(u.id))); } catch (e) { /* mode privat */ } }
+      }).catch(() => { /* tanpa internet: pengantar dilewati */ });
+    }
+  }
+  // Pengantar bab (js/intro.js); "Mulai misi" membuka misi yang sedang berjalan
+  function playIntro(uid) {
+    return window.METIQ_INTRO.open(uid, { onStart: () => { const c = ['.quest.cur', 'a.quest:not(.done)', 'a.quest'].map((q) => document.querySelector(q)).find((x) => x && x.getAttribute('href')); if (c) go(c.getAttribute('href')); } });
   }
 
 
@@ -4869,6 +4883,7 @@ Ketik nama untuk konfirmasi: ${x.name}`);
     else if (act === 'drawzero') { if (!P || P.locked) return; P.drawCount = 0; P.drawTouched = true; renderDrawInput(); refreshCheck(); }
     else if (act === 'next') nextQ();
     else if (act === 'again') viewPractice(P.sk.id, true);
+    else if (act === 'intro') window.METIQ_INTRO.load().then(() => playIntro(el.dataset.u)).catch(() => toast('Pengantar belum bisa dimuat. Periksa internetmu, lalu coba lagi.'));
     else if (act === 'say') { if (P.q.audio) playClips(P.q.audio); else speak(P.q.speak || P.q.text.replace(/<table class="mtbl mv">[\s\S]*?<\/table>/g, '')); }  // tabel tegak (versi HP) tidak ikut dibacakan
     else if (act === 'pickav') saveAvatar(el.dataset.t, el.dataset.a);
     else if (act === 'mgo') { const sec = document.getElementById('ms-' + el.dataset.i); if (sec) sec.scrollIntoView({ behavior: 'smooth', block: 'start' }); }

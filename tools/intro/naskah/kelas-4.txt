@@ -1,0 +1,223 @@
+@4A|7.000,70.000*,700.000|Bilangan sampai 1.000.000|1.000.000
+w Jarak perjalanan ini {a}tiga ratus empat puluh lima ribu meter. Angkanya {b}panjang sekali. Bagaimana {q}membacanya?
+> a t 345000 80 @200,110 ; q ask @200,220
+u 🏙️ membaca jumlah penduduk|🏠 membaca harga barang|🛰️ mempelajari luar angkasa
+d Pisahkan setiap {a}tiga angka dari kanan dengan titik. Kelompok kiri dibaca {b}ribu, kelompok kanan dibaca {c}seperti biasa.
+> 0.3 t 345000 72 @200,60 ; a t 345.000 80 @200,150 #t ; b chip ribuan 26 @115,230 #b ; c chip satuan 26 @285,230 #o
+h Kita baca bilangan ini. Beri titik dulu, jadi {a}dua ratus lima puluh enam, titik, tujuh ratus delapan puluh. Baca kelompok kiri, {b}dua ratus lima puluh enam ribu. Lalu kelompok kanan, {c}tujuh ratus delapan puluh. Selesai, {z}mudah kan?
+> 0.3 t 256780 60 @200,50 ~a ; a t 256.780 76 @200,70 ; b chip 256_ribu 32 @115,160 #b ; c chip 780 32 @295,160 #o ; z t 200.000_+_50.000_+_6.000_+_780 23 @200,240
+t Pada bilangan {a}empat ratus tujuh puluh dua ribu, nilai angka tujuh adalah {o}berapa?
+> a t 472.000 86 @200,120 ; o ask @200,230
+o Angka tujuh ada di tempat {a}puluh ribuan. Jadi nilainya {z}tujuh puluh ribu!
+> 0 t 472.000 80 @200,80 ; a chip puluh_ribuan 26 @200,160 #b ; !z chip 70.000 46 @200,245
+n Angka tujuh ada di {a}tempat puluh ribuan. Berapa nol di belakangnya?
+
+@4B|61.780*,51.780,61.680|Tambah dan kurang bilangan besar|+ −
+w Kota Semut punya {a}dua puluh empat ribu lima ratus penduduk. Kota Lebah {b}tiga belas ribu dua ratus. Kalau digabung {q}berapa ya?
+> a card 🐜 @110,80 ; a t 24.500 40 @110,160 ; b card 🐝 @290,80 ; b t 13.200 40 @290,160 ; q ask @200,240
+u 🏘️ menghitung penduduk|🏟️ menghitung penonton|💵 menghitung biaya
+d Semakin besar bilangannya, semakin penting {a}lurus sesuai tempatnya. Setelah itu, hitung {b}dari satuan seperti biasa.
+> 0.3 col .24500/+13200/-...... 50 @200,110 ; a chip tempatnya_lurus 26 @200,215 ; b t ← 60 @200,268 #r
+h Kita mulai dari kanan. Nol tambah nol, {a}nol. Nol tambah nol, {b}nol. Lima tambah dua, {c}tujuh. Empat tambah tiga, {d}tujuh. Dua tambah satu, {e}tiga. Jadi hasilnya {z}tiga puluh tujuh ribu tujuh ratus!
+> 0.3 col .24500/+13200/-...... 54 @200,110 ; a col ....../....../-.....0 54 @200,110 #r ; b col ....../....../-....0. 54 @200,110 #r ; c col ....../....../-...7.. 54 @200,110 #b ; d col ....../....../-..7... 54 @200,110 #g ; e col ....../....../-.3.... 54 @200,110 #p ; z chip 37.700 42 @200,255
+t {a}Empat puluh lima ribu tiga ratus delapan puluh tambah enam belas ribu empat ratus, {o}berapa ya?
+> a col .45380/+16400/-...... 54 @200,120 ; o ask @200,258
+o Delapan tambah nol, delapan. Tiga tambah empat, {a}tujuh. Lima tambah enam sebelas, {b}simpan satu. Satu tambah empat tambah satu, enam. Jadi {z}enam puluh satu ribu tujuh ratus delapan puluh!
+> 0 col .45380/+16400/-...... 54 @200,125 ; !a col ....../....../-...780 54 @200,125 #r ; b t 1 26 @137,28 #b ; !b col ....../....../-..1... 54 @200,125 #b ; !z col ....../....../-.6.... 54 @200,125 #g ; !z chip 61.780 38 @200,262
+n Hati-hati, lima ribu tambah enam ribu itu {a}sebelas ribu. {b}Simpan satu ke puluh ribuan.
+
+@4C|1; 2; 3; 6*,1; 2; 6,2; 3; 6|Faktor dan kelipatan|× ÷
+w Aku punya {a}dua belas madu. Aku mau menatanya dalam {b}baris yang rapi. Ada berapa {q}cara menatanya ya?
+> a arr 3 4 🍯 44 @200,110 ; q ask @200,240
+u 🪑 menata barisan kursi|📦 mengemas barang|🔔 mengatur jadwal
+d Faktor adalah bilangan yang bisa {a}membagi habis. Kelipatan adalah {b}hasil loncatan bilangan itu.
+> a t faktor_6:_1,_2,_3,_6 32 @200,90 ; b t kelipatan_6:_6,_12,_18,_… 30 @200,190 #r
+h Kita cari faktor dua belas dengan {a}berpasangan. Satu kali dua belas. {b}Dua kali enam. {c}Tiga kali empat. Sudah, tidak ada lagi. Jadi faktornya {z}satu, dua, tiga, empat, enam, dan dua belas!
+> 0.3 t 12 60 @200,45 #r ; a+1 t 1_×_12 42 @200,110 ; b t 2_×_6 42 @200,160 ; c t 3_×_4 42 @200,210 ; z t 1,_2,_3,_4,_6,_12 38 @200,272 #t
+t Apa saja {a}faktor dari {o}enam?
+> 0.3 t 6 120 @200,120 #r ; o ask @200,235
+o Satu kali enam, dan {a}dua kali tiga. Jadi faktornya {z}satu, dua, tiga, dan enam!
+> 0 t 6 60 @200,50 #r ; 0.3 t 1_×_6 44 @200,125 ; a t 2_×_3 44 @200,185 ; !z chip 1,_2,_3,_6 36 @200,260
+n Cari semua pasangannya. Satu kali enam, dan {a}dua kali tiga. Jangan ada yang tertinggal.
+
+@4D|262,276*,286|Perkalian|×
+w Gedung ini punya {a}empat belas lantai. Setiap lantai ada {b}dua puluh tiga jendela. Jendelanya ada {q}berapa ya?
+> a e 🏢 110 @120,120 ; a chip 14_lantai 24 @285,80 ; b chip 23_jendela 24 @285,150 #b ; q ask @200,245
+u 🏢 menghitung jendela|🍫 menghitung isi kardus|🧵 menghitung bahan
+d Bilangan dua angka bisa {a}dipecah menjadi puluhan dan satuan. Kalikan {b}setiap bagian, lalu {c}jumlahkan.
+> 0.3 rc 260 150 @215,120 ; a ln 0 150 4 @275,45 ; a ln 260 0 4 @85,145 ; a t 20 24 @180,28 ; a t 3 24 @310,28 ; a t 10 24 @62,95 ; a t 4 24 @62,170 ; b t 200 28 @180,95 #t ; b+.3 t 30 28 @310,95 #t ; b+.6 t 80 28 @180,170 #r ; b+.9 t 12 28 @310,170 #r ; c t 200_+_30_+_80_+_12 32 @200,250
+h Kita hitung dua puluh tiga kali empat belas. Kalikan {a}empat dulu, hasilnya {b}sembilan puluh dua. Lalu kalikan {c}sepuluh, hasilnya {d}dua ratus tiga puluh. Jumlahkan keduanya, jadi {z}tiga ratus dua puluh dua!
+> 0.3 col .23/×14 54 @110,120 ; a t 23_×_4 28 @285,60 #r ; b t =_92 40 @285,100 ; c t 23_×_10 28 @285,155 #b ; d t =_230 40 @285,195 ; z chip 92_+_230_=_322 34 @200,265
+t {a}Dua puluh tiga kali dua belas, {o}berapa ya?
+> a t 23_×_12 84 @200,120 ; o ask @200,225
+o Dua puluh tiga kali dua, {a}empat puluh enam. Dua puluh tiga kali sepuluh, {b}dua ratus tiga puluh. Jumlahnya {z}dua ratus tujuh puluh enam!
+> 0 t 23_×_12 56 @200,50 ; a t 23_×_2_=_46 38 @200,120 #r ; b t 23_×_10_=_230 38 @200,175 #b ; !z chip 276 48 @200,252
+n Pecah dua belas menjadi sepuluh dan dua. {a}Kali dua dulu, lalu {b}kali sepuluh. Setelah itu jumlahkan.
+
+@4E|31,32*,42|Pembagian|÷
+w Ada {a}delapan puluh empat mutiara. Mutiara itu mau dimasukkan ke {b}empat kotak sama banyak. Setiap kotak isinya {q}berapa ya?
+> a e 🐚 70 @110,90 ; a t 84 56 @110,170 ; b row 📦 4 2 60 @285,120 ; q ask @200,245
+u 🎁 membagi hadiah|💸 patungan dengan adil|🚌 membagi kelompok
+d Pembagian bersusun dikerjakan {a}dari angka paling kiri. Urutannya {b}bagi, {c}kali, {d}kurang, lalu {e}turunkan.
+> b chip 1._bagi 28 @200,55 #b ; c chip 2._kali 28 @200,120 #r ; d chip 3._kurang 28 @200,185 #t ; e chip 4._turunkan 28 @200,250 #p
+h Kita bagi tujuh puluh dua dengan tiga. Tujuh dibagi tiga dapat {a}dua. Dua kali tiga {b}enam, sisa satu. {c}Turunkan dua, jadi dua belas. Dua belas dibagi tiga dapat {d}empat. Jadi hasilnya {z}dua puluh empat!
+> 0.3 t 72_÷_3 54 @110,60 ; a t 2 60 @280,60 #r ; b col .72/−6. 46 @110,150 ; c col -.12 46 @110,225 #b ; d t 4 60 @320,60 #b ; z chip 72_÷_3_=_24 28 @285,215
+t {a}Enam puluh empat dibagi dua, {o}berapa ya?
+> a t 64_÷_2 84 @200,120 ; o ask @200,225
+o Enam puluh dibagi dua, {a}tiga puluh. Empat dibagi dua, {b}dua. Jadi hasilnya {z}tiga puluh dua!
+> 0 bond 64 60 4 @200,95 ; a t 60_÷_2_=_30 28 @95,210 #r ; b t 4_÷_2_=_2 28 @305,210 #b ; !z chip 32 46 @200,268
+n Pecah menjadi enam puluh dan empat. Bagi {a}satu per satu dengan dua.
+
+@4F|20,14*,24|Urutan operasi|( ) × +
+w Dua teman menghitung {a}dua tambah tiga kali empat. Yang satu menjawab {b}dua puluh, yang satu menjawab {c}empat belas. Siapa yang {q}benar?
+> a t 2_+_3_×_4 60 @200,70 ; b chip 20 44 @110,160 #r ; c chip 14 44 @290,160 #b ; q ask @200,245
+u 🛒 menghitung belanjaan|🎮 menghitung skor|🤖 membuat program komputer
+d Supaya semua orang mendapat jawaban yang sama, ada {a}aturannya. Pertama, {b}yang di dalam kurung. Kedua, {c}kali dan bagi. Terakhir, {d}tambah dan kurang.
+> b chip 1._(_kurung_) 30 @200,70 #r ; c chip 2._×_dan_÷ 30 @200,150 #b ; d chip 3._+_dan_− 30 @200,230
+h Kembali ke soal tadi. Ada tambah dan kali. {a}Kalikan dulu, tiga kali empat sama dengan {b}dua belas. Baru {c}tambahkan dua. Dua tambah dua belas sama dengan {z}empat belas!
+> 0.3 t 2_+_3_×_4 60 @200,60 ; a box0 130 7 @253,98 #r ; b t 2_+_12 60 @200,155 ; z chip 14 54 @200,245
+t {a}Dua puluh kurang tiga kali dua, {o}berapa ya?
+> a t 20_−_3_×_2 68 @200,120 ; o ask @200,220
+o Kalikan dulu, {a}tiga kali dua sama dengan enam. Dua puluh kurang enam sama dengan {z}empat belas!
+> 0 t 20_−_3_×_2 58 @200,60 ; a t 20_−_6 58 @200,150 ; !z chip 14 52 @200,245
+n Ingat, {a}kali dikerjakan lebih dulu daripada kurang.
+
+@4G|17,18,19*|Pola bilangan|2, 4, 6…
+w Hari pertama mekar {a}tiga bunga, lalu {b}lima, lalu {c}tujuh. Besok akan mekar {q}berapa bunga ya?
+> a row 🌼 3 3 36 @200,50 ; b row 🌼 5 5 36 @200,110 ; c row 🌼 7 7 36 @200,170 ; q ask @200,250
+u 📅 menebak jadwal|🎵 mengikuti irama|🧶 membuat rajutan
+d Pola bilangan punya {a}aturan yang tetap. Kalau tahu aturannya, kita bisa {b}menebak bilangan berikutnya.
+> 0.3 t 2,_4,_6,_8 60 @200,90 ; a chip aturan:_+2 30 @200,170 #r ; b t 10 64 @200,240 #t
+h Lihat pola ini, lima, sembilan, tiga belas. Cari {a}selisihnya. Dari lima ke sembilan {b}tambah empat. Dari sembilan ke tiga belas juga {c}tambah empat. Jadi berikutnya tiga belas tambah empat, {z}tujuh belas!
+> 0.3 nl 5 17 1 4 @200,170 ; 0.5 dot 5 #t ; b hop 5 9 +4 ; c hop 9 13 +4 ; z hop 13 17 +4 ; z dot 17 ; z chip 5,_9,_13,_17 38 @200,255
+t Pola ini {a}empat, sembilan, empat belas. Berikutnya {o}berapa ya?
+> a t 4,_9,_14,_? 60 @200,120 ; o ask @200,220
+o Selisihnya {a}selalu lima. Empat belas tambah lima sama dengan {z}sembilan belas!
+> 0 t 4,_9,_14,_? 54 @200,70 ~z ; !z t 4,_9,_14,_19 54 @200,70 ; a chip +5 34 @200,150 #r ; !z chip 14_+_5_=_19 36 @200,235
+n Cari {a}selisih dua bilangan yang berdekatan. Sembilan kurang empat berapa?
+
+@4H|2/8,4/8*,1/8|Pecahan senilai|½ = 2/4
+w Aku makan {a}setengah kue. Tito makan {b}dua per empat kue yang sama besar. Siapa yang makan {q}lebih banyak?
+> a pie 2 1 66 @110,110 ; a t ½ 40 @110,205 ; b pie 4 2 66 @290,110 #b ; b t 2/4 36 @290,205 ; q ask @200,255
+u 🍰 memotong kue|🧪 menakar bahan|🎼 membaca not musik
+d Pecahan senilai tulisannya {a}berbeda, tapi besarnya {b}sama. Setengah sama dengan dua per empat, sama dengan {c}empat per delapan.
+> a fb 2 1 300 46 @230,60 ; a fr 1 2 28 @45,60 ; b fb 4 2 300 46 @230,140 #r ; b fr 2 4 28 @45,140 ; c fb 8 4 300 46 @230,220 #r ; c fr 4 8 28 @45,220
+h Caranya, kalikan {a}atas dan bawah dengan bilangan {b}yang sama. Dua per tiga, atas dikali dua jadi {c}empat. Bawah dikali dua jadi {d}enam. Jadi dua per tiga sama dengan {z}empat per enam!
+> 0.3 fr 2 3 64 @95,120 ; a t = 50 @200,120 ; b chip ×2 26 @200,60 #b ; b chip ×2 26 @200,180 #b ; c t 4 64 @305,80 #r ; b ln 60 0 6 @275,120 ; d t 6 64 @305,161 ; z fb 3 2 150 34 @95,250 ; z fb 6 4 150 34 @305,250
+t Setengah {a}sama dengan berapa {o}per delapan?
+> 0.3 fr 1 2 64 @110,120 ; 0.6 t = 50 @200,120 ; a fr ? 8 64 @290,120 ; o ask @200,235
+o Dua dikali empat jadi delapan. {a}Satu dikali empat jadi empat. Jadi setengah sama dengan {z}empat per delapan!
+> 0 fb 2 1 320 50 @200,60 ; !a fb 8 4 320 50 @200,130 #b ; !z fr 4 8 52 @200,235
+n Dua dikali empat jadi delapan. Jadi {a}yang atas juga dikali empat.
+
+@4I|2/5,6/5*,3/15|Operasi pecahan|⅖ × 3
+w Setiap hari aku minum {a}dua per lima botol madu. Dalam {b}tiga hari, habis {q}berapa botol ya?
+> a fb 5 2 240 44 @200,60 #o ; b fb 5 2 240 44 @200,120 #o ; b+.3 fb 5 2 240 44 @200,180 #o ; q ask @200,260
+u 🍯 menghitung resep|🏃 menjumlah jarak lari|🎀 menghitung pita
+d Mengalikan pecahan dengan bilangan bulat sama dengan {a}menjumlahnya berulang. Yang dikalikan hanya {b}pembilangnya.
+> a fr 1 4 40 @80,90 ; a t + 40 @125,90 ; a fr 1 4 40 @170,90 ; a t + 40 @215,90 ; a fr 1 4 40 @260,90 ; b t = 40 @305,90 ; b fr 3 4 40 @350,90 #t ; b t 3_×_¼_=_¾ 48 @200,210
+h Kalau penyebutnya berbeda, {a}samakan dulu. Setengah tambah seperempat. Setengah itu sama dengan {b}dua per empat. Dua per empat {c}tambah satu per empat sama dengan {z}tiga per empat!
+> 0.3 fb 2 1 320 50 @200,50 ; b fb 4 2 320 50 @200,120 ; c bar 2::r,1::b,1::w 320 50 @200,120 ; b fr 2 4 44 @80,220 ; c t + 44 @135,220 ; c fr 1 4 44 @190,220 #b ; z t = 44 @250,220 ; z fr 3 4 44 @310,220 #t
+t Tiga {a}kali dua per lima, {o}berapa ya?
+> a t 3_× 60 @140,120 ; a fr 2 5 62 @235,120 ; o ask @200,235
+o {a}Tiga kali dua sama dengan enam. Penyebutnya tetap lima. Jadi {z}enam per lima!
+> 0 t 3_× 50 @75,120 ; 0 fr 2 5 52 @150,120 ; a t = 50 @215,120 ; !z fr 6 5 52 @290,120 #t ; a t 3_×_2_=_6 34 @200,230 #r
+n Kalikan {a}pembilangnya saja. Penyebutnya tidak berubah.
+
+@4J|0;3,0;7*,7;0|Desimal|0,1
+w Tinggiku {a}nol koma tiga sentimeter. Lho, kok ada {b}komanya? Artinya {q}apa ya?
+> a face tito @110,120 ; a t 0,3_cm 60 @260,120 ; q ask @200,230
+u ⚖️ membaca timbangan|🏃 mencatat waktu lari|🌡️ mengukur suhu badan
+d Desimal adalah {a}cara lain menulis pecahan persepuluhan. Tiga per sepuluh ditulis {b}nol koma tiga.
+> 0.3 fb 10 3 340 60 @200,80 ; a fr 3 10 50 @120,200 ; b t =_0,3 60 @255,200 #t
+h Mana yang lebih besar, nol koma lima atau nol koma tiga lima? Tambahkan nol supaya {a}panjangnya sama, jadi nol koma lima nol. Bandingkan {b}persepuluhannya. Lima lebih dari tiga. Jadi {z}nol koma lima lebih besar!
+> 0.3 t 0,5 70 @110,80 ~a ; a t 0,50 70 @110,80 ; 0.3 t 0,35 70 @290,80 ; b grid 1 10 5 17 @110,155 ; b grid 1 10 3 17 @290,155 #b ; z t 0,5_>_0,35 56 @200,235 #t
+t {a}Tujuh per sepuluh ditulis dalam desimal jadi {o}berapa?
+> 0.3 fb 10 7 340 60 @200,70 ; a fr 7 10 56 @200,180 ; o ask @200,275
+o Tujuh {a}persepuluhan ditulis di belakang koma. Jadi {z}nol koma tujuh!
+> 0 fb 10 7 340 60 @200,60 ; 0 fr 7 10 50 @110,185 ; !z t =_0,7 64 @250,185 #t
+n Persepuluhan ditulis {a}satu angka di belakang koma.
+
+@4K|4,6*,9|Data dan statistik|📈
+w Setiap pagi aku mencatat {a}suhu air laut. Aku ingin tahu, suhunya {b}naik atau {q}turun ya?
+> a lin Sen:24,Sel:26,Rab:25,Kam:28 2 22 @200,130 ; q ask @200,275
+u 🌡️ memantau suhu|🌱 mencatat tinggi tanaman|🏅 melihat nilai
+d Diagram garis menunjukkan {a}perubahan dari waktu ke waktu. Median adalah {b}nilai tengah, dan modus adalah {c}nilai yang paling sering muncul.
+> a lin 1:2,2:4,3:3,4:5 1 @200,110 *.8 ; b chip median_=_tengah 18 @100,265 #b ; c chip modus_=_tersering 18 @300,265
+h Kita cari median dari lima bilangan ini. {a}Urutkan dulu dari yang terkecil. {b}Dua, tiga, lima, tujuh, delapan. Lalu ambil yang {c}tepat di tengah. Mediannya {z}lima!
+> 0.3 t 7_2_8_3_5 50 @200,60 ; b t 2 56 @80,150 ; b+.2 t 3 56 @140,150 ; b+.4 t 5 56 @200,150 ; b+.6 t 7 56 @260,150 ; b+.8 t 8 56 @320,150 ; c ln 0 -26 7 @200,215 #r ; z chip median_=_5 36 @200,258
+t Nilainya {a}empat, enam, enam, sembilan. {o}Modusnya berapa ya?
+> a t 4_6_6_9 76 @200,120 ; o ask @200,225
+o Modus adalah yang paling sering muncul. {a}Enam muncul dua kali. Jadi modusnya {z}enam!
+> 0 t 4_6_6_9 70 @200,90 ; !a box0 90 7 @200,135 #r ; !z chip modus_=_6 38 @200,220
+n Cari bilangan yang {a}paling sering muncul.
+
+@4L|14.00,16.00*,18.00|Waktu dan satuan ukur|16.30
+w Di tiket kapalku tertulis {a}pukul lima belas tiga puluh. Tapi jam dinding hanya sampai {b}dua belas! Itu {q}pukul berapa ya?
+> a chip 🎫_15.30 40 @200,60 ; b clock 3 30 74 @200,185 ; q ask @330,185
+u ✈️ membaca jadwal|🍳 mengikuti resep|🗺️ mengukur jarak
+d Sehari ada {a}dua puluh empat jam. Setelah pukul dua belas siang, kita {b}lanjut menghitung, tiga belas, empat belas, dan seterusnya.
+> a t 1_hari_=_24_jam 42 @200,70 ; b nl 12 18 1 @200,170 ; b hop 12 13 ; b+.6 hop 13 14 ; b+1.2 hop 14 15
+h Kita ubah lima belas tiga puluh. Kurangi {a}dua belas. Lima belas kurang dua belas sama dengan {b}tiga. Menitnya {c}tetap tiga puluh. Jadi itu pukul {z}tiga lewat tiga puluh sore!
+> 0.3 t 15.30 72 @110,80 ; a t 15_−_12_=_? 38 @110,170 ~b ; b t 15_−_12_=_3 38 @110,170 #r ; c clock 3 30 74 @300,120 ; z chip 3.30_sore 38 @200,255
+t Pukul {a}empat sore, kalau ditulis dalam jam dua puluh empat jadi {o}berapa?
+> 0.3 clock 4 0 90 @130,130 ; a chip sore 32 @300,130 #o ; o ask @200,265
+o Karena sore, {a}empat ditambah dua belas sama dengan {z}enam belas!
+> 0 clock 4 0 80 @110,120 ; a t 4_+_12 50 @290,100 ; !z chip 16.00 48 @290,190
+n Untuk siang dan sore, {a}tambahkan dua belas.
+
+@4M|24 m²,28 m²*,40 m²|Luas dan keliling|L
+w Lantai rumah ini {a}bentuknya seperti huruf L. Aku mau memasang {b}karpet. Bagaimana menghitung {q}luasnya?
+> a rc 90 160 @140,120 ; a rc 200 70 @195,165 ; a+.1 box0 86 66 @140,165 #m ; q ask @200,255
+u 🏠 memasang karpet|🌾 mengukur sawah|🧱 menghitung ubin
+d Bangun yang rumit bisa {a}dipotong menjadi persegi panjang. Hitung luas {b}setiap bagian, lalu {c}jumlahkan.
+> 0.3 rc 90 160 @140,110 ; 0.3 rc 110 70 @240,155 ; a rc 90 160 @140,110 #y ; b t A 34 @140,110 ; b+.3 t B 34 @240,155 ; c t luas_A_+_luas_B 38 @200,245
+h Potong menjadi dua bagian. Bagian A {a}dua kali lima meter, luasnya {b}sepuluh. Bagian B {c}empat kali tiga meter, luasnya {d}dua belas. Sepuluh tambah dua belas sama dengan {z}dua puluh dua meter persegi!
+> 0.3 rc 70 175 @110,120 #y ; 0.3 rc 140 105 @215,155 #m ; a t 2_m 20 @110,20 ; a t 5_m 20 @50,120 ; b t 10 32 @110,120 ; c t 4_m 20 @215,226 ; c t 3_m 20 @312,155 ; d t 12 32 @215,155 ; z chip 10_+_12_=_22_m² 34 @200,272
+t Bagian A luasnya {a}enam belas, bagian B {b}dua belas meter persegi. Luas semuanya {o}berapa ya?
+> a rc 110 150 @130,120 #y ; a t 16 40 @130,120 ; b rc 130 80 @250,155 #m ; b t 12 40 @250,155 ; o ask @200,258
+o Jumlahkan saja. {a}Enam belas tambah dua belas sama dengan {z}dua puluh delapan meter persegi!
+> 0 rc 100 130 @130,95 #y ; 0 t 16 40 @130,95 ; 0 rc 130 70 @245,125 #m ; 0 t 12 40 @245,125 ; a t 16_+_12 38 @200,205 ; !z chip 28_m² 40 @200,268
+n Luas bangun gabungan adalah luas A {a}ditambah luas B.
+
+@4N|40°,50°*,60°|Sudut dan arah|°
+w Saat terbang, aku {a}berbelok ke kanan. Belokannya kecil atau {b}besar ya? Bagaimana {q}mengukurnya?
+> a face nahla @90,150 ; a+.3 ang 40 @200,180 ; q ask @200,265
+u 🧭 mencari arah|🛹 bermain papan luncur|⚽ mengarahkan bola
+d Besar sudut diukur dengan {a}derajat. Sudut siku-siku besarnya {b}sembilan puluh derajat. Kurang dari itu disebut {c}lancip, lebih dari itu disebut {d}tumpul.
+> b ang 90 90° 90 @155,150 ; c ang 45 _ 90 @20,240 ; c chip lancip 22 @70,275 #b ; d ang 130 _ 80 @310,240 ; d chip tumpul 22 @320,275 #r
+h Dua sudut ini membentuk {a}garis lurus. Garis lurus besarnya {b}seratus delapan puluh derajat. Yang satu sudah diketahui, {c}seratus dua puluh. Tinggal kurangkan. Seratus delapan puluh kurang seratus dua puluh sama dengan {z}enam puluh derajat!
+> 0.3 ang 120 _ 130 @200,150 #m ; 0.3 ln -150 0 6 @200,150 ; b chip 180° 28 @200,190 #b ; c t 120° 28 @255,95 ; 0.6 t ? 32 @130,115 #r ~z ; z t 60° 28 @125,115 #r ; z t 180°_−_120°_=_60° 36 @200,260
+t Sudut siku-siku ini terbagi dua. Yang satu {a}empat puluh derajat. Yang satu lagi {o}berapa ya?
+> 0.3 ang 90 _ 150 @130,215 #m ; a ang 40 40° 150 @130,215 ; a ln 115 -96 6 @130,215 ; o ask @320,120
+o Siku-siku itu sembilan puluh. {a}Sembilan puluh kurang empat puluh sama dengan {z}lima puluh derajat!
+> 0 ang 90 _ 140 @120,190 #m ; 0 ang 40 40° 140 @120,190 ; 0 ln 107 -90 6 @120,190 ; a t 90°_−_40° 38 @200,240 ; !z chip 50° 44 @320,90
+n Sudut siku-siku besarnya {a}sembilan puluh derajat. Kurangi dengan empat puluh.
+
+@4O|2,4*,8|Segitiga dan simetri|▲
+w Sayapku kiri dan kanan {a}sama persis! Kalau dilipat di tengah, {b}pas sekali. Benda apa lagi yang {q}seperti itu ya?
+> a e 🦋 130 @200,120 ; b ln 0 150 5 @200,45 #r ; q ask @200,250
+u 🦋 mengamati alam|✂️ menggunting kertas|🏛️ merancang bangunan
+d Garis lipatan itu disebut {a}sumbu simetri. Kalau dilipat, kedua bagiannya {b}saling menutupi.
+> 0.3 shape iso 100 @200,130 #y ; a ln 0 210 5 @200,20 #r ; b chip kiri_=_kanan 28 @200,265
+h Segitiga dikenali dari sisinya. Kalau {a}tiga sisinya sama, namanya sama sisi. Kalau {b}dua sisinya sama, namanya sama kaki. Kalau {c}semuanya berbeda, namanya {z}sembarang!
+> a shape tri 62 @70,120 #y ; a chip sama_sisi 19 @70,205 ; b shape iso 66 @200,120 #m ; b chip sama_kaki 19 @200,205 #b ; c shape rtri 50 @325,120 #r ; z chip sembarang 19 @325,205 #r
+t Persegi ini punya {a}berapa {o}sumbu simetri ya?
+> 0.3 shape sq 100 @200,125 #b ; o ask @200,262
+o Tegak, mendatar, dan {a}dua yang miring. Semuanya ada {z}empat!
+> 0 shape sq 95 @200,120 #y ; 0.2 ln 0 190 5 @200,25 #r ; 0.5 ln 190 0 5 @105,120 #r ; !a ln 160 160 5 @120,40 #b ; !a+.3 ln -160 160 5 @280,40 #b ; !z chip 4 44 @200,270
+n Coba lipat tegak dan mendatar. Jangan lupa lipatan {a}miring dari pojok ke pojok.
+
+@4P|toko A,toko B*,sama saja|Uang dan keuangan|Rp
+w Toko A menjual {a}tiga jus sembilan ribu. Toko B menjual {b}lima jus sepuluh ribu. Mana yang {q}lebih murah?
+> a row 🧃 3 3 40 @100,80 ; a chip Rp9.000 26 @100,150 #b ; b row 🧃 5 5 34 @290,80 ; b chip Rp10.000 26 @290,150 #r ; q ask @200,240
+u 🛒 memilih harga terbaik|🐷 merencanakan tabungan|🎒 membeli kebutuhan sekolah
+d Supaya adil, bandingkan {a}harga satu barangnya. Caranya, harga {b}dibagi banyaknya barang.
+> a chip harga_satuan 34 @200,80 ; b t harga_÷_banyak 48 @200,180
+h Kita hitung harga satu jus. Toko A, sembilan ribu {a}dibagi tiga, jadi {b}tiga ribu. Toko B, sepuluh ribu {c}dibagi lima, jadi {d}dua ribu. Jadi {z}toko B lebih murah!
+> a t A:_9.000_÷_3 30 @120,80 #b ; b t =_3.000 38 @310,80 ; c t B:_10.000_÷_5 30 @120,160 #r ; d t =_2.000 38 @310,160 ; z chip toko_B_lebih_murah 28 @200,250
+t Toko A, {a}dua roti delapan ribu. Toko B, {b}tiga roti sembilan ribu. Mana yang {o}lebih murah?
+> a row 🍞 2 2 50 @100,90 ; a chip Rp8.000 26 @100,160 #b ; b row 🍞 3 3 50 @290,90 ; b chip Rp9.000 26 @290,160 #r ; o ask @200,250
+o Di toko A satu roti {a}empat ribu. Di toko B satu roti {b}tiga ribu. Jadi {z}toko B lebih murah!
+> 0 t A:_8.000_÷_2 34 @130,80 #b ; !a t =_4.000 38 @310,80 ; 0 t B:_9.000_÷_3 34 @130,160 #r ; !b t =_3.000 38 @310,160 ; !z chip toko_B 38 @200,250
+n Hitung harga {a}satu roti di setiap toko, lalu bandingkan.

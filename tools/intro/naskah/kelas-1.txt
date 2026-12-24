@@ -1,0 +1,195 @@
+@A|6,7*,8|Membilang|1 2 3
+w Lihat, ada banyak {a}ikan di kolamku. Aku ingin memberi makan semuanya. Kira-kira ikannya ada {q}berapa ya?
+> a row 🐟 6 @200,120 ; q ask @200,250
+u 🍬 menghitung permen|🧦 mencari pasangan kaus kaki|🎂 menghitung lilin ulang tahun
+d Membilang artinya {a}menghitung benda satu per satu. Setiap benda dihitung {b}sekali saja, tidak boleh terlewat.
+> a cnt 🍎 4 @200,110 ; b chip 1_benda_=_1_hitungan 24 @200,250
+h Tunjuk benda pertama, lalu sebut satu. Lanjutkan {a}satu, {b}dua, {c}tiga, {d}empat, {e}lima. Bilangan yang terakhir kamu sebut adalah jawabannya. Jadi ikannya ada {z}lima!
+> 0.3 row 🐟 5 5 52 @200,100 ; a t 1 34 @75,165 ; b t 2 34 @138,165 ; c t 3 34 @200,165 ; d t 4 34 @262,165 ; e t 5 34 @325,165 #r ; z chip 5_ikan 40 @200,250
+t Hitung {a}bintang ini. Ada {o}berapa ya?
+> a row ⭐ 7 7 @200,130 ; o ask @200,240
+o Kita hitung sama-sama. {a}Satu, dua, tiga, empat, lima, enam, tujuh. Jadi ada {z}tujuh bintang!
+> a cnt ⭐ 7 7 @200,120 ; !z chip 7_bintang 36 @200,250
+n Tunjuk bintangnya satu per satu sambil {a}menghitung pelan-pelan.
+
+@B|3,4*,5|Pasangan bilangan|10
+w Aku punya {a}lima kelereng dan dua kantong. Kalau {b}tiga kelereng masuk kantong merah, sisanya untuk kantong biru ada {q}berapa ya?
+> a row o 5 5 50 @200,80 ; b chip 3 40 @120,200 #r ; q chip ? 40 @280,200 #b
+u 🍪 berbagi kue|👐 menghitung dengan jari|🎒 menata barang di tas
+d Satu bilangan bisa {a}dipecah menjadi dua bagian. {b}Lima bisa dipecah menjadi {c}tiga dan dua. Itulah pasangan bilangan.
+> a bond 5 ? ? @200,150 *1.15 ~c ; c bond 5 3 2 @200,150 *1.15
+h Kita cari pasangan sepuluh. Gambar {a}sepuluh kotak, lalu isi {b}tujuh. Sekarang hitung kotak yang masih kosong. Ada {c}tiga. Jadi, pasangan tujuh adalah {z}tiga!
+> a ten 0 0 @200,100 ; b ten 7 0 @200,100 ; c ten 7 3 @200,100 ; z t 7_+_3_=_10 48 @200,230
+t Enam ditambah {a}berapa supaya menjadi {o}sepuluh?
+> a ten 6 0 @200,100 ; o t 6_+_?_=_10 46 @200,230
+o Kotak yang {a}kosong ada empat. Jadi, enam dan {z}empat adalah pasangan sepuluh!
+> 0 ten 6 0 @200,100 ; !a ten 6 4 @200,100 ; !z t 6_+_4_=_10 46 @200,230
+n Coba hitung kotak yang masih {a}kosong.
+
+@D|3,4*,5|Pengurangan|−
+w Aku punya {a}enam balon. Aduh, {b}dua balon terbang! Balonku tinggal {q}berapa ya?
+> a row 🎈 6 6 @200,110 ; b del 2 ; q ask @200,240
+u 🍩 menghitung sisa donat|🕯️ meniup lilin|🚌 melihat orang turun dari bus
+d Mengurangi artinya {a}mengambil sebagian, lalu menghitung sisanya. {b}Lima diambil satu, sisanya {c}empat. Tandanya disebut kurang.
+> 0.3 row 🍩 5 5 @200,100 ; b del 1 ; c t 5_−_1_=_4 54 @200,230
+h Kita hitung tujuh kurang tiga. {a}Mulai dari tujuh, lalu mundur tiga langkah. {b}Enam, {c}lima, {d}empat. Kita berhenti di empat. Jadi, tujuh kurang tiga sama dengan {z}empat!
+> 0.3 t 7_−_3_=_? 52 @200,60 ~z ; z t 7_−_3_=_4 52 @200,60 ; 0.5 nl 0 8 @200,220 ; a dot 7 #t ; b hop 7 6 ; c hop 6 5 ; d hop 5 4 ; d+.3 dot 4
+t Ada {a}enam kue, {b}dua dimakan. Sisanya {o}berapa ya?
+> a row 🧁 6 6 @200,110 ; b del 2 ; o t 6_−_2_=_? 50 @200,240
+o Enam kue, {a}dua dimakan, sisanya {z}empat!
+> 0 row 🧁 6 6 @200,110 ; a del 2 ; !z t 6_−_2_=_4 50 @200,240
+n Coret {a}dua kue, lalu hitung kue yang tidak dicoret.
+
+@E|13,14*,41|Bilangan sampai 20|10 + ?
+w Aku mengumpulkan {a}banyak kerang di pantai. Kalau dihitung satu-satu, lama sekali. Adakah cara yang {q}lebih cepat?
+> a row 🐚 13 7 @200,120 ; q ask @200,260
+u 🥚 menghitung telur|📅 membaca tanggal|🖍️ menghitung krayon
+d Kumpulkan dulu {a}sepuluh benda menjadi satu puluhan. Sisanya disebut {b}satuan. Sepuluh dan tiga menjadi {c}tiga belas.
+> a blk 0 1 0 @150,120 *1.6 ; b blk 0 0 3 @240,120 *1.6 ; c t 10_+_3_=_13 48 @200,250
+h Lihat, ada {a}satu batang isi sepuluh. Lalu ada {b}lima kubus lepas. Tinggal gabungkan. Sepuluh tambah lima sama dengan {z}lima belas!
+> a blk 0 1 0 @140,120 *1.8 ; a+.4 t 10 32 @140,205 ; b blk 0 0 5 @240,120 *1.8 ; b+.4 t 5 32 @240,205 ; z chip 15 48 @200,265
+t Ada {a}satu puluhan dan {b}empat satuan. Bilangan {o}berapa ini?
+> a blk 0 1 0 @150,120 *1.7 ; b blk 0 0 4 @245,120 *1.7 ; o ask @200,250
+o {a}Sepuluh tambah {b}empat, hasilnya {z}empat belas!
+> 0 blk 0 1 0 @150,120 *1.7 ; 0 blk 0 0 4 @245,120 *1.7 ; a t 10 34 @150,205 ; b t 4 34 @245,205 ; !z chip 14 46 @200,265
+n Satu batang isinya {a}sepuluh. Lalu tambahkan {b}kubus yang lepas.
+
+@F|12,13*,14|Tambah dan kurang sampai 20|8 + 5
+w Aku mengangkut {a}delapan biji, lalu {b}lima biji lagi. Jarimu cuma sepuluh. Bagaimana menghitungnya {q}dengan mudah?
+> a row 🌰 8 8 38 @200,90 ; b row 🌰 5 5 38 @200,150 ; q ask @200,250
+u 🏀 menghitung skor|🍡 menghitung jajanan|📚 menghitung buku
+d Rahasianya, {a}buat sepuluh dulu! Menghitung dari sepuluh itu {b}mudah. Sepuluh tambah tiga, langsung {c}tiga belas.
+> a ten 10 0 @200,100 ; b t 10_+_3 52 @200,220 ~c ; c t 10_+_3_=_13 52 @200,220
+h Kita hitung delapan tambah lima. {a}Delapan butuh {b}dua lagi supaya jadi sepuluh. Ambil dua itu dari lima, jadi {c}lima sisa tiga. Sepuluh tambah tiga sama dengan {z}tiga belas!
+> 0.4 t 8_+_5 46 @200,40 ; a ten 8 0 @130,140 ; b ten 8 2 @130,140 ; c row o 3 3 38 @325,140 #b ; z t 10_+_3_=_13 48 @200,260
+t {a}Sembilan tambah {b}empat, jadi {o}berapa ya?
+> a ten 9 0 @130,120 ; b row o 4 2 38 @320,120 #b ; o t 9_+_4_=_? 48 @200,250
+o Sembilan ambil {a}satu dari empat, jadi sepuluh. {b}Sisanya tiga. Jadi hasilnya {z}tiga belas!
+> 0 ten 9 0 @130,120 ; a ten 9 1 @130,120 ; b row o 3 3 38 @320,120 #b ; !z t 10_+_3_=_13 48 @200,250
+n Sembilan butuh {a}satu lagi untuk jadi sepuluh. {b}Sisa dari empat tinggal ditambahkan.
+
+@G|27,72,37*|Bilangan sampai 100|100
+w Aku melihat {a}banyak sekali bunga di taman! Ada empat puluh dua. Bagaimana {q}menuliskannya?
+> a row 🌸 42 11 26 @200,120 ; q ask @200,260
+u 🏠 membaca nomor rumah|📖 mencari halaman buku|👵 menyebut umur nenek
+d Bilangan dua angka punya {a}puluhan dan {b}satuan. Angka depan menunjukkan puluhan, angka belakang menunjukkan satuan.
+> 0.3 t 42 100 @200,110 ; a chip puluhan 22 @120,220 #b ; a ln -30 -50 @150,195 #b ; b chip satuan 22 @280,220 #o ; b ln 26 -50 @240,195 #o
+h Hitung dulu puluhannya. Ada {a}empat batang, berarti empat puluh. Lalu hitung satuannya. Ada {b}dua kubus. Jadi bilangannya {z}empat puluh dua!
+> a blk 0 4 0 @150,110 *1.5 ; a+.5 t 40 34 @150,190 ; b blk 0 0 2 @270,110 *1.5 ; b+.5 t 2 34 @270,190 ; z chip 42 48 @200,260
+t Ada {a}tiga puluhan dan {b}tujuh satuan. Bilangan {o}berapa ini?
+> a blk 0 3 0 @150,110 *1.5 ; b blk 0 0 7 @265,110 *1.5 ; o ask @200,240
+o {a}Tiga puluhan itu tiga puluh. Ditambah {b}tujuh satuan, jadi {z}tiga puluh tujuh!
+> 0 blk 0 3 0 @150,110 *1.5 ; 0 blk 0 0 7 @265,110 *1.5 ; a t 30 34 @150,190 ; b t 7 34 @265,190 ; !z chip 37 46 @200,260
+n Puluhan ditulis {a}di depan, satuan ditulis {b}di belakang.
+
+@H|56,57*,75|Tambah dan kurang sampai 100|23 + 14
+w Aku berenang {a}dua puluh tiga putaran. Besoknya {b}empat belas putaran lagi. Semuanya jadi {q}berapa ya?
+> a chip 23 50 @130,110 #b ; b chip 14 50 @270,110 #o ; q ask @200,220
+u 🎟️ menjumlah tiket|🐣 menghitung anak ayam|🧩 menghitung keping puzzle
+d Kuncinya, hitung {a}satuan dengan satuan, lalu {b}puluhan dengan puluhan. Jangan sampai tertukar!
+> 0.3 blk 0 2 3 @110,110 *1.2 ; 0.3 blk 0 1 4 @290,110 *1.2 ; a chip satuan_+_satuan 24 @200,210 #o ; b chip puluhan_+_puluhan 24 @200,265 #b
+h Tulis bersusun, {a}dua puluh tiga di atas empat belas. Jumlahkan satuannya. Tiga tambah empat sama dengan {b}tujuh. Lalu puluhannya, dua tambah satu sama dengan {c}tiga. Jadi hasilnya {z}tiga puluh tujuh!
+> a col .23/+14/-... 60 @140,150 ; b col .../.../-..7 60 @140,150 #r ; c col .../.../-.3. 60 @140,150 #b ; z chip 37 56 @300,150
+t {a}Empat puluh dua tambah lima belas, {o}berapa ya?
+> a col .42/+15/-... 60 @200,140 ; o ask @200,265
+o Dua tambah lima sama dengan {a}tujuh. Empat tambah satu sama dengan {b}lima. Jadi hasilnya {z}lima puluh tujuh!
+> 0 col .42/+15/-... 60 @140,150 ; !a col .../.../-..7 60 @140,150 #r ; !b col .../.../-.5. 60 @140,150 #b ; !z chip 57 56 @300,150
+n Hitung satuannya dulu, {a}dua tambah lima. Baru puluhannya, {b}empat tambah satu.
+
+@I|5,6*,8|Perkalian dan pembagian|×
+w Ada {a}tiga piring. Di setiap piring ada {b}dua kue. Aku ingin tahu semua kuenya, tapi {q}tanpa menghitung satu-satu!
+> a grp 3 2 🧁 @200,130 ; q ask @200,250
+u 👟 menghitung sepatu|🚗 menghitung roda mobil|🍓 berbagi buah
+d Kalau setiap kelompok {a}isinya sama banyak, kita bisa {b}menjumlah berulang. Dua, tambah dua, tambah dua.
+> 0.3 grp 3 2 🧁 @200,110 ; b t 2_+_2_+_2 52 @200,230
+h Hitung dulu kelompoknya. Ada {a}empat keranjang. Lihat isinya, masing-masing {b}dua apel. Lalu hitung loncat dua. {c}Dua, {d}empat, {e}enam, {f}delapan. Jadi semuanya {z}delapan apel!
+> a grp 4 2 🍎 @200,90 ; c t 2 36 @62,170 ; d t 4 36 @155,170 ; e t 6 36 @247,170 ; f t 8 36 @338,170 #r ; z chip 8_apel 38 @200,255
+t Ada {a}dua kantong, masing-masing isi {b}tiga permen. Semuanya {o}berapa ya?
+> a grp 2 3 🍬 @200,110 ; o ask @200,240
+o Tiga {a}tambah tiga, hasilnya {z}enam permen!
+> 0 grp 2 3 🍬 @200,110 ; a t 3_+_3_=_? 48 @200,230 ~z ; !z t 3_+_3_=_6 48 @200,230
+n Jumlahkan isi kedua kantong, {a}tiga tambah tiga.
+
+@J|3 cm,4 cm*,5 cm|Pengukuran|cm
+w Aku menemukan {a}dua pensil. Yang mana yang {b}lebih panjang? Kalau tidak yakin, bagaimana cara {q}memastikannya?
+> a box0 190 22 @140,90 #y ; a box0 150 22 @190,140 #r ; q ask @200,240
+u 👕 memilih ukuran baju|🌱 mengukur tinggi tanaman|🪑 membuat kursi
+d Mengukur artinya mencari tahu {a}seberapa panjang sebuah benda. Alatnya {b}penggaris, dan satuannya sentimeter.
+> a box0 213 26 @147,110 #y ; b ruler 6 @200,140 ; b+.8 chip cm 30 @200,240
+h Pertama, tempelkan ujung benda di {a}angka nol. Kedua, lihat ujung yang satu lagi. Ujungnya tepat di {b}angka lima. Jadi panjangnya {z}lima sentimeter!
+> 0.3 ruler 6 @200,130 ; 0.6 box0 266 26 @173,105 #y ; a ln 0 -40 7 @40,85 #r ; b ln 0 -40 7 @307,85 #r ; z chip 5_cm 40 @200,250
+t Berapa panjang {a}krayon ini? Lihat {o}ujungnya baik-baik.
+> a ruler 6 @200,130 ; a box0 213 26 @147,105 #r ; o ask @200,240
+o Krayonnya mulai dari nol dan berakhir di {a}angka empat. Jadi panjangnya {z}empat sentimeter!
+> 0 ruler 6 @200,130 ; 0 box0 213 26 @147,105 #r ; a ln 0 -40 7 @253,85 #k ; !z chip 4_cm 40 @200,250
+n Lihat angka di penggaris, tepat di {a}ujung kanan krayon.
+
+@K|pukul 3,pukul 7*,pukul 12|Waktu|🕒
+w Aku ada janji bermain pukul empat. Supaya {a}tidak terlambat, aku harus bisa {q}membaca jam!
+> 0.4 clock 4 0 90 @200,120 ; q ask @200,260
+u 🏫 berangkat sekolah|📺 menonton film kartun|🛏️ tidur tepat waktu
+d Jam punya dua jarum. {a}Jarum pendek yang merah menunjuk jam. {b}Jarum panjang menunjuk menit.
+> 0.3 clock 3 0 95 @130,150 ; a chip jam 30 @310,110 #r ; b chip menit 30 @310,190 #k
+h Lihat jarum panjangnya. Kalau menunjuk {a}dua belas, artinya jam tepat. Lalu lihat jarum pendeknya. Ia menunjuk {b}angka lima. Jadi sekarang {z}pukul lima tepat!
+> 0.3 clock 5 0 95 @130,150 ; a chip jam_tepat 24 @310,90 #k ; b chip 5 40 @310,160 #r ; z chip pukul_5 30 @310,240
+t Jarum panjang di {a}angka dua belas, jarum pendek di angka tujuh. {o}Pukul berapa ini?
+> 0.5 clock 7 0 100 @200,125 ; o ask @200,270
+o Jarum pendek menunjuk {a}angka tujuh. Jadi sekarang {z}pukul tujuh tepat!
+> 0 clock 7 0 100 @200,125 ; !z chip pukul_7 36 @200,275
+n Cari jarum yang {a}pendek dan merah. Angka yang ditunjuk itulah jamnya.
+
+@L|Rp5.000,Rp7.000*,Rp10.000|Uang|Rp
+w Aku mau membeli {a}es krim seharga tiga ribu rupiah. Di dompetku ada {b}beberapa lembar uang. Apakah {q}uangku cukup?
+> a card 🍦 @120,80 ; a chip Rp3.000 30 @260,80 ; b rp 2000 2000 @200,180 ; q ask @200,265
+u 🍭 jajan di kantin|🐷 menabung|🛒 membantu ibu belanja
+d Setiap uang punya {a}nilai yang tertulis di atasnya. Ada {b}uang koin, ada juga {c}uang kertas.
+> b rp 100 500 @200,90 ; c rp 1000 2000 5000 10000 @200,190
+h Mulai dari uang yang {a}nilainya paling besar, lima ribu. Lalu tambahkan dua ribu, jadi {b}tujuh ribu. Tambahkan seribu lagi, jadi {c}delapan ribu. Semua uangnya {z}delapan ribu rupiah!
+> 0.3 rp 5000 2000 1000 @200,90 *1.1 ; a t 5.000 28 @92,155 ; b t 7.000 28 @200,155 ; c t 8.000 28 @308,155 #r ; z chip Rp8.000 40 @200,245
+t Ada selembar {a}lima ribu dan selembar {b}dua ribu. Semuanya {o}berapa ya?
+> a rp 5000 @112,110 *1.3 ; b rp 2000 @288,110 *1.3 ; o ask @200,220
+o Lima ribu {a}ditambah dua ribu, hasilnya {z}tujuh ribu rupiah!
+> 0 rp 5000 @112,110 *1.3 ; 0 rp 2000 @288,110 *1.3 ; a t + 44 @200,110 #r ; !z chip Rp7.000 40 @200,230
+n Mulai dari lima ribu, lalu {a}tambahkan dua ribu.
+
+@M|3,4*,5|Data dan grafik|📊
+w Teman-temanku suka {a}buah yang berbeda-beda. Buah apa yang harus kubawa supaya {q}paling banyak yang senang?
+> a row 🍎 3 3 @100,70 ; a+.3 row 🍌 5 5 @240,140 ; q ask @200,250
+u 🗳️ memilih ketua kelas|⚽ mencatat gol|☀️ mencatat cuaca
+d Data adalah {a}catatan tentang sesuatu. Supaya mudah dibaca, data ditata dalam {b}gambar atau grafik.
+> b pic Apel:3,Pisang:5,Jeruk:2 ⭐ @200,150
+h Lihat gambarnya. Satu gambar berarti {a}satu anak. Apel dipilih tiga anak, pisang {b}lima anak, dan jeruk dua anak. Barisan yang paling panjang adalah {z}pisang. Itulah yang paling disukai!
+> 0.3 pic Apel:3,Pisang:5,Jeruk:2 🙂 @200,120 ; z chip Pisang_paling_banyak 26 @200,260
+t Berapa anak yang memilih {a}kucing? Hitung {o}gambarnya ya.
+> 0.3 pic Kucing:4,Ikan:2,Kelinci:3 🙂 @200,120 ; o ask @200,260
+o Di baris kucing ada {a}empat gambar. Jadi {z}empat anak memilih kucing!
+> 0 pic Kucing:4,Ikan:2,Kelinci:3 🙂 @200,120 ; !z chip 4_anak 36 @200,260
+n Lihat baris kucing saja, lalu {a}hitung gambarnya.
+
+@N|3,4*,5|Bangun dan pola|▲ ■ ●
+w Sarangku punya banyak {a}ruang segi enam. Rodamu {b}bulat, bukumu kotak. Kenapa bentuk benda {q}berbeda-beda ya?
+> a shape hex 44 @90,100 #o ; b shape circ 44 @200,100 ; b+.5 shape rect 48 @315,100 #r ; q ask @200,230
+u 🧱 menyusun balok|🎨 menggambar|🪁 membuat layang-layang
+d Bangun datar dikenali dari {a}sisi dan {b}sudutnya. Sisi adalah garis tepinya, sudut adalah {c}pojoknya.
+> 0.3 shape tri 95 @200,140 #y ; a chip sisi 24 @90,110 #r ; b chip sudut 24 @200,265 #b
+h Kita kenali segitiga. {a}Hitung sisinya. {b}Satu, {c}dua, {d}tiga. Sisinya ada tiga, dan pojoknya juga tiga. Itulah sebabnya namanya {z}segitiga!
+> 0.3 shape tri 95 @200,130 #y ; b t 1 38 @130,100 #r ; c t 2 38 @270,100 #r ; d t 3 38 @200,205 #r ; z chip segitiga 34 @200,275
+t Bangun {a}persegi ini punya {o}berapa sisi?
+> a shape sq 90 @200,125 #b ; o ask @200,255
+o {a}Satu, dua, tiga, empat. Persegi punya {z}empat sisi yang sama panjang!
+> 0 shape sq 85 @200,130 #b ; a t 1 34 @200,42 #r ; a+.4 t 2 34 @288,130 #r ; a+.8 t 3 34 @200,220 #r ; a+1.2 t 4 34 @112,130 #r ; !z chip 4_sisi 32 @200,275
+n Telusuri {a}garis tepinya satu per satu sampai kembali ke awal.
+
+@O|1/2*,1/4,1/3|Pecahan sederhana|½
+w Aku punya {a}satu roti. Aku mau berbagi dengan {b}Tito supaya adil. Bagaimana cara {q}memotongnya?
+> a e 🍞 100 @200,120 ; b face tito @330,120 ; b face nahla @70,120 ; q ask @200,240
+u 🍊 membelah jeruk|📄 melipat kertas|🍫 membagi cokelat
+d Kalau satu benda dipotong menjadi {a}dua bagian sama besar, setiap bagiannya disebut {b}setengah.
+> 0.3 pie 1 0 85 @125,140 ; a pie 2 0 85 @125,140 ; b pie 2 1 85 @125,140 ; b fr 1 2 58 @300,140
+h Pertama, potong menjadi bagian yang {a}sama besar. Kedua, hitung potongannya. Ada {b}empat. Satu potong dari empat disebut {z}seperempat!
+> 0.3 pie 1 0 85 @125,140 ; a pie 4 0 85 @125,140 ; b t 4_bagian 28 @300,70 ; z pie 4 1 85 @125,140 ; z fr 1 4 58 @300,170
+t Kertas ini dilipat jadi {a}dua bagian sama besar. Bagian yang {b}merah itu {o}berapa?
+> a fb 2 0 240 110 @200,115 ; b fb 2 1 240 110 @200,115 ; o ask @200,240
+o Ada {a}dua bagian sama besar, dan {b}satu berwarna merah. Itu namanya {z}setengah!
+> 0 fb 2 1 240 110 @200,95 ; !z fr 1 2 50 @200,235
+n Hitung {a}semua bagiannya dulu, lalu hitung yang {b}merah.

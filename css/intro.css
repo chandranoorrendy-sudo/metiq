@@ -1,0 +1,41 @@
+/* Metiq — pengantar bab (js/intro.js) */
+.mi { --bg: #dff5ee; --hill: #c5ebdf; --deep: #147e73; --ink: #17363c; position: fixed; inset: 0; z-index: 1000; overflow: auto; color: var(--ink); font-family: Nunito, system-ui, sans-serif; background: radial-gradient(120% 46% at 50% 108%, var(--hill) 99%, transparent 100%) var(--bg); animation: mi-in .25s ease-out; }
+.mi-nahla { --bg: #fff1cc; --hill: #ffe3a1; --deep: #94600a; }
+.mi-tito { --bg: #ffe6dd; --hill: #ffd0c0; --deep: #b3432a; }
+.mi-lumo { --bg: #e0ebff; --hill: #c6dafd; --deep: #2458b8; }
+.mi [hidden] { display: none !important; }
+.mi-in { box-sizing: border-box; display: flex; flex-direction: column; max-width: 640px; min-height: 100%; margin: 0 auto; padding: max(12px, env(safe-area-inset-top)) 16px max(16px, env(safe-area-inset-bottom)); }
+.mi-top { display: flex; align-items: center; gap: 10px; }
+.mi-steps { flex: 1; display: flex; gap: 6px; margin: 0; padding: 0; list-style: none; }
+.mi-steps li { flex: 1; font-size: .8125rem; font-weight: 800; text-align: center; opacity: .72; white-space: nowrap; }
+.mi-steps li.on { opacity: 1; color: var(--deep); }
+.mi-steps i { display: block; height: 8px; margin-bottom: 4px; border-radius: 8px; background: #fff; overflow: hidden; }
+.mi-steps u { display: block; width: 0; height: 100%; border-radius: 8px; background: var(--deep); }
+.mi-btn { flex: none; display: grid; place-items: center; width: 48px; height: 48px; padding: 0; border: 0; border-radius: 50%; background: #fff; color: var(--ink); cursor: pointer; }
+.mi-btn:active, .mi-go:active, .mi-opts button:active { transform: scale(.96); }
+.mi button:focus-visible { outline: 3px solid var(--deep); outline-offset: 3px; }
+.mi-stage { flex: 1 1 0; min-height: 200px; display: grid; }
+.mi-stage svg { width: 100%; height: 100%; max-height: 56vh; margin: auto; font-family: inherit; overflow: visible; }
+.mi-opts { display: flex; gap: 12px; justify-content: center; margin: 4px 0 14px; transition: opacity .25s, transform .25s; }
+.mi-opts.wait { opacity: 0; transform: translateY(10px); pointer-events: none; }
+.mi-opts button { flex: 1; max-width: 150px; min-height: 68px; border: 3px solid #fff; border-radius: 20px; background: #fff; color: var(--ink); font: 900 1.5rem Nunito, system-ui, sans-serif; cursor: pointer; }
+.mi-opts button:hover:not(:disabled) { border-color: var(--deep); }
+.mi-opts .right { background: #d4f5e2; border-color: #1f9d62; }
+.mi-opts .wrong { background: #ffe3e0; border-color: #e0604f; opacity: .7; }
+.mi-frac { display: inline-grid; line-height: 1.1; }
+.mi-frac b + b { border-top: 3px solid currentColor; }
+.mi-frac b { padding: 1px 8px; }
+.mi-talk { display: flex; align-items: center; gap: 8px; }
+.mi-who { flex: none; width: 104px; height: 104px; transform-origin: 50% 100%; }
+.mi-who svg { pointer-events: none; display: block; }
+.mi-cap { flex: 1; min-height: 4.2em; display: flow-root; box-sizing: border-box; margin: 0; padding: 14px 18px; border-radius: 22px 22px 22px 6px; background: #fff; font-size: 1.1875rem; font-weight: 700; line-height: 1.4; }
+.mi-cap span { border-radius: 6px; }
+.mi-cap .now { background: var(--hill); box-shadow: 0 0 0 3px var(--hill); }
+.mi-ctl, .mi-end { display: flex; align-items: center; justify-content: center; gap: 18px; min-height: 64px; margin-top: 14px; }
+.mi-main { width: 64px; height: 64px; background: var(--deep); color: #fff; }
+.mi-go { min-height: 56px; padding: 0 32px; border: 0; border-radius: 18px; background: var(--deep); color: #fff; font: 900 1.125rem Nunito, system-ui, sans-serif; cursor: pointer; }
+.mi-again { min-height: 48px; padding: 0 12px; border: 0; background: none; color: var(--deep); font: 800 1rem Nunito, system-ui, sans-serif; cursor: pointer; }
+@keyframes mi-in { from { opacity: 0; } }
+@media (max-width: 420px) { .mi-steps li { font-size: .75rem; } .mi-who, .mi-who svg { width: 84px; height: 84px; } .mi-cap { font-size: 1.0625rem; padding: 12px 14px; } .mi-opts button { font-size: 1.25rem; } }
+@media (max-height: 560px) { .mi-stage { min-height: 170px; } .mi-who, .mi-who svg { width: 72px; height: 72px; } .mi-ctl, .mi-end { margin-top: 6px; } }
+@media (prefers-reduced-motion: reduce) { .mi { animation: none; } .mi-opts { transition: none; } }

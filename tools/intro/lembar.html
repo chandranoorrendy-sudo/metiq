@@ -1,0 +1,14 @@
+<!DOCTYPE html><html lang="id"><head><meta charset="utf-8"><base href="../../"><title>Lembar periksa gambar pengantar</title><link rel="stylesheet" href="css/intro.css"><link href="https://fonts.googleapis.com/css2?family=Nunito:wght@700;900&display=swap" rel="stylesheet">
+<style>body{margin:0;font-family:Nunito}#s{display:grid;grid-template-columns:repeat(8,1fr);gap:3px}#s>div{font-size:10px;line-height:12px;background:#fff1cc;overflow:hidden}#s svg{width:100%;height:auto;display:block;overflow:hidden}</style></head><body><div id="s"></div>
+<script>window.METIQ_ASSET_VERSION=Date.now()</script><script src="js/mascot.js"></script><script src="js/mascot-friends.js"></script><script src="js/intro.js"></script>
+<script>
+// ?bab=A,B : gambar akhir setiap adegan; juga menandai isi yang keluar kanvas
+const ids=(new URLSearchParams(location.search).get('bab')||'').split(',');
+METIQ_INTRO.load().then(()=>document.fonts.ready).then(()=>{const out=[];window.bad=[];
+const all=ids[0]==='semua'?Object.keys(METIQ_INTRO_TEXT):ids;
+for(const id of all){try{METIQ_INTRO.open(id)}catch(e){bad.push(id+' '+e.message);continue}
+for(const k of ['why','why2','what','how','try','ok','no']){try{const D=METIQ_INTRO_TEXT[id].scenes[k];METIQ_INTRO.peek(k,D.dur+1.5);const v=document.querySelector('.mi-stage svg'),b=v.getBBox();if(b.x<-6||b.y<-6||b.x+b.width>406||b.y+b.height>326)bad.push(`${id} ${k} ${[b.x,b.y,b.x+b.width,b.y+b.height].map(Math.round)}`);if(ids[0]!=='semua')out.push(`<div>${id} ${k}${v.outerHTML}</div>`)}catch(e){bad.push(id+' '+k+' '+e.message)}
+if(k==='how'&&ids[0]!=='semua'){const D=METIQ_INTRO_TEXT[id].scenes[k];METIQ_INTRO.peek(k,D.dur*.55);out.splice(-1,0,`<div>${id} how tengah${document.querySelector('.mi-stage svg').outerHTML}</div>`)}}
+METIQ_INTRO.close(true)}
+s.innerHTML=out.join('');document.title='selesai'});
+</script></body></html>

@@ -1,0 +1,47 @@
+{
+  "C": {
+    "grade": "Kelas 1", "title": "Penjumlahan sampai 10", "who": "meti", "voice": "id-ID-GadisNeural", "rate": "-8%", "pitch": "+22Hz",
+    "options": ["5", "6", "7"], "answer": 1,
+    "labels": { "topic": "Penjumlahan" },
+    "say": {
+      "why": "Hai, aku Meti! Di keranjangku ada {a}tiga mangga. Lalu, Ibu memberi {b}dua mangga lagi. Sekarang, manggaku ada {q}berapa, ya?",
+      "why2": "Supaya bisa menjawabnya, kita belajar {f}penjumlahan. Penjumlahan kita pakai saat menghitung {x}mainan, {y}kue, atau {z}teman yang ikut bermain.",
+      "what": "Penjumlahan artinya {join}menggabungkan. {a}Tiga mangga digabung dengan {b}dua mangga. Kita menulisnya dengan tanda {plus}tambah.",
+      "how": "Begini caranya. Satu, mulai dari bilangan yang lebih besar, yaitu {start}tiga. Dua, hitung maju dua langkah. {h1}Empat, {h2}lima. Bilangan terakhir adalah jawabannya. Jadi, tiga tambah dua sama dengan {ans}lima!",
+      "try": "Sekarang giliranmu! {a}Empat {p}tambah {b}dua, {o}berapa, ya?",
+      "ok": "Hebat! Mulai dari {start}empat, lalu {h1}lima, {h2}enam. Jawabannya {ans}enam!",
+      "no": "Hampir! Mulai dari {start}empat, lalu hitung maju dua langkah. {h1}Lima, {h2}enam. Coba pilih lagi, ya!",
+      "end": "Kamu sudah siap. Yuk, mulai misinya!"
+    }
+  },
+  "3I": {
+    "grade": "Kelas 3", "title": "Memahami pecahan", "who": "nahla", "voice": "id-ID-GadisNeural", "rate": "-4%", "pitch": "+30Hz",
+    "options": ["2/3", "5/2", "2/5"], "answer": 2,
+    "labels": { "topic": "Pecahan", "den": "penyebut", "num": "pembilang" },
+    "say": {
+      "why": "Hai, aku Nahla! Aku punya satu {m}martabak manis. Ada {k}empat teman yang mau makan. Bagaimana cara membaginya supaya {cut}sama besar?",
+      "why2": "Satu potong martabak lebih kecil dari satu utuh. Untuk menuliskannya, kita perlu {f}pecahan. Pecahan kita pakai saat {x}memotong kue, {y}menakar bahan masakan, dan {z}membaca jam.",
+      "what": "Pecahan menunjukkan bagian dari satu yang utuh. Martabak ini dipotong menjadi {cut}empat bagian sama besar. {one}Satu potongnya disebut {f}satu per empat, atau seperempat.",
+      "how": "Begini cara menulis pecahan. Satu, hitung {n}semua bagian yang sama besar. Ada delapan. Tulis di {den}bawah, namanya penyebut. Dua, hitung bagian yang {k}berwarna merah. Ada lima. Tulis di {num}atas, namanya pembilang. Jadi, pecahannya {ans}lima per delapan!",
+      "try": "Sekarang giliranmu! Perhatikan {bar}gambar ini. Bagian yang berwarna {col}merah itu {o}berapa?",
+      "ok": "Hebat! Ada {n}lima bagian sama besar, dan {k}dua berwarna merah. Jadi, pecahannya {ans}dua per lima!",
+      "no": "Hampir! Hitung dulu {n}semua bagian untuk angka bawah. Lalu, hitung yang {k}merah untuk angka atas. Coba pilih lagi, ya!",
+      "end": "Kamu sudah siap. Yuk, mulai misinya!"
+    }
+  },
+  "5J": {
+    "grade": "Kelas 5", "title": "Persen", "who": "tito", "voice": "id-ID-ArdiNeural", "rate": "+0%", "pitch": "+30Hz",
+    "options": ["Rp500", "Rp5.000", "Rp10.000"], "answer": 1,
+    "labels": { "topic": "Persen", "sale": "DISKON", "disc": "diskon", "pay": "dibayar", "of": "dari" },
+    "say": {
+      "why": "Hai, aku Tito! Sepatu ini harganya {p}dua ratus ribu rupiah. Wah, sedang {d}diskon dua puluh lima persen! Jadi, {q}berapa yang harus kubayar?",
+      "why2": "Supaya tidak salah hitung, kita belajar {f}persen. Persen ada di mana-mana. Ada {x}diskon di toko, {y}baterai ponsel, sampai {z}peluang hujan.",
+      "what": "Persen artinya {g}per seratus. Bayangkan ada seratus kotak kecil. Dua puluh lima persen berarti {c}dua puluh lima dari seratus kotak. Itu sama dengan {e}seperempat.",
+      "how": "Begini caranya. Satu, gambar {bar}batang untuk harga penuh, yaitu seratus persen. Dua, bagi menjadi {cut}empat bagian sama besar, karena dua puluh lima persen itu seperempat. Tiga, hitung satu bagian. Dua ratus ribu dibagi empat, {one}lima puluh ribu. Itulah {disc}diskonnya. Jadi, yang dibayar adalah {ans}seratus lima puluh ribu rupiah!",
+      "try": "Sekarang giliranmu! {a}Sepuluh persen dari {b}lima puluh ribu rupiah itu {o}berapa, ya?",
+      "ok": "Hebat! Sepuluh persen artinya {n}sepersepuluh. Lima puluh ribu dibagi sepuluh, hasilnya {ans}lima ribu rupiah!",
+      "no": "Hampir! Sepuluh persen artinya {n}sepersepuluh. Bagi batangnya menjadi sepuluh bagian sama besar, lalu ambil {k}satu bagian. Coba pilih lagi, ya!",
+      "end": "Kamu sudah siap. Yuk, mulai misinya!"
+    }
+  }
+}
