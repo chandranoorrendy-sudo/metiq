@@ -1356,6 +1356,19 @@ body.coret-open #pq { -webkit-user-select: none; user-select: none; }
 .gsi { display: flex; justify-content: center; width: 100%; max-width: 360px; min-height: 46px; margin: 8px auto 0; }
 .gsi-wait .loading { padding: 8px; }
 .card .gsi { margin-top: 12px; }
+.pin h1 { margin: 6px 0; } .pin > .muted { margin: 0 0 6px; }
+.pin-art { display: flex; justify-content: center; }
+.pin-or { display: flex; align-items: center; gap: 12px; margin: 16px 0 12px; color: #5f7671; font-size: .9rem; font-weight: 700; }
+.pin-or::before, .pin-or::after { content: ''; flex: 1; height: 1px; background: #dbe8e4; }
+.pin-d { margin-top: 10px; border: 2px solid #dbeee9; border-radius: 14px; }
+.pin-d > summary { display: flex; align-items: center; justify-content: center; min-height: 48px; padding: 0 14px; color: #255e63; font-weight: 800; cursor: pointer; list-style: none; }
+.pin-d > summary::-webkit-details-marker { display: none; }
+.pin-d > summary::after { content: ''; width: 8px; height: 8px; margin: -4px 0 0 10px; border: solid currentColor; border-width: 0 2.5px 2.5px 0; transform: rotate(45deg); }
+.pin-d[open] > summary::after { margin-top: 4px; transform: rotate(-135deg); }
+.pin-d > :not(summary) { margin-left: 14px; margin-right: 14px; }
+.pin-d > :last-child:not(summary) { margin-bottom: 14px; }
+.pin-d + .muted { margin: 14px 0 0; }
+.pin-d .form { text-align: left; }
 
 /* =========================================================================
    v176 � Penyempurnaan tampilan

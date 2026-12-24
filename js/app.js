@@ -3743,34 +3743,38 @@ Ketik nama untuk konfirmasi: ${x.name}`);
   }
 
   /* ---------- Orang tua ---------- */
+  // Kepala halaman masuk/daftar orang tua: tombol Google paling atas. Akun baru dibuat otomatis (SQL 027 dan 028).
+  const parentTop = (title, sub) => `<div class="pin-art">${MQ.svg('hello', { size: 104 })}</div><h1>${title}</h1><p class="muted gonly">${sub}</p>
+        <div class="gonly"><div class="gsi" data-gi="report"><span class="gsi-wait">${loadingHTML}</span></div><p class="pin-or"><span>atau</span></p></div>`;
   function viewParentEnter() {
     const ses = session.get();
     if (cloudOn() && ses.role === 'ortu' && (ses.ptoken || (ses.pcode && ses.kids))) return go('#/ortu/anak');
+    const code = `<p class="muted small">Masukkan <b>kode keluarga</b> (semua anak sekaligus) atau kode orang tua satu anak. Kode berisi 6 huruf/angka dari admin atau guru.</p>
+        <form data-form="parentcode"><input name="code" class="codein" maxlength="6" autocomplete="off" autocapitalize="characters" placeholder="ABC123" aria-label="Kode keluarga atau kode orang tua" required><button class="btn ghost">Lihat laporan</button></form>
+        <p class="small muted trynote">Ingin mencoba dulu? Masukkan kode <b>1234</b> untuk melihat laporan anak contoh.</p>`;
+    const acc = cloudOn() && PARENTS_ON;
     app.innerHTML = shell(`
       <a class="back" href="#/">← Kembali</a>
-      ${cloudOn() && PARENTS_ON ? `<section class="card narrow"><div class="bigemoji center">👨‍👩‍👧</div><h1 class="center">Masuk akun orang tua</h1>
-        <p class="muted center small">Satu akun untuk semua anak: lihat laporan dan ikut belajar bersama anak.</p>
-        <form data-form="plogin" class="form">
+      <section class="card narrow center pin">${acc ? `${parentTop('Masuk akun orang tua', 'Lihat laporan semua anak. Belum punya akun? Akun dibuat otomatis saat masuk dengan Google.')}
+        <details class="pin-d galt"><summary>Masuk dengan email</summary><form data-form="plogin" class="form">
           <label>Email<input name="email" type="email" required autocomplete="email"></label>
           <label>Kata sandi<input name="pass" type="password" required autocomplete="current-password"></label>
           <button class="btn">Masuk</button>
-        </form><p class="center"><a href="#/ortu/daftar">Belum punya akun? Daftar dengan email</a> · <a href="#/ajukan/status">Cek status</a></p></section>` : ''}
-      <section class="card narrow center gshow" hidden><div class="bigemoji">👨‍👩‍👧</div><h1>Masuk dengan Google</h1><p class="muted">Lihat laporan semua anak yang tertaut ke akun Gmail Anda.</p><div class="gsi" data-gi="report"></div></section>
-      <section class="card narrow center">${cloudOn() && PARENTS_ON ? '<h2>Atau lihat laporan dengan kode</h2>' : '<div class="bigemoji">👨‍👩‍👧</div><h1>Laporan untuk orang tua</h1>'}<p class="muted">Masukkan <b>kode keluarga</b> (semua anak sekaligus) atau kode orang tua satu anak. Kode berisi 6 huruf/angka dari admin atau guru.</p>
-        <form data-form="parentcode"><input name="code" class="codein" maxlength="6" autocomplete="off" autocapitalize="characters" placeholder="ABC123" required><button class="btn ghost">Lihat laporan</button></form>
-        <p class="small muted trynote">Ingin mencoba dulu? Masukkan kode <b>1234</b> untuk melihat laporan anak contoh.</p></section>`);
-    gReveal();
+        </form><p class="small"><a href="#/ortu/daftar">Daftar dengan email</a> · <a href="#/ajukan/status">Cek status</a></p></details>
+        <details class="pin-d"><summary>Lihat laporan dengan kode</summary>${code}</details>` : `<h1>Laporan untuk orang tua</h1>${code}`}</section>`);
+    if (acc) gReveal();
   }
   function viewParentRegister() {
     app.innerHTML = shell(`
       <a class="back" href="#/ortu">← Kembali</a>
-      <section class="card narrow"><div class="bigemoji center">👨‍👩‍👧</div><h1 class="center">Daftar akun orang tua</h1>
-        <form data-form="pregister" class="form">
+      <section class="card narrow center pin">${parentTop('Daftar akun orang tua', 'Paling cepat dengan Google, tanpa membuat kata sandi baru.')}
+        <details class="pin-d galt"><summary>Daftar dengan email</summary><form data-form="pregister" class="form">
           <label>Nama<input name="name" required placeholder="mis. Ayah Bima" autocomplete="name"></label>
           <label>Email<input name="email" type="email" required autocomplete="email"></label>
           <label>Kata sandi (min. 8 karakter)<input name="pass" type="password" minlength="8" required autocomplete="new-password"></label>
           <button class="btn">Buat akun</button>
-        </form><p class="muted small center">Setelah masuk, tambahkan anak dengan kode orang tua dari guru.</p></section>`);
+        </form></details><p class="muted small">Setelah masuk, tambahkan anak dengan kode orang tua dari guru.</p></section>`);
+    gReveal();
   }
   // Satu kesimpulan untuk orang tua, ditulis sebagai kalimat sehari-hari
   const DOW = ['Min', 'Sen', 'Sel', 'Rab', 'Kam', 'Jum', 'Sab'];
@@ -4570,10 +4574,11 @@ Ketik nama untuk konfirmasi: ${x.name}`);
     try { on = (await Cloud.google.enabled()) && (await Cloud.google.ready()); } catch (e) {}
     try { sessionStorage.setItem('metiq_gate', on ? 'on' : 'off'); } catch (e) {}
   }
-  // Tombol Google hanya muncul bila fiturnya sudah aktif
+  // Tombol Google hanya muncul bila fiturnya sudah aktif. .gshow: muncul bila aktif; .gonly: hilang bila tidak aktif, lalu .galt (email) dibuka
   function gReveal() {
-    if (!Cloud.enabled || !Cloud.google) return;
-    Cloud.google.enabled().then((on) => on && Cloud.google.ready()).then((ok) => { if (ok) { document.querySelectorAll('.gshow').forEach((e) => { e.hidden = false; }); gMount(); } }).catch(() => {});
+    const off = () => { document.querySelectorAll('.gonly').forEach((e) => { e.hidden = true; }); document.querySelectorAll('.galt').forEach((e) => { e.open = true; }); };
+    if (!Cloud.enabled || !Cloud.google) return off();
+    Cloud.google.enabled().then((on) => on && Cloud.google.ready()).catch(() => false).then((ok) => { if (!ok) return off(); document.querySelectorAll('.gshow').forEach((e) => { e.hidden = false; }); gMount(); });
   }
   function viewParentGate() {
     const ses = session.get(), st = S.student(ses.id), nm = st ? esc(String(st.name).trim().split(/\s+/)[0]) : 'kamu';
