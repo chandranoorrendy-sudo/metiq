@@ -449,10 +449,17 @@
   }
 
   // Mulai belajar tanpa kelas: cukup nama, lalu anak mendapat kode belajar pribadi.
-  async function viewStudentStart() {
+  // HP yang pernah dipakai belajar: tampilan pertama adalah Gmail orang tua; form nama tetap ada di #/siswa-baru/nama.
+  async function viewStudentStart(byName) {
     // Orang tua yang sudah memilih anak langsung masuk ke dasbor anak itu, tidak perlu mengetik nama lagi.
     const ses = session.get();
     if (ses.role === 'ortu' && ses.kid && await enterAsKid(S.student(ses.kid))) return go('#/belajar');
+    if (!byName && usedBefore()) {
+      const seq = routeSeq; app.innerHTML = loadingHTML;
+      const on = await gReady();
+      if (seq !== routeSeq) return;
+      if (on) return viewGmailStart();
+    }
     app.innerHTML = `<form data-form="newkid">${mqBack('#/')}
       <main class="mq-screen"><div class="mq-ob-body">
         <div class="mq-big-say"><div class="mq-bubble"><p>Hi! What's <b class="hl">your name</b>?</p></div>${MQ.svg('hello', { size: 170 })}</div>
@@ -472,7 +479,7 @@
         <div class="mq-steps"><div><span class="n">1</span>You'll find this code on the <b>Me</b> page</div><div><span class="n">2</span>Have a class code? <a class="mq-inline" href="#/siswa">Log in with a class code</a></div></div>
         <p class="gshow center" hidden><button type="button" class="gbtn" data-act="gkids">${GLOGO}<span>Forgot the code? Sign in with a parent's Gmail</span></button></p>
       </div></main>
-      <div class="mq-foot"><div class="mq-foot-in"><button class="mq-btn pulse">Log in</button><a class="mq-btn ghost" style="text-align:center" href="#/ortu">Sign in with a parent account</a><a class="mq-link" style="text-align:center" href="#/siswa-baru">No code yet? Start learning</a></div></div></form>`;
+      <div class="mq-foot"><div class="mq-foot-in"><button class="mq-btn pulse">Log in</button><a class="mq-btn ghost" style="text-align:center" href="#/ortu">Sign in with a parent account</a><a class="mq-link" style="text-align:center" href="#/siswa-baru/nama">No code yet? Start learning</a></div></div></form>`;
     setTimeout(() => { const i = document.querySelector('input[name=code]'); if (i) i.focus(); }, 280);
     gReveal();
   }
@@ -4545,9 +4552,11 @@
     const st = S.student(ses.id); if (!st || st.classId) return 'off';
     try { return sessionStorage.getItem('metiq_gate') || 'check'; } catch (e) { return 'off'; }
   }
+  const gReady = async () => { try { return !!(Cloud.enabled && Cloud.google && (await Cloud.google.enabled()) && (await Cloud.google.ready())); } catch (e) { return false; } };
+  // HP ini pernah dipakai belajar: ada tanda dari Keluar, atau anak yang sudah tertaut ke Gmail orang tua
+  const usedBefore = () => { try { return !!localStorage.getItem('metiq_used') || Object.keys(localStorage).some((k) => k.startsWith('metiq_pok_')); } catch (e) { return false; } };
   async function gateProbe() {
-    let on = false;
-    try { on = (await Cloud.google.enabled()) && (await Cloud.google.ready()); } catch (e) {}
+    const on = await gReady();
     try { sessionStorage.setItem('metiq_gate', on ? 'on' : 'off'); } catch (e) {}
   }
   // Tombol Google hanya muncul bila fiturnya sudah aktif. .gshow: muncul bila aktif; .gonly: hilang bila tidak aktif, lalu .galt (email) dibuka
@@ -4574,7 +4583,7 @@
     app.innerHTML = `${mqBack('#/')}<main class="mq-screen"><div class="mq-ob-body gkids">
       <div class="mq-big-say"><div class="mq-bubble"><p>Hello, <b class="hl">${esc(d.parentName || 'Parent')}</b>! ${kids.length ? 'Who wants to learn?' : 'No child is linked to this account yet.'}</p></div>${MQ.svg(kids.length ? 'happy' : 'ask', { size: 140 })}</div>
       ${kids.length ? `<div class="mq-list">${kids.map((k) => `<button data-act="gpick" data-id="${esc(k.id)}"><span class="em">${avHTML(k.avatar)}</span><span class="grow">${esc(k.name)}${k.className ? `<small>${esc(k.className)}</small>` : ''}</span><span class="go">›</span></button>`).join('')}</div>`
-        : '<div class="mq-list"><a href="#/siswa-baru"><span class="em">🌱</span>Start learning as a new child<span class="go">›</span></a><a href="#/kode"><span class="em">🔑</span>I have a learning code<span class="go">›</span></a></div><p class="mq-hint center">Children who start learning and then ask a parent to sign in with Gmail will appear here.</p>'}
+        : '<div class="mq-list"><a href="#/siswa-baru/nama"><span class="em">🌱</span>Start learning as a new child<span class="go">›</span></a><a href="#/kode"><span class="em">🔑</span>I have a learning code<span class="go">›</span></a></div><p class="mq-hint center">Children who start learning and then ask a parent to sign in with Gmail will appear here.</p>'}
     </div></main>`;
   }
   function gUseKid(k) {
@@ -4618,7 +4627,8 @@
     app.innerHTML = `${mqBack('#/')}<main class="mq-screen"><div class="mq-ob-body gate-in">
       <div class="mq-big-say"><div class="mq-bubble"><p>Mom or Dad, sign in with <b class="hl">Gmail</b> to continue your child's learning.</p></div>${MQ.svg('hello', { size: 140 })}</div>
       <div class="gsi" data-gi="kids"></div>
-      <p class="gate-note">Use the Gmail you used when your child started learning. Metiq only saves the parent's name and email for learning reports.</p></div></main>`;
+      <p class="gate-note">Use the Gmail you used when your child started learning. Metiq only saves the parent's name and email for learning reports.</p></div></main>
+      <div class="mq-foot"><div class="mq-foot-in"><a class="mq-btn ghost" style="text-align:center" href="#/kode">Log in with a code</a><a class="mq-link" style="text-align:center" href="#/siswa-baru/nama">First time here? Start learning</a></div></div>`;
     gMount();
   }
 
@@ -4664,7 +4674,7 @@
       case '': case undefined: return appWelcomeNeeded() ? viewAppWelcome() : viewHome();
       case 'kurikulum': if (b !== undefined && anyGrade(+b)) { setGrade(+b); ss.set('strand', ''); history.replaceState(null, '', '#/kurikulum'); } return viewCurriculum();
       case 'siswa': return b ? viewStudentPick(b) : viewStudentEnter();
-      case 'siswa-baru': return viewStudentStart();
+      case 'siswa-baru': return viewStudentStart(b === 'nama');
       case 'kode': return viewStudentCode();
       case 'mulai': return viewTryStart(b);
       case 'ajukan': return b === 'status' ? viewRequestStatus(c) : b ? viewRequestForm(b) : viewRequestChooser();
@@ -4943,6 +4953,7 @@
       const ses = session.get();
       if (cloudOn() && ses.role === 'guru' && ses.token) Cloud.rpc('teacher_logout', { p_token: ses.token }).catch(() => {});
       if (cloudOn() && ses.role === 'ortu' && ses.ptoken) Cloud.rpc('parent_logout', { p_token: ses.ptoken }).catch(() => {});
+      if (!ses.demo && (ses.role === 'siswa' || ses.role === 'ortu')) { try { localStorage.setItem('metiq_used', '1'); } catch (e) {} }
       session.set({}); loaded = { key: '', at: 0 };
       // Kalau sudah di beranda, hash tidak berubah sehingga tidak ada render ulang; panggil route langsung.
       if (!location.hash || location.hash === '#' || location.hash === '#/') return route();
@@ -5270,7 +5281,7 @@
 
   // Buka Metiq selalu dari beranda/dasbor saat aplikasi baru dibuka, bukan dari
   // halaman kode kelas. Berguna untuk instalasi pertama dan tautan lama.
-  if (/^#\/(siswa-baru|siswa|kode)\/?$/.test(location.hash)) {
+  if (/^#\/(siswa-baru(\/nama)?|siswa|kode)\/?$/.test(location.hash)) {
     const boot = session.get(), to = boot.role === 'siswa' ? '#/belajar' : '#/';
     try { history.replaceState(null, '', location.pathname + location.search + to); } catch (e) { /* biarkan hash apa adanya */ }
   }
