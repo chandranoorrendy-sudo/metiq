@@ -818,6 +818,8 @@
       <ol class="quests">${info.ss.map((s, i) => `<li>${quest(s, i)}</li>`).join('')}</ol>
       ${chest}`, 'belajar');
     setTimeout(() => { const c = document.querySelector('.quest.cur'); if (c && c.getBoundingClientRect().bottom > innerHeight - 110) c.scrollIntoView({ block: 'center' }); }, 80);
+    const lab = window.METIQ_LAB.of(u.id);
+    if (lab) document.querySelector('.place-hero').insertAdjacentHTML('afterend', `<a class="qlesson lab-entry" href="#/lab/${lab.id}"><span class="em">🔬</span><span class="grow"><b>Metiq Lab: ${esc(lab.title)}</b><small>${S.progress(st.id, LAB_KEY[lab.id]).att ? 'Sudah selesai. Boleh dicoba lagi.' : 'Tebak, coba, lalu temukan sendiri rahasianya'}</small></span><u aria-hidden="true">›</u></a>`);
     if (window.METIQ_INTRO.has(u.id)) {
       document.querySelector('.place-hero').insertAdjacentHTML('afterend', `<button class="qlesson intro-entry" data-act="intro" data-u="${u.id}"><span class="em">🎬</span><span class="grow"><b>Tonton pengantar</b><small>Kenapa kita belajar ini dan bagaimana caranya</small></span><u aria-hidden="true">›</u></button>`); // di luar templat agar kunci terjemahan tidak bergeser
       const key = 'metiq_intro_' + st.id; let seen = []; try { seen = JSON.parse(localStorage.getItem(key)) || []; } catch (e) { /* mode privat */ }
@@ -828,6 +830,15 @@
         if (playIntro(u.id)) { try { localStorage.setItem(key, JSON.stringify(seen.concat(u.id))); } catch (e) { /* mode privat */ } }
       }).catch(() => { /* tanpa internet: pengantar dilewati */ });
     }
+  }
+  // Metiq Lab (js/lab.js). Hasilnya dicatat seperti misi (kunci 'm:'), jadi tidak mengubah SmartScore.
+  const LAB_KEY = { ten: 'm:labTen', kali: 'm:labKali', bagi: 'm:labBagi' };
+  function viewLab(id) {
+    const ses = session.get(), st = S.student(ses.id), uid = window.METIQ_LAB.unitOf(id); if (ses.role !== 'siswa' || !st) return go('#/siswa'); if (!uid) return go('#/belajar');
+    window.METIQ_LAB.open(app, id, {
+      back: '#/bab/' + uid, mascot: (who, mood, size) => MQ.svg(mood, { size, who: who === 'meti' ? undefined : who, enter: false }),
+      onDone: (r) => { const res = S.recordMission(st.id, LAB_KEY[id].slice(2), r.stars, r.ms); if (cloudOn()) Cloud.queueProgress(st.id, session.get().code, LAB_KEY[id], res); },
+    });
   }
   // Pengantar bab (js/intro.js); "Mulai misi" membuka misi yang sedang berjalan
   function playIntro(uid) {
@@ -4656,7 +4667,7 @@ Ketik nama untuk konfirmasi: ${x.name}`);
     gMount();
   }
 
-  const GATED = new Set(['belajar', 'bab', 'latihan', 'ujian', 'asesmen', 'tugas', 'aku', 'hadiah', 'laporanku', 'permainan', 'main', 'profesi', 'misi', 'olimpiade', 'pelajaran']);
+  const GATED = new Set(['belajar', 'bab', 'latihan', 'ujian', 'asesmen', 'tugas', 'aku', 'hadiah', 'laporanku', 'permainan', 'main', 'profesi', 'misi', 'olimpiade', 'pelajaran', 'lab']);
   // Setelah daftar/masuk, sisipkan beranda tepat di belakang halaman tujuan agar
   // tombol Back (termasuk tombol Android) langsung kembali ke beranda, bukan ke
   // formulir login/daftar.
@@ -4683,7 +4694,7 @@ Ketik nama untuk konfirmasi: ${x.name}`);
     const seq = ++routeSeq;
     S.setMode(cloudOn());
     if (session.get().demo) tlog('view', { p: a === 'guru' ? 'guru/' + (b || '') : a || 'beranda', ...(a === 'latihan' || a === 'main' || a === 'pelajaran' ? { s: b } : {}) });
-    const needsData = a === 'kelas' || a === 'sesi' || a === 'belajar' || a === 'asesmen' || a === 'permainan' || a === 'main' || a === 'hadiah' || a === 'laporanku' || a === 'latihan' || (a === 'ortu' && (b === 'laporan' || b === 'anak')) || (a === 'guru' && b && b !== 'masuk' && b !== 'daftar') || a === 'avatar' || a === 'notifikasi' || a === 'tugas' || a === 'aku' || a === 'ujian' || a === 'profesi' || a === 'misi' || (a === 'harga' && session.get().role === 'ortu' && session.get().ptoken) || (!a && cloudOn() && ['guru', 'ortu', 'siswa'].includes(session.get().role));
+    const needsData = a === 'kelas' || a === 'sesi' || a === 'belajar' || a === 'asesmen' || a === 'permainan' || a === 'main' || a === 'hadiah' || a === 'laporanku' || a === 'latihan' || (a === 'ortu' && (b === 'laporan' || b === 'anak')) || (a === 'guru' && b && b !== 'masuk' && b !== 'daftar') || a === 'avatar' || a === 'notifikasi' || a === 'tugas' || a === 'aku' || a === 'ujian' || a === 'profesi' || a === 'misi' || a === 'lab' || (a === 'harga' && session.get().role === 'ortu' && session.get().ptoken) || (!a && cloudOn() && ['guru', 'ortu', 'siswa'].includes(session.get().role));
     if (needsData && !(await ensure())) return;
     if (seq !== routeSeq) return;
     // Anak tanpa kelas: Ayah/Bunda masuk dengan Gmail sekali di HP ini sebelum lanjut belajar
@@ -4713,6 +4724,7 @@ Ketik nama untuk konfirmasi: ${x.name}`);
       case 'olimpiade': return b === 'latih' ? viewOlLatih(c) : b === 'simulasi' ? viewOlSim(c) : viewOlimpiade();
       case 'profesi': return b === 'topik' ? viewJobTopic(c) : b ? viewProfession(b) : viewJobs();
       case 'misi': return viewMission(b);
+      case 'lab': return viewLab(b);
       case 'tugas': return TASKS_ON ? viewTasks() : go('#/belajar');
       case 'ujian': return viewTest(b);
       case 'aku': return viewProfile();
