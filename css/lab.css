@@ -1,4 +1,4 @@
-/* Metiq Lab (js/lab.js) */
+/* Lab (js/lab.js) */
 .lab { --bg: #dff5ee; --deep: #147e73; --soft: #c5ebdf; --ink: #17363c; min-height: 100vh; background: var(--bg); color: var(--ink); font-family: Nunito, system-ui, sans-serif; }
 .lab-nahla { --bg: #fff1cc; --deep: #94600a; --soft: #ffe3a1; }
 .lab-tito { --bg: #ffe6dd; --deep: #b3432a; --soft: #ffd0c0; }
@@ -49,3 +49,8 @@
 @media (max-width: 420px) { .lab-who, .lab-who svg { width: 68px; height: 68px; } .lab-say p { font-size: 1.02rem; padding: 11px 13px; } .lab-prog li { font-size: .74rem; } .lab-notes li { font-size: .9rem; } }
 @media (prefers-reduced-motion: reduce) { .lab-tray.spin { transition: none; } }
 .lab-notes h2 .lab-ic { width: 1.2em; height: 1.2em; vertical-align: -.25em; }
+.lab-svg { display: block; max-width: 100%; height: auto; max-height: 236px; margin: 0 auto; font-family: Nunito, system-ui, sans-serif; } .lab-svg + .lab-svg, .lab-svg + .lab-two { margin-top: 10px; }
+.lab-mini { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 12px; } .lab-mini .lab-svg { flex: 0 1 auto; min-width: 0; margin: 0; max-height: 110px; }
+.lab-lines p { margin: 6px 0; text-align: center; font-size: 1.25rem; font-weight: 900; overflow-wrap: anywhere; }
+.lab-step > span { max-width: 140px; line-height: 1.15; } .lab-step b { min-width: 2.2em; }
+.lab-step > span { flex: 0 1 104px; min-width: 64px; }

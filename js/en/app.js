@@ -425,7 +425,7 @@
   function studentNav(active) {
     const st = studentNow(); if (!st) return '';
     const todo = TASKS_ON ? todoCount(st) : 0;
-    const items = [['belajar', '#/belajar', 'Learn', IC.learn], ['lab', '#/lab', 'Metiq Lab', IC.lab], ...(TASKS_ON ? [['tugas', '#/tugas', 'Tasks', IC.task]] : []), ['main', '#/permainan', 'Play', IC.game], ['profesi', '#/profesi', 'Careers', IC.job], ...(adabOn() ? [] : [['hadiah', '#/hadiah', 'Rewards', IC.gift]])];
+    const items = [['belajar', '#/belajar', 'Learn', IC.learn], ['lab', '#/lab', 'Lab', IC.lab], ...(TASKS_ON ? [['tugas', '#/tugas', 'Tasks', IC.task]] : []), ['main', '#/permainan', 'Play', IC.game], ['profesi', '#/profesi', 'Careers', IC.job], ...(adabOn() ? [] : [['hadiah', '#/hadiah', 'Rewards', IC.gift]])];
     return `<nav class="mq-nav" aria-label="Menu"><div class="mq-nav-in">${items.map(([k, h, l, ic]) => `<a href="${h}" class="${k === active ? 'on' : ''}">${ic}${l}${k === 'tugas' && todo ? `<span class="dot">${todo}</span>` : ''}</a>`).join('')}</div></nav>`;
   }
   // Dipakai halaman lama (permainan, hadiah) agar menu bawah ikut tampil untuk siswa
@@ -818,7 +818,7 @@
       ${chest}`, 'belajar');
     setTimeout(() => { const c = document.querySelector('.quest.cur'); if (c && c.getBoundingClientRect().bottom > innerHeight - 110) c.scrollIntoView({ block: 'center' }); }, 80);
     const lab = window.METIQ_LAB.of(u.id);
-    if (lab) document.querySelector('.place-hero').insertAdjacentHTML('afterend', `<a class="qlesson lab-entry" href="#/lab/${lab.id}"><span class="em">${IC.lab}</span><span class="grow"><b>Metiq Lab: ${esc(lab.title)}</b><small>${S.progress(st.id, LAB_KEY[lab.id]).att ? 'Finished. You can try it again.' : 'Guess, test it, and discover the secret yourself'}</small></span><u aria-hidden="true">›</u></a>`);
+    if (lab) document.querySelector('.place-hero').insertAdjacentHTML('afterend', `<a class="qlesson lab-entry" href="#/lab/${lab.id}"><span class="em">${IC.lab}</span><span class="grow"><b>Lab: ${esc(lab.title)}</b><small>${S.progress(st.id, labKey(lab.id)).att ? 'Finished. You can try it again.' : 'Guess, test it, and discover the secret yourself'}</small></span><u aria-hidden="true">›</u></a>`);
     if (window.METIQ_INTRO.has(u.id)) {
       document.querySelector('.place-hero').insertAdjacentHTML('afterend', `<button class="qlesson intro-entry" data-act="intro" data-u="${u.id}"><span class="em">🎬</span><span class="grow"><b>Watch the intro</b><small>Why we learn this and how it works</small></span><u aria-hidden="true">›</u></button>`); // di luar templat agar kunci terjemahan tidak bergeser
       const key = 'metiq_intro_' + st.id; let seen = []; try { seen = JSON.parse(localStorage.getItem(key)) || []; } catch (e) { /* mode privat */ }
@@ -830,19 +830,23 @@
       }).catch(() => { /* tanpa internet: pengantar dilewati */ });
     }
   }
-  // Metiq Lab (js/lab.js). Hasilnya dicatat seperti misi (kunci 'm:'), jadi tidak mengubah SmartScore.
-  const LAB_KEY = { ten: 'm:labTen', kali: 'm:labKali', bagi: 'm:labBagi' };
+  // Lab (js/lab.js). Hasilnya dicatat seperti misi (kunci 'm:'), jadi tidak mengubah SmartScore.
+  const labKey = (id) => 'm:lab' + ({ ten: 'Ten', kali: 'Multiply', bagi: 'Divide' }[id] || id);   // maks 10 huruf agar muat di server
+  let labG = null; // kelas yang dibuka di halaman Lab
   function viewLabs() {
     const ses = session.get(), st = S.student(ses.id); if (ses.role !== 'siswa' || !st) return go('#/siswa');
-    const row = (x) => { const u = UNITS.find((y) => y.id === x.unit), done = S.progress(st.id, LAB_KEY[x.id]).att; return `<li><a class="labs-card w-${x.who} ${done ? 'done' : ''}" href="#/lab/${x.id}/menu"><span class="labs-who">${MQ.svg('happy', { size: 72, who: x.who === 'meti' ? undefined : x.who, enter: false })}</span><span class="grow"><small>${gname(u.grade)} · ${esc(u.name)}</small><b>${esc(x.title)}</b><small>${done ? 'Finished. You can try it again.' : 'Guess, test it, and discover the secret yourself'}</small></span><u aria-hidden="true">${done ? IC.ok : '›'}</u></a></li>`; };
-    app.innerHTML = mqPage(`<header class="labs-head"><span class="labs-ic">${IC.lab}</span><div><h1>${'Metiq Lab'}</h1><p>${'Be a discoverer! Guess first, try it yourself, then find the pattern.'}</p></div></header>
-      <ul class="labs">${window.METIQ_LAB.list().map(row).join('')}</ul>`, 'lab');
+    const g = labG || Math.max(1, Math.min(6, +getGrade() || 1)), pos = (x) => UNITS.findIndex((u) => u.id === x.unit), all = window.METIQ_LAB.list().filter((x) => x.grade === g).sort((a, b) => pos(a) - pos(b));
+    const row = (x) => { const u = UNITS.find((y) => y.id === x.unit), done = S.progress(st.id, labKey(x.id)).att; return `<li><a class="labs-card w-${x.who} ${done ? 'done' : ''}" href="#/lab/${x.id}/menu"><span class="labs-who">${MQ.svg('happy', { size: 72, who: x.who === 'meti' ? undefined : x.who, enter: false })}</span><span class="grow"><small>${esc(u.name)}</small><b>${esc(x.title)}</b><small>${done ? 'Finished. You can try it again.' : 'Guess, test it, and discover the secret yourself'}</small></span><u aria-hidden="true">${done ? IC.ok : '›'}</u></a></li>`; };
+    app.innerHTML = mqPage(`<header class="labs-head"><span class="labs-ic">${IC.lab}</span><div><h1>${'Lab'}</h1><p>${'Be a discoverer! Guess first, try it yourself, then find the pattern.'}</p></div></header>
+      <nav class="labs-tabs" aria-label="${'Choose a grade'}">${[1, 2, 3, 4, 5, 6].map((n) => `<button data-act="labg" data-g="${n}" aria-pressed="${n === g}">${gname(n)}</button>`).join('')}</nav>
+      <p class="labs-count">${`${all.filter((x) => S.progress(st.id, labKey(x.id)).att).length} of ${all.length} Labs finished`}</p>
+      <ul class="labs">${all.map(row).join('')}</ul>`, 'lab'); { const t = document.querySelector('.labs-tabs'), b = t && t.querySelector('[aria-pressed="true"]'); if (b) t.scrollLeft = b.offsetLeft - t.offsetLeft - 60; }
   }
   function viewLab(id, from) {
     const ses = session.get(), st = S.student(ses.id), uid = window.METIQ_LAB.unitOf(id); if (ses.role !== 'siswa' || !st) return go('#/siswa'); if (!uid) return go('#/belajar');
     window.METIQ_LAB.open(app, id, {
       back: from === 'menu' ? '#/lab' : '#/bab/' + uid, menu: from === 'menu', mascot: (who, mood, size) => MQ.svg(mood, { size, who: who === 'meti' ? undefined : who, enter: false }),
-      onDone: (r) => { const res = S.recordMission(st.id, LAB_KEY[id].slice(2), r.stars, r.ms); if (cloudOn()) Cloud.queueProgress(st.id, session.get().code, LAB_KEY[id], res); },
+      onDone: (r) => { const res = S.recordMission(st.id, labKey(id).slice(2), r.stars, r.ms); if (cloudOn()) Cloud.queueProgress(st.id, session.get().code, labKey(id), res); },
     });
   }
   // Pengantar bab (js/intro.js); "Mulai misi" membuka misi yang sedang berjalan
@@ -1041,6 +1045,42 @@
     const open = new Set(pieceOrder(i).slice(0, have));
     return `<div class="alb-pz ${cls || ''}">${ALB[i].svg}<div class="alb-cover">${[...Array(PIECES).keys()].map((k) => `<i class="${open.has(k) ? 'open' : ''}"></i>`).join('')}</div></div>`;
   };
+  // Keping yang baru didapat, ditampilkan di akhir sesi: seluruh puzzle, keping barunya, dan letaknya.
+  // Hasil sesi dicatat dan digambar dulu (then), lalu puzzle tampil di atasnya sampai anak menekan Lanjutkan.
+  const pzKey = (sid) => 'metiq_pzseen_' + sid;
+  function pzSeen(sid) { // jumlah keping yang sudah pernah ditampilkan; pertama kali = jumlah sekarang
+    let n = null; try { n = localStorage.getItem(pzKey(sid)); } catch (e) { /* mode privat */ }
+    const now = pieceTotal(sid); if (n === null || +n > now) { n = now; pzSave(sid, now); }
+    return +n;
+  }
+  function pzSave(sid, n) { try { localStorage.setItem(pzKey(sid), String(n)); } catch (e) { /* mode privat */ } }
+  const PZ_POS = ['top left', 'top middle', 'top right', 'middle left', 'middle', 'middle right', 'bottom left', 'bottom middle', 'bottom right'];
+  let PZ = null;
+  function showPieces(sid, then) {
+    const max = ALB.length * PIECES, to = Math.min(pieceTotal(sid), max), from = Math.min(pzSeen(sid), max);
+    then();
+    if (adabOn() || to <= from) return;
+    pzSave(sid, to); PZ = { sid, at: from, to, box: document.createElement('div') };
+    Object.assign(PZ.box, { className: 'pz-over' }); PZ.box.setAttribute('role', 'dialog'); PZ.box.setAttribute('aria-modal', 'true');
+    document.body.appendChild(PZ.box); document.body.classList.add('pz-on'); pzScreen();
+  }
+  function pzClose() { if (!PZ) return; PZ.box.remove(); document.body.classList.remove('pz-on'); PZ = null; }
+  addEventListener('hashchange', pzClose);
+  function pzScreen() {
+    const i = Math.floor(PZ.at / PIECES), a = ALB[i], had = PZ.at % PIECES, have = Math.min(PIECES, had + PZ.to - PZ.at), full = have === PIECES;
+    const order = pieceOrder(i), fresh = order.slice(had, have), n = fresh.length, old = new Set(order.slice(0, had));
+    const cell = (k) => { const f = fresh.indexOf(k); return `<i class="${old.has(k) ? 'open' : f >= 0 ? 'fresh' : ''}" ${f >= 0 ? `style="--d:${0.5 + f * 0.45}s"` : ''}></i>`; };
+    const crop = (k) => a.svg.replace(/ role="img" aria-label="[^"]*"/, ' aria-hidden="true"').replace(/viewBox="([^"]+)"/, (_, b) => { const [x, y, w, h] = b.split(/[ ,]+/).map(Number); return `viewBox="${x + (k % 3) * w / 3} ${y + Math.floor(k / 3) * h / 3} ${w / 3} ${h / 3}"`; });
+    if (full) { try { localStorage.setItem('metiq_albseen_' + PZ.sid, String(i + 1)); } catch (e) { /* mode privat */ } }
+    PZ.box.innerHTML = `<section class="pz-win"><h1>${n > 1 ? `You got ${n} puzzle pieces!` : 'You got 1 puzzle piece!'}</h1>
+        <div class="pz-new">${fresh.map((k) => `<figure><span>${crop(k)}</span><figcaption>${PZ_POS[k]}</figcaption></figure>`).join('')}</div>
+        <div class="alb-pz big" role="img" aria-label="${`Puzzle with ${have} of ${PIECES} pieces revealed`}">${a.svg.replace(/ role="img" aria-label="[^"]*"/, ' aria-hidden="true"')}<div class="alb-cover">${[...Array(PIECES).keys()].map(cell).join('')}</div></div>
+        <div class="alb-prog"><i style="width:${(have / PIECES) * 100}%"></i><span>${have}/${PIECES}</span></div>
+        ${full ? `<h2>${esc(a.name)}</h2><p class="pl">📍 ${esc(a.place)}</p><p>💡 ${esc(a.fact)}</p>` : `<p>${`Pieces left: <b>${PIECES - have}</b>. Can you guess the picture yet?`}</p>`}<button class="mq-btn pulse" data-act="pznext">Continue</button></section>`;
+    PZ.box.scrollTop = 0; PZ.box.querySelector('[data-act]').focus({ preventScroll: true }); if (full) window.SFX.mastered(); else window.SFX.levelUp();
+    PZ.at += n;
+  }
+  function pzNext() { if (!PZ) return; if (PZ.at < PZ.to) return pzScreen(); pzClose(); app.innerHTML = app.innerHTML; window.scrollTo(0, 0); } // gambar ulang supaya animasi bintang terlihat
   function viewPrizes() {
     const ses = session.get(); const st = S.student(ses.id);
     if (ses.role !== 'siswa' || !st) return go('#/siswa');
@@ -1349,8 +1389,8 @@
   }
   function nextQ() {
     if ('speechSynthesis' in window) speechSynthesis.cancel();
-    if (P.test) { if (P.count >= TEST_N) return renderChest(); P.sk = SKILLS[P.test.queue[P.count]]; }
-    else if (!P.diag && P.count >= P.len) return renderRound();
+    if (P.test) { if (P.count >= TEST_N) return showPieces(P.sid, renderChest); P.sk = SKILLS[P.test.queue[P.count]]; }
+    else if (!P.diag && P.count >= P.len) return showPieces(P.sid, renderRound);
     let q, guard = 0;
     // latihan fakta berpola (urut, acak, bentuk lain); asesmen dan ujian bab tetap acak
     if (!P.test && !P.diag && window.METIQ_POLA && window.METIQ_POLA.has(P.sk.id)) q = window.METIQ_POLA.next(P.sid, P.sk.id);
@@ -1434,6 +1474,7 @@
     const near = !ok && (tag === 'meleset-satu' || tag === 'tertukar-digit');
     const asgDone = (a) => a.skills.filter((k) => SKILLS[k]).every((k) => S.progress(P.sid, k).score >= 80);
     const myAsg = P.test ? [] : S.assignmentsFor(P.sid).filter((a) => a.skills.includes(P.sk.id) && !asgDone(a));
+    pzSeen(P.sid); // catat jumlah keping sebelum jawaban ini
     const pzBefore = prizeBoard(P.sid, P.sk.grade).open;
     const info = { ok, given: strip(given), answer: strip(q.answer), text: strip(q.log || q.text), tag, ms: Date.now() - P.qStart, rid: P.rid || null, kind: P.test ? 'test' : 'practice', unit: P.test ? P.test.unit : null };
     const res = P.test ? S.logAnswer(P.sid, P.sk.id, info) : S.record(P.sid, P.sk.id, info);
@@ -1452,7 +1493,7 @@
     const buddyLine = ok ? ['Awesome! You got it!', 'Let\'s move on to the next challenge!', 'You\'re getting better!'][P.count % 3] : 'It\'s okay, let\'s try again together!';
     if (reply) { const spk = reply.querySelector('.mq-spk'); if (spk) spk.remove(); reply.innerHTML = `<span class="mq-buddy-line" role="status">${buddyLine}</span>`; }
     const finished = ok ? myAsg.filter(asgDone) : [];
-    if (!adabOn() && prizeBoard(P.sid, P.sk.grade).open > pzBefore) setTimeout(() => toast('🧩 You got a new puzzle piece!'), 1200);
+    if (!adabOn() && prizeBoard(P.sid, P.sk.grade).open > pzBefore) setTimeout(() => PZ || toast('🧩 You got a puzzle piece! See it after this session.'), 1200);
     finished.forEach((a) => markDone(a.id, P.sid, 'siswa'));
     const fb = document.getElementById('fb'), pq = document.getElementById('pq');
     const how = `<details class="mq-how" open><summary>💡 See how</summary><div class="explain">${q.explain}${kolomOf(q, P.sk)}<p>${LESSONS[P.sk.unit] ? `<button class="link" data-act="lopen" data-u="${P.sk.unit}">📖 Still unsure? Open the lesson</button>` : ''}${window.METIQ_ANIM.has(P.sk.unit) ? ` · <button class="link small" data-act="anim" data-u="${P.sk.unit}">🎬 Watch the animation</button>` : ''}</p><div class="anim-inline"></div></div></details>`;
@@ -2843,14 +2884,14 @@
     const linked = deviceKids().some((d) => d.sid === k.id);
     return `<section class="card realcard"><h2>👨‍👩‍👧 ${linked ? `These are ${esc(k.name)}'s results on this device` : 'This is a sample report'}</h2>
       <p class="small">${linked ? `This report contains the assessment, practice, and games ${esc(k.name)} did while trying as a student on this device.` : 'This report uses sample data.'} If your child already uses Metiq at school, ask the teacher for the <b>parent code</b> (6 letters/digits), then tap <b>Log out</b> and enter that code under <i>I'm a parent</i>. The real report will connect on any phone.</p>
-      <div class="row-btn left"><button class="btn sm" data-act="realsignup" data-k="ortu">Daftar akun orang tua →</button><button class="btn sm ghost" data-act="logout">Exit demo mode</button></div></section>`;
+      <div class="row-btn left"><button class="btn sm" data-act="realsignup" data-k="ortu">Sign up as a parent →</button><button class="btn sm ghost" data-act="logout">Exit demo mode</button></div></section>`;
   }
 
   /* ---------- Pengajuan akun sungguhan (disetujui super admin) ---------- */
   const REQ = {
     guru: { icon: '👩‍🏫', title: 'Teacher', desc: 'Free and active right away, with no approval needed. For school teachers, tutors, or anyone who teaches math.' },
     homeschool: { icon: '🏡', title: 'Homeschool families', desc: 'Free: sign up as a teacher, then add your children in the Students tab.' },
-    ortu: { icon: '👨‍👩‍👧', title: 'Parent', desc: 'Akun orang tua aktif otomatis, tanpa persetujuan admin.' },
+    ortu: { icon: '👨‍👩‍👧', title: 'Parent', desc: 'Parent accounts are active right away, with no admin approval.' },
     siswa: { icon: '🧒', title: 'Student', desc: 'No class code from a teacher yet. The Metiq admin will place you in a suitable class.' },
   };
   const myRequests = () => ls.get('metiq_requests', []);
@@ -4901,6 +4942,8 @@
     else if (act === 'drawadd') { if (!P || P.locked || P.drawCount >= 20) return; P.drawCount++; P.drawTouched = true; renderDrawInput(); refreshCheck(); }
     else if (act === 'drawzero') { if (!P || P.locked) return; P.drawCount = 0; P.drawTouched = true; renderDrawInput(); refreshCheck(); }
     else if (act === 'next') nextQ();
+    else if (act === 'labg') { labG = +el.dataset.g; viewLabs(); const b = document.querySelector('.labs-tabs [aria-pressed="true"]'); if (b) b.focus(); }
+    else if (act === 'pznext') pzNext();
     else if (act === 'again') viewPractice(P.sk.id, true);
     else if (act === 'intro') window.METIQ_INTRO.load().then(() => playIntro(el.dataset.u)).catch(() => toast('The intro couldn\'t load. Check your internet and try again.'));
     else if (act === 'say') { if (P.q.audio) playClips(P.q.audio); else speak(P.q.speak || P.q.text.replace(/<table class="mtbl mv">[\s\S]*?<\/table>/g, '')); }  // tabel tegak (versi HP) tidak ikut dibacakan

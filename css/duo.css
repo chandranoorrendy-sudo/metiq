@@ -2755,7 +2755,7 @@ input:focus, select:focus { border-color: #278e83; box-shadow: 0 0 0 3px rgba(39
 .ol-cta b { font-weight: 900; }
 .ol-cta.ready { border-color: #e8b93c; background: linear-gradient(110deg, #ffefbd, #fffaf0); }
 
-/* Daftar Metiq Lab */
+/* Daftar Lab */
 .lab-entry .em svg { display: block; width: 32px; height: 32px; color: #2f6fc9; }
 .labs-head { display: flex; align-items: center; gap: 14px; padding: 16px 4px 12px; }
 .labs-head h1 { margin: 0; font-weight: 900; font-size: 1.45rem; } .labs-head p { margin: 2px 0 0; color: #4d625d; font-weight: 700; }
@@ -2768,3 +2768,18 @@ input:focus, select:focus { border-color: #278e83; box-shadow: 0 0 0 3px rgba(39
 .labs-card small { display: block; color: #40564f; font-size: .82rem; font-weight: 700; }
 .labs-who { flex: none; } .labs-card u { flex: none; font-size: 1.5rem; font-weight: 900; text-decoration: none; } .labs-card u svg { display: block; width: 26px; height: 26px; color: #147e73; }
 .labs-card:active { transform: scale(.99); }
+.labs-tabs { display: flex; gap: 8px; overflow-x: auto; padding: 4px 4px 8px; scrollbar-width: none; }
+.labs-tabs button { flex: none; min-height: 44px; padding: 0 16px; border: 2px solid #dbeee9; border-radius: 999px; background: #fff; color: #21463f; font: inherit; font-weight: 800; cursor: pointer; }
+.labs-tabs [aria-pressed="true"] { border-color: #147e73; background: #147e73; color: #fff; }
+.labs-count { margin: 2px 6px 10px; color: #4d625d; font-weight: 700; }
+
+/* Keping puzzle yang didapat di akhir sesi */
+.pz-over { position: fixed; inset: 0; z-index: 90; overflow-y: auto; padding: max(14px, env(safe-area-inset-top)) 16px max(18px, env(safe-area-inset-bottom)); background: linear-gradient(#e3f3ff, #f4fbff); color: var(--mq-ink); } body.pz-on { overflow: hidden; }
+.pz-win { max-width: 460px; margin: 0 auto; padding: 8px 0 0; text-align: center; font-weight: 700; } .pz-win h1 { margin: 0 0 12px; font-size: 1.5rem; font-weight: 900; line-height: 1.2; } .pz-win h2 { margin: 6px 0 0; font-weight: 900; }
+.pz-new { display: flex; flex-wrap: wrap; justify-content: center; gap: 14px; margin-bottom: 16px; }
+.pz-new figure { margin: 0; } .pz-new span { display: block; width: 72px; height: 72px; padding: 3px; border-radius: 14px; background: #ffc800; box-shadow: 0 4px 0 #e0a800; }
+.pz-new svg { display: block; width: 100%; height: 100%; border-radius: 11px; } .pz-new figcaption { margin-top: 8px; font-size: .82rem; font-weight: 800; }
+.alb-cover i.fresh { z-index: 1; background: none; box-shadow: 0 0 0 4px #ffc800, 0 0 14px 4px rgba(255, 200, 0, .7); }
+.alb-cover i.fresh::after { inset: 0; border-radius: 8px; background: #1cb0f6; animation: pz-open .5s cubic-bezier(.4, 0, .7, .2) var(--d) both; }
+@keyframes pz-open { 40% { transform: scale(1.12) rotate(4deg); opacity: 1; } 100% { transform: scale(.2) rotate(-25deg); opacity: 0; } }
+@media (prefers-reduced-motion: reduce) { .alb-cover i.fresh::after { animation: none; opacity: 0; } }
