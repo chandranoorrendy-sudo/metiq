@@ -48,3 +48,4 @@
 .lab-entry { background: #eaf3ff; border-color: #c4dbfb; }
 @media (max-width: 420px) { .lab-who, .lab-who svg { width: 68px; height: 68px; } .lab-say p { font-size: 1.02rem; padding: 11px 13px; } .lab-prog li { font-size: .74rem; } .lab-notes li { font-size: .9rem; } }
 @media (prefers-reduced-motion: reduce) { .lab-tray.spin { transition: none; } }
+.lab-notes h2 .lab-ic { width: 1.2em; height: 1.2em; vertical-align: -.25em; }

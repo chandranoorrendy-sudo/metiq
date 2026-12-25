@@ -1,6 +1,8 @@
 /* Metiq Lab: anak menebak, mencoba, menemukan polanya sendiri, lalu memakainya di soal baru.
  *   METIQ_LAB.of('B')            Lab untuk bab ini ({ id, title }) atau undefined
- *   METIQ_LAB.open(kotak, id, { back, onDone(hasil), mascot(who, mood, size) })
+ *   METIQ_LAB.list()             semua Lab ({ id, title, unit, who, grade }) untuk halaman menu
+ *   METIQ_LAB.icon               ikon labu kaca
+ *   METIQ_LAB.open(kotak, id, { back, menu, onDone(hasil), mascot(who, mood, size) })
  * Teks dan ucapan: js/lab-teks.js, rekaman: audio/lab/<bahasa>/ (dibuat tools/lab/buat-suara.py).
  * Kedua bahasa ada di berkas ini, jadi berkas ini tidak ikut diterjemahkan tools/i18n/build.js.
  */
@@ -8,10 +10,10 @@
   const LANG = window.METIQ_LANG === 'en' ? 'en' : 'id', T = window.METIQ_LAB_TEXT[LANG];
   const U = {
     id: { steps: ['Tebak', 'Coba', 'Temukan', 'Pakai'], close: 'Keluar dari Lab', listen: 'Dengarkan lagi', next: 'Lanjut', finish: 'Selesai', hint: 'Petunjuk', record: 'Catat', turn: 'Putar', notes: 'Catatanku', guess: 'Tebakanmu', result: 'Hasil percobaan',
-      full: 'terisi', empty: 'kosong', egg: 'Telur', rows: 'Baris', cols: 'Isi tiap baris', parts: 'Jumlah potongan', less: 'Kurangi', add: 'Tambah', chapter: 'Lanjut ke bab', again: 'Main lagi', found: 'Temuanmu', step: 'Tahap', of: 'dari', piece: 'Potongan',
+      full: 'terisi', empty: 'kosong', egg: 'Telur', rows: 'Baris', cols: 'Isi tiap baris', parts: 'Jumlah potongan', less: 'Kurangi', add: 'Tambah', chapter: 'Lanjut ke bab', more: 'Lab lainnya', again: 'Main lagi', found: 'Temuanmu', step: 'Tahap', of: 'dari', piece: 'Potongan',
       arr: (r, c) => `${r} baris, tiap baris ${c}`, dup: 'Yang ini sudah dicatat. Coba yang lain, ya.', seven: 'Coba 7 telur dulu, seperti di cerita.', square: 'Baris dan isinya sama. Coba dua bilangan yang berbeda.', short: 'Masih kurang panjang. Warnai lagi.', long: 'Terlalu panjang. Kurangi warnanya.', odd: (n) => `Dengan ${n} potongan, tidak ada yang pas. Ubah jumlah potongannya.`, no: 'Belum tepat.' },
     en: { steps: ['Guess', 'Try', 'Discover', 'Use it'], close: 'Leave the Lab', listen: 'Listen again', next: 'Next', finish: 'Finish', hint: 'Hint', record: 'Record', turn: 'Turn', notes: 'My notes', guess: 'Your guess', result: 'Test result',
-      full: 'full', empty: 'empty', egg: 'Eggs', rows: 'Rows', cols: 'In each row', parts: 'Number of pieces', less: 'Fewer', add: 'More', chapter: 'Go to the chapter', again: 'Play again', found: 'Your discovery', step: 'Step', of: 'of', piece: 'Piece',
+      full: 'full', empty: 'empty', egg: 'Eggs', rows: 'Rows', cols: 'In each row', parts: 'Number of pieces', less: 'Fewer', add: 'More', chapter: 'Go to the chapter', more: 'More Labs', again: 'Play again', found: 'Your discovery', step: 'Step', of: 'of', piece: 'Piece',
       arr: (r, c) => `${r} ${r === 1 ? 'row' : 'rows'} of ${c}`, dup: 'You already recorded this one. Try another.', seven: 'Try 7 eggs first, like in the story.', square: 'Both numbers are the same. Try two different numbers.', short: 'Still too short. Color some more.', long: 'Too long. Color fewer pieces.', odd: (n) => `With ${n} pieces, nothing fits exactly. Change the number of pieces.`, no: 'Not quite.' },
   }[LANG];
   const L = (id, en) => (LANG === 'en' ? en : id);
@@ -24,6 +26,7 @@
     bagi: { unit: '4H', who: 'nahla', grade: 4, start: { d: 4, n: 0 }, guess: L(['Adi', 'Budi', 'Sama banyak'], ['Adi', 'Budi', 'The same']), real: 2,
       find: L(['Atas dan bawah dikali bilangan yang sama', 'Atas dan bawah ditambah bilangan yang sama', 'Hanya angka bawah yang dikali'], ['Multiply top and bottom by the same number', 'Add the same number to top and bottom', 'Multiply only the bottom number']), use: ['2', '1', '4'] },
   };
+  const ICON = '<svg class="lab-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 14.5h10l2.3 4.2A1.5 1.5 0 0 1 18 21H6a1.5 1.5 0 0 1-1.3-2.3z" fill="currentColor" fill-opacity=".25" stroke="none"/><path d="M8.5 3h7M10 3v6L4.7 18.7A1.5 1.5 0 0 0 6 21h12a1.5 1.5 0 0 0 1.3-2.3L14 9V3M7 14.5h10"/><circle cx="10.5" cy="17.7" r=".6" fill="currentColor"/><circle cx="14" cy="18" r=".6" fill="currentColor"/></svg>';
   const GOAL = 3;
   const shown = (t) => (Array.isArray(t) ? t[0] : t);
   const frac = (n, d) => `<span class="lab-fr"><b>${n}</b><b>${d}</b></span>`;
@@ -98,7 +101,7 @@
     if (s === 1) { pic = P.play(C.v, C.log); ctl = `${C.log.length >= GOAL ? next() : ''}<button class="mq-btn ${C.log.length >= GOAL ? 'ghost' : ''}" data-lab="measure">${C.id === 'kali' ? '↻ ' + U.turn : '✏️ ' + U.record}</button>${notes()}`; }
     if (s === 2) { if (C.id === 'ten') pic = P.play(C.v, C.log); ctl = notes() + opts(X.find, C.mixF, 'find') + (C.ok ? `<div class="lab-cmp"><span>${U.guess}<b>${X.guess[C.guess]}</b></span><span>${U.result}<b>${X.guess[X.real]}</b></span></div>${next()}` : ''); }
     if (s === 3) { pic = C.hints >= 3 ? P.help() : ''; ctl = opts(X.use, C.mixU, 'use') + (C.ok ? next(U.finish) : C.hints < 3 ? `<button class="lab-hint" data-lab="hint">💡 ${U.hint} ${C.hints + 1}/3</button>` : ''); }
-    if (s === 4) { ctl = `<section class="lab-notes"><h2>🔬 ${U.found}</h2><ol>${C.log.slice(0, GOAL).map((x) => `<li class="on">${P.note(x)}</li>`).join('')}</ol></section><a class="mq-btn" href="${C.o.back}">${U.chapter}</a><button class="mq-btn ghost" data-lab="again">${U.again}</button>`; }
+    if (s === 4) { ctl = `<section class="lab-notes"><h2>${ICON} ${U.found}</h2><ol>${C.log.slice(0, GOAL).map((x) => `<li class="on">${P.note(x)}</li>`).join('')}</ol></section><a class="mq-btn" href="${C.o.back}">${C.o.menu ? U.more : U.chapter}</a><button class="mq-btn ghost" data-lab="again">${U.again}</button>`; }
     const act = document.activeElement, keep = act && C.box.contains(act) && act.dataset.lab ? `[data-lab="${act.dataset.lab}"]${act.dataset.v !== undefined ? `[data-v="${act.dataset.v}"]` : ''}` : '';
     C.box.innerHTML = `<div class="lab lab-${X.who}"><header class="lab-top"><a class="lab-x" href="${C.o.back}" aria-label="${U.close}">✕</a>
         <ol class="lab-prog" aria-label="${U.step} ${Math.min(s + 1, 4)} ${U.of} 4">${U.steps.map((x, i) => `<li class="${i < s ? 'done' : i === s ? 'on' : ''}"><i></i>${x}</li>`).join('')}</ol></header>
@@ -149,5 +152,6 @@
     line('guess'); draw(); return true;
   }
   const of = (unit) => { const id = Object.keys(LABS).find((k) => LABS[k].unit === unit); return id && { id, title: T[id].title }; };
-  window.METIQ_LAB = { of, open, unitOf: (id) => LABS[id] && LABS[id].unit };
+  const list = () => Object.keys(LABS).map((id) => ({ id, title: T[id].title, unit: LABS[id].unit, who: LABS[id].who, grade: LABS[id].grade }));
+  window.METIQ_LAB = { of, list, open, icon: ICON, unitOf: (id) => LABS[id] && LABS[id].unit };
 })();

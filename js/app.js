@@ -389,6 +389,8 @@
     spk: '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M3 9v6h4l5 4V5L7 9H3z"/><path d="M15.5 8.5a5 5 0 010 7M18 6a8.5 8.5 0 010 12" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg>',
     ok: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7"/></svg>',
     lock: '<svg viewBox="0 0 24 24" fill="currentColor"><rect x="5" y="10" width="14" height="10" rx="2.5"/><path d="M8 10V8a4 4 0 018 0v2" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></svg>',
+    learn: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M13 3H5.5A1.5 1.5 0 0 0 4 4.5v15A1.5 1.5 0 0 0 5.5 21h11a1.5 1.5 0 0 0 1.5-1.5V14"/><path d="M7 8.5c.8-1.8 1.9-1.8 2.2 0s1.3 1.5 1.9.2M7 13h2.5M7 17c1-1.3 1.7-1.3 2.5 0s1.7 1.2 2.7 0"/><path d="M18.8 3.2l2.2 2.2-7.6 7.9-3 .8.7-3.100z" fill="currentColor" fill-opacity=".22"/></svg>',
+    lab: window.METIQ_LAB.icon,
     home: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 11l8-7 8 7v8a1 1 0 01-1 1h-4v-6H9v6H5a1 1 0 01-1-1z"/></svg>',
     task: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="4" width="14" height="17" rx="2.5"/><path d="M9 4h6v3H9zM8.5 12h7M8.5 16h5"/></svg>',
     game: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="7" width="18" height="11" rx="5.5"/><path d="M8 10.5v4M6 12.5h4"/><circle cx="15.5" cy="11.5" r=".8" fill="currentColor"/><circle cx="18" cy="14" r=".8" fill="currentColor"/></svg>',
@@ -428,7 +430,7 @@
   function studentNav(active) {
     const st = studentNow(); if (!st) return '';
     const todo = TASKS_ON ? todoCount(st) : 0;
-    const items = [['belajar', '#/belajar', 'Belajar', IC.home], ...(TASKS_ON ? [['tugas', '#/tugas', 'Tugas', IC.task]] : []), ['main', '#/permainan', 'Main', IC.game], ['profesi', '#/profesi', 'Profesi', IC.job], ...(adabOn() ? [] : [['hadiah', '#/hadiah', 'Hadiah', IC.gift]]), ['aku', '#/aku', 'Aku', IC.me]];
+    const items = [['belajar', '#/belajar', 'Belajar', IC.learn], ['lab', '#/lab', 'Metiq Lab', IC.lab], ...(TASKS_ON ? [['tugas', '#/tugas', 'Tugas', IC.task]] : []), ['main', '#/permainan', 'Main', IC.game], ['profesi', '#/profesi', 'Profesi', IC.job], ...(adabOn() ? [] : [['hadiah', '#/hadiah', 'Hadiah', IC.gift]])];
     return `<nav class="mq-nav" aria-label="Menu"><div class="mq-nav-in">${items.map(([k, h, l, ic]) => `<a href="${h}" class="${k === active ? 'on' : ''}">${ic}${l}${k === 'tugas' && todo ? `<span class="dot">${todo}</span>` : ''}</a>`).join('')}</div></nav>`;
   }
   // Dipakai halaman lama (permainan, hadiah) agar menu bawah ikut tampil untuk siswa
@@ -437,7 +439,9 @@
     const m = app.querySelector('main.wrap'); if (m) m.classList.add('mq-has-nav');
     app.insertAdjacentHTML('beforeend', studentNav(active));
   }
-  const mqPage = (inner, active) => `<div class="mq-page"><div class="mq-appbar"><a class="mq-apphome" href="#/" aria-label="Beranda Metiq"><img src="icons/icon.svg?v=${window.METIQ_ASSET_VERSION}" alt=""><b>Metiq</b></a><button class="mq-appback" data-act="goback" aria-label="Kembali">${IC.back}</button></div>${inner}</div>${studentNav(active)}`;
+  // Profil siswa di kanan atas setiap halaman, pengganti tombol Aku di menu bawah
+  const meChip = (active) => { const st = studentNow(); return st ? `<a class="mq-mechip ${active === 'aku' ? 'on' : ''}" href="#/aku" aria-label="Profil akun ${esc(st.name)}"><span class="av">${avHTML(st.avatar)}</span><b>${'Aku'}</b></a>` : ''; };
+  const mqPage = (inner, active) => `<div class="mq-page"><div class="mq-appbar"><a class="mq-apphome" href="#/" aria-label="Beranda Metiq"><img src="icons/icon.svg?v=${window.METIQ_ASSET_VERSION}" alt=""><b>Metiq</b></a><button class="mq-appback" data-act="goback" aria-label="Kembali">${IC.back}</button>${meChip(active)}</div>${inner}</div>${studentNav(active)}`;
 
   // Layar penuh dengan tombol kembali dan maskot (masuk kelas, pilih nama)
   const mqBack = (href) => `<div class="mq-top"><a class="mq-ico" href="${href}" aria-label="Kembali">${IC.back}</a></div>`;
@@ -481,7 +485,7 @@
       <main class="mq-screen"><div class="mq-ob-body">
         <div class="mq-big-say"><div class="mq-bubble"><p>Masukkan <b class="hl">kode belajarmu</b>.</p></div>${MQ.svg('ask', { size: 160 })}</div>
         <input class="mq-code" name="code" maxlength="6" placeholder="••••••" autocomplete="off" autocapitalize="characters" autocorrect="off" spellcheck="false" aria-label="Kode belajar" required>
-        <div class="mq-steps"><div><span class="n">1</span>Kode ini ada di halaman <b>Aku</b></div><div><span class="n">2</span>Punya kode kelas? <a class="mq-inline" href="#/siswa">Masuk lewat kode kelas</a></div></div>
+        <div class="mq-steps"><div><span class="n">1</span>Kode ini ada di halaman <b>Aku</b> (kanan atas)</div><div><span class="n">2</span>Punya kode kelas? <a class="mq-inline" href="#/siswa">Masuk lewat kode kelas</a></div></div>
         <p class="gshow center" hidden><button type="button" class="gbtn" data-act="gkids">${GLOGO}<span>Lupa kode? Masuk dengan Gmail Ayah/Bunda</span></button></p>
       </div></main>
       <div class="mq-foot"><div class="mq-foot-in"><button class="mq-btn pulse">Masuk</button><a class="mq-btn ghost" style="text-align:center" href="#/ortu">Masuk dengan akun orang tua</a><a class="mq-link" style="text-align:center" href="#/siswa-baru/nama">Belum punya kode? Mulai belajar</a></div></div></form>`;
@@ -565,6 +569,12 @@
   }
   // bintang delapan sinar, seperti delapan lengan Meti
   const SAPA_IC = '<svg class="mq-hello-ic" viewBox="0 0 40 40" aria-hidden="true">' + [0, 45, 90, 135].map((a) => `<rect x="17.5" y="2" width="5" height="36" rx="2.5" transform="rotate(${a} 20 20)"/>`).join('') + '</svg>';
+  // Olimpiade: tantangan lebih. Terbuka untuk semua; anak yang capaiannya tinggi diajak secara khusus.
+  function olympiadReady(sid) {
+    const sc = Object.entries(S.progressAll(sid)).filter(([k, p]) => SKILLS[k] && p.att).map(([, p]) => p.score || 0);
+    return sc.length >= 5 && sc.reduce((a, b) => a + b, 0) / sc.length >= 80;
+  }
+  const olympiadCard = (sid) => { const ready = olympiadReady(sid); return `<a class="ol-cta ${ready ? 'ready' : ''}" href="#/olimpiade"><span class="ol-medal" aria-hidden="true"><svg viewBox="0 0 40 40"><path d="M12 4h7l2 12-6 4zM28 4h-7l-2 12 6 4z" fill="currentColor" opacity=".72"/><circle cx="20" cy="24" r="10" fill="none" stroke="currentColor" stroke-width="3"/><path d="m20 17 2 5 5 .4-3.8 3.2 1.2 4.9-4.4-2.8-4.4 2.8 1.2-4.9-3.8-3.2 5-.4z" fill="currentColor"/></svg></span><span class="grow"><b>${'Olimpiade'}</b><small>${ready ? 'Nilaimu tinggi. Kamu siap untuk soal yang lebih menantang!' : 'Untuk kamu yang ingin tantangan lebih'}</small></span><span aria-hidden="true">›</span></a>`; };
   function viewStudentHome() {
     const ses = session.get(); const st = S.student(ses.id);
     if (ses.role !== 'siswa' || !st) return go('#/siswa');
@@ -590,7 +600,6 @@
           <button class="mq-ring ${mins >= goal ? 'done' : ''}" style="--p:${Math.min(100, (mins / goal) * 100)}" data-act="tip" data-t="🎯 Target hari ini: ${Math.min(goal, Math.floor(mins))} dari ${goal} menit" aria-label="Target harian"><span>🎯</span></button>
         </div>
         <div class="mq-account-tools">
-          <a class="mq-profile-link" href="#/aku" aria-label="Profil akun ${esc(st.name)}"><span class="av">${avHTML(st.avatar)}</span><span class="mq-profile-name">${esc(st.name)}</span></a>
           <button class="mq-tool-btn mq-music-btn" data-act="musictoggle" aria-pressed="${window.MUSIC.enabled()}"><span class="em" aria-hidden="true">${window.MUSIC.enabled() ? '🎵' : '🔇'}</span><span class="t mq-visually-hidden">${window.MUSIC.label(window.MUSIC.enabled())}</span></button>
           <button class="mq-tool-btn mq-lang-btn" data-act="lang" aria-label="Ganti bahasa">${window.METIQ_LANG === 'en' ? 'EN' : 'ID'}</button>
         </div>
@@ -601,6 +610,7 @@
       ${unsent ? `<div class="mq-demo">📶 ${unsent} jawaban menunggu internet untuk dikirim ke guru.</div>` : ''}
       ${TASKS_ON && todo ? `<a class="mq-task" href="#/tugas"><span class="em">📌</span><b>${todo} tugas dari gurumu</b><span>›</span></a>` : ''}
       <a class="mq-task daily-entry" href="#/harian"><span class="em">📚</span><b>Jalur drill hari ini</b><span>Mulai 10 soal →</span></a>
+      ${olympiadCard(st.id)}
       ${allDone ? `<div class="mq-all">${MQ.svg('cheer', { size: 120 })}<div>Semua bab ${gname(g)} sudah tuntas! 🎉</div><button class="mq-btn" style="margin-top:12px" data-act="gsheet">Pilih kelas lain</button></div>` : ''}
       ${isleMapHTML(st, isles, fresh, { biomes: (() => { const stats = Object.fromEntries(EXPEDITION_ORDER.map((w) => [w, { done: 0, total: 0 }])); m.units.forEach((u) => { const p = stats[mapWorldOf(u)]; p.total++; if (u.skills.every((s) => ['done', 'gold'].includes(m.st(s.id).state))) p.done++; }); return stats; })() })}
       ${gradeSheet}`, 'belajar');
@@ -819,7 +829,7 @@
       ${chest}`, 'belajar');
     setTimeout(() => { const c = document.querySelector('.quest.cur'); if (c && c.getBoundingClientRect().bottom > innerHeight - 110) c.scrollIntoView({ block: 'center' }); }, 80);
     const lab = window.METIQ_LAB.of(u.id);
-    if (lab) document.querySelector('.place-hero').insertAdjacentHTML('afterend', `<a class="qlesson lab-entry" href="#/lab/${lab.id}"><span class="em">🔬</span><span class="grow"><b>Metiq Lab: ${esc(lab.title)}</b><small>${S.progress(st.id, LAB_KEY[lab.id]).att ? 'Sudah selesai. Boleh dicoba lagi.' : 'Tebak, coba, lalu temukan sendiri rahasianya'}</small></span><u aria-hidden="true">›</u></a>`);
+    if (lab) document.querySelector('.place-hero').insertAdjacentHTML('afterend', `<a class="qlesson lab-entry" href="#/lab/${lab.id}"><span class="em">${IC.lab}</span><span class="grow"><b>Metiq Lab: ${esc(lab.title)}</b><small>${S.progress(st.id, LAB_KEY[lab.id]).att ? 'Sudah selesai. Boleh dicoba lagi.' : 'Tebak, coba, lalu temukan sendiri rahasianya'}</small></span><u aria-hidden="true">›</u></a>`);
     if (window.METIQ_INTRO.has(u.id)) {
       document.querySelector('.place-hero').insertAdjacentHTML('afterend', `<button class="qlesson intro-entry" data-act="intro" data-u="${u.id}"><span class="em">🎬</span><span class="grow"><b>Tonton pengantar</b><small>Kenapa kita belajar ini dan bagaimana caranya</small></span><u aria-hidden="true">›</u></button>`); // di luar templat agar kunci terjemahan tidak bergeser
       const key = 'metiq_intro_' + st.id; let seen = []; try { seen = JSON.parse(localStorage.getItem(key)) || []; } catch (e) { /* mode privat */ }
@@ -833,10 +843,16 @@
   }
   // Metiq Lab (js/lab.js). Hasilnya dicatat seperti misi (kunci 'm:'), jadi tidak mengubah SmartScore.
   const LAB_KEY = { ten: 'm:labTen', kali: 'm:labKali', bagi: 'm:labBagi' };
-  function viewLab(id) {
+  function viewLabs() {
+    const ses = session.get(), st = S.student(ses.id); if (ses.role !== 'siswa' || !st) return go('#/siswa');
+    const row = (x) => { const u = UNITS.find((y) => y.id === x.unit), done = S.progress(st.id, LAB_KEY[x.id]).att; return `<li><a class="labs-card w-${x.who} ${done ? 'done' : ''}" href="#/lab/${x.id}/menu"><span class="labs-who">${MQ.svg('happy', { size: 72, who: x.who === 'meti' ? undefined : x.who, enter: false })}</span><span class="grow"><small>${gname(u.grade)} · ${esc(u.name)}</small><b>${esc(x.title)}</b><small>${done ? 'Sudah selesai. Boleh dicoba lagi.' : 'Tebak, coba, lalu temukan sendiri rahasianya'}</small></span><u aria-hidden="true">${done ? IC.ok : '›'}</u></a></li>`; };
+    app.innerHTML = mqPage(`<header class="labs-head"><span class="labs-ic">${IC.lab}</span><div><h1>${'Metiq Lab'}</h1><p>${'Jadi penemu! Tebak dulu, coba sendiri, lalu temukan polanya.'}</p></div></header>
+      <ul class="labs">${window.METIQ_LAB.list().map(row).join('')}</ul>`, 'lab');
+  }
+  function viewLab(id, from) {
     const ses = session.get(), st = S.student(ses.id), uid = window.METIQ_LAB.unitOf(id); if (ses.role !== 'siswa' || !st) return go('#/siswa'); if (!uid) return go('#/belajar');
     window.METIQ_LAB.open(app, id, {
-      back: '#/bab/' + uid, mascot: (who, mood, size) => MQ.svg(mood, { size, who: who === 'meti' ? undefined : who, enter: false }),
+      back: from === 'menu' ? '#/lab' : '#/bab/' + uid, menu: from === 'menu', mascot: (who, mood, size) => MQ.svg(mood, { size, who: who === 'meti' ? undefined : who, enter: false }),
       onDone: (r) => { const res = S.recordMission(st.id, LAB_KEY[id].slice(2), r.stars, r.ms); if (cloudOn()) Cloud.queueProgress(st.id, session.get().code, LAB_KEY[id], res); },
     });
   }
@@ -1757,10 +1773,10 @@
     const low = active.length ? F.slice().sort((a, b) => sum(a[0]) - sum(b[0]))[0] : null;
     const cell = (n) => `<td class="${n ? '' : 'muted'}">${n || '–'}</td>`;
     const intro = `<section class="card"><h2>🏅 Olimpiade</h2>
-      <p class="small">Untuk guru pembimbing olimpiade. Siswa berlatih di menu <b>Main → Olimpiade</b> (SD, SMP, SMA). Di sini terlihat berapa soal yang sudah dipecahkan setiap siswa di tiap bidang, dan skor simulasi terbaiknya.</p>
+      <p class="small">Untuk guru pembimbing olimpiade. Siswa berlatih di menu <b>Belajar → Olimpiade</b> (SD, SMP, SMA). Di sini terlihat berapa soal yang sudah dipecahkan setiap siswa di tiap bidang, dan skor simulasi terbaiknya.</p>
       <p class="small muted">💡 Membina tim khusus? Buat kelas baru, misalnya "Tim Olimpiade", di <a href="#/guru/kelola">⚙️ Kelas</a>, lalu bagikan kodenya ke siswa binaan. Soal uraian dan pembuktian tetap perlu dibimbing langsung.</p>
       <div class="row-btn left"><a class="btn ghost sm" href="#/olimpiade">Buka soal Olimpiade</a></div></section>`;
-    if (!active.length) return intro + `<section class="card center"><div class="bigemoji">🏅</div><h2>Belum ada yang berlatih</h2><p class="muted">Ajak siswa membuka <b>Main → Olimpiade</b>. Hasilnya muncul di sini.</p></section>`;
+    if (!active.length) return intro + `<section class="card center"><div class="bigemoji">🏅</div><h2>Belum ada yang berlatih</h2><p class="muted">Ajak siswa membuka <b>Belajar → Olimpiade</b>. Hasilnya muncul di sini.</p></section>`;
     return intro + `<section class="card"><div class="rhead"><h2>Hasil latihan <span class="pill">${active.length} dari ${ctx.kids.length} siswa</span></h2></div>
       ${low && active.length > 1 ? `<p class="small">Bidang yang paling jarang dipecahkan kelas ini: <b>${low[1][1]} ${low[1][0]}</b>. Bisa jadi bahan sesi pembinaan berikutnya.</p>` : ''}
       <div class="tscroll"><table class="tbl"><thead><tr><th>Siswa</th>${F.map(([, [n, e]]) => `<th title="${n}">${e}<br><small>${n}</small></th>`).join('')}<th>Jumlah</th><th>Simulasi terbaik</th><th>Terakhir</th></tr></thead><tbody>
@@ -3412,7 +3428,6 @@ Ketik nama untuk konfirmasi: ${x.name}`);
       <div class="mq-ghead">${kid ? '' : `<a class="mq-ico" href="#/" aria-label="Kembali">${IC.back}</a>`}
         <div class="mq-gsay">${MQ.svg('happy', { size: 74 })}<div class="mq-bubble"><p>Ayo main!</p></div></div>
         ${kid ? `<button class="mq-gchip" data-act="tip" data-t="⭐ Bintang dari skor terbaik tiap permainan (maksimal 3)">${gStar(true)}${S.starsOf(kid.id)}</button>` : ''}</div>
-      <a class="ol-cta" href="#/olimpiade"><span class="ol-medal" aria-hidden="true"><svg viewBox="0 0 40 40"><path d="M12 4h7l2 12-6 4zM28 4h-7l-2 12 6 4z" fill="currentColor" opacity=".72"/><circle cx="20" cy="24" r="10" fill="none" stroke="currentColor" stroke-width="3"/><path d="m20 17 2 5 5 .4-3.8 3.2 1.2 4.9-4.4-2.8-4.4 2.8 1.2-4.9-3.8-3.2 5-.4z" fill="currentColor"/></svg></span><span class="grow"><b>Olimpiade</b><small>Latihan soal kompetisi SD, SMP, SMA</small></span>›</a>
       <div class="mq-ggs" role="tablist" aria-label="Kelas">${GRADES.map(pill).join('')}</div>
       ${body}`, 'main');
   }
@@ -4469,20 +4484,21 @@ Ketik nama untuk konfirmasi: ${x.name}`);
   /* ---------- Olimpiade: latihan soal kompetisi (paling nyaman di tablet atau komputer karena butuh kertas coret besar) ---------- */
   const OLM = window.METIQ_OLIM, OL_SIM_N = 15, OL_SIM_MIN = 60;
   let OL = null;
-  const olLevel = () => ss.get('olLevel', 'SMP');
+  const olLevel = () => ss.get('olLevel', getGrade() <= 6 ? 'SD' : getGrade() <= 9 ? 'SMP' : 'SMA');
   const olPool = (level, field, tier) => OLM.P.filter((p) => p.level === level && (!field || p.field === field) && (!tier || p.tier === tier));
   const olKey = (level, field) => 'o' + level + field;
   const olStat = (kid, level, field) => { const p = kid ? S.progress(kid.id, 'g:' + olKey(level, field)) : null; return p && p.att ? p.score : 0; };
   function viewOlimpiade() {
+    const back = gameKid() ? '#/belajar' : '#/';
     if (innerWidth < 700 && !ss.get('olPhone', false)) {
-      app.innerHTML = mqPage(`<div class="mq-ghead"><a class="mq-ico" href="#/permainan" aria-label="Kembali">${IC.back}</a></div>
-        <section class="ol-gate"><div class="bigemoji">🏅</div><h1>Olimpiade</h1><p>Soal olimpiade butuh banyak coretan. Bagian ini paling nyaman di <b>tablet atau komputer</b>, dengan kertas coret besar di samping soal.</p><button class="mq-btn ghost" data-act="olphone">Tetap buka di HP</button></section>`, 'main');
+      app.innerHTML = mqPage(`<div class="mq-ghead"><a class="mq-ico" href="${back}" aria-label="Kembali">${IC.back}</a></div>
+        <section class="ol-gate"><div class="bigemoji">🏅</div><h1>Olimpiade</h1><p>Soal olimpiade butuh banyak coretan. Bagian ini paling nyaman di <b>tablet atau komputer</b>, dengan kertas coret besar di samping soal.</p><button class="mq-btn ghost" data-act="olphone">Tetap buka di HP</button></section>`, 'belajar');
       return;
     }
     const kid = gameKid(), L = olLevel(), tier = ss.get('olTier', 1);
     const olIcons = { A: IC.abacus, N: IC.prime, G: IC.geometry, K: IC.combine };
     const card = ([k, [name]]) => { const n = olStat(kid, L, k), has = olPool(L, k, tier).length; return `<a class="ol-card ${has ? '' : 'off'}" href="${has ? `#/olimpiade/latih/${L}-${k}-${tier}` : '#/olimpiade'}"><span class="ol-card-icon">${olIcons[k]}</span><b>${name}</b><small>${n ? `${n} soal terpecahkan` : `${olPool(L, k).length} jenis soal`}</small></a>`; };
-    app.innerHTML = mqPage(`<div class="mq-ghead"><a class="mq-ico" href="#/permainan" aria-label="Kembali">${IC.back}</a><div class="mq-gsay">${MQ.svg('think', { size: 74 })}<div class="mq-bubble"><p>Tantang dirimu!</p></div></div></div>
+    app.innerHTML = mqPage(`<div class="mq-ghead"><a class="mq-ico" href="${back}" aria-label="Kembali">${IC.back}</a><div class="mq-gsay">${MQ.svg('think', { size: 74 })}<div class="mq-bubble"><p>Tantang dirimu!</p></div></div></div>
       <div class="ol-wrap"><h1><span class="ol-title-icon">${IC.medal}</span>Olimpiade</h1><p class="ol-lead">Latihan soal non-rutin untuk persiapan OSN dan kompetisi matematika. Bandingkan dengan rekormu sendiri.</p>
       <div class="ol-seg" role="tablist" aria-label="Jenjang">${Object.keys(OLM.LEVELS).map((x) => `<button class="${x === L ? 'on' : ''}" data-act="ollevel" data-v="${x}">${x}</button>`).join('')}</div>
       <h2>Latihan per bidang</h2>
@@ -4493,7 +4509,7 @@ Ketik nama untuk konfirmasi: ${x.name}`);
       <details class="ol-info"><summary>Bagaimana soal olimpiade disusun?</summary>
         <p>Soal olimpiade bersifat <b>non-rutin</b>: materinya tidak jauh dari sekolah, tetapi caranya harus ditemukan sendiri. Kompetisi membaginya ke dalam empat bidang: aljabar, teori bilangan, geometri, dan kombinatorika.</p>
         <p>Di IMO, setiap negara mengusulkan soal, lalu panitia menyaring menjadi daftar pendek sekitar 30 soal dan juri memilih 6. Di OSN, soal berjenjang dari tingkat kabupaten/kota sampai nasional.</p>
-        <p>Soal di Metiq dibuat sendiri dengan gaya yang sama dan angka yang berubah, bukan salinan soal lomba. Tahap akhir kompetisi memakai soal uraian dan pembuktian yang tidak bisa dinilai otomatis, jadi latihan itu tetap perlu didampingi guru.</p></details></div>`, 'main');
+        <p>Soal di Metiq dibuat sendiri dengan gaya yang sama dan angka yang berubah, bukan salinan soal lomba. Tahap akhir kompetisi memakai soal uraian dan pembuktian yang tidak bisa dinilai otomatis, jadi latihan itu tetap perlu didampingi guru.</p></details></div>`, 'belajar');
   }
   const olFoot = () => `<div class="mq-foot-in"><div class="mq-krow"><button class="mq-ktog" data-act="keystog" aria-label="Tampilkan atau sembunyikan tombol angka">🔢 <span class="ka">Tampilkan angka</span><span class="kb">Sembunyikan</span> <i>▲</i></button><button class="mq-ktog" data-act="coret" aria-label="Buka kertas coret">✏️ Kertas coret</button><span class="mq-mini">Jawaban: <b id="indisp2">–</b></span></div>
     <div class="mq-keys extra">${['−', '/'].map((k) => `<button class="mq-key" data-act="olkey" data-k="${k}">${k}</button>`).join('')}</div>
@@ -4690,7 +4706,7 @@ Ketik nama untuk konfirmasi: ${x.name}`);
     stopClips();
     const parts = location.hash.replace(/^#\/?/, '').split('/');
     const [a, b, c] = parts;
-    window.MUSIC.setQuestionMode(['latihan', 'ujian', 'asesmen', 'lab', 'main', 'misi', 'harian', 'sesi'].includes(a));
+    window.MUSIC.setQuestionMode(['latihan', 'ujian', 'asesmen', 'lab', 'main', 'misi', 'harian', 'sesi'].includes(a) && !(a === 'lab' && !b));
     const seq = ++routeSeq;
     S.setMode(cloudOn());
     if (session.get().demo) tlog('view', { p: a === 'guru' ? 'guru/' + (b || '') : a || 'beranda', ...(a === 'latihan' || a === 'main' || a === 'pelajaran' ? { s: b } : {}) });
@@ -4704,7 +4720,7 @@ Ketik nama untuk konfirmasi: ${x.name}`);
     }
     window.METIQ_CURRICULUM.setKonteks(curSettings().konteks);
     window.scrollTo(0, 0);
-    document.body.classList.toggle('mq-body', ['', undefined, 'siswa', 'siswa-baru', 'kode', 'mulai', 'belajar', 'asesmen', 'latihan', 'tugas', 'aku', 'ujian', 'permainan', 'main', 'pengaturan', 'hadiah'].includes(a));
+    document.body.classList.toggle('mq-body', ['', undefined, 'siswa', 'siswa-baru', 'kode', 'mulai', 'belajar', 'asesmen', 'latihan', 'tugas', 'aku', 'ujian', 'permainan', 'main', 'pengaturan', 'hadiah'].includes(a) || (a === 'lab' && !b));
     switch (a) {
       case '': case undefined: return appWelcomeNeeded() ? viewAppWelcome() : viewHome();
       case 'kurikulum': if (b !== undefined && anyGrade(+b)) { setGrade(+b); ss.set('strand', ''); history.replaceState(null, '', '#/kurikulum'); } return viewCurriculum();
@@ -4724,7 +4740,7 @@ Ketik nama untuk konfirmasi: ${x.name}`);
       case 'olimpiade': return b === 'latih' ? viewOlLatih(c) : b === 'simulasi' ? viewOlSim(c) : viewOlimpiade();
       case 'profesi': return b === 'topik' ? viewJobTopic(c) : b ? viewProfession(b) : viewJobs();
       case 'misi': return viewMission(b);
-      case 'lab': return viewLab(b);
+      case 'lab': return b ? viewLab(b, c) : viewLabs();
       case 'tugas': return TASKS_ON ? viewTasks() : go('#/belajar');
       case 'ujian': return viewTest(b);
       case 'aku': return viewProfile();

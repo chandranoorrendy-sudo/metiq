@@ -2746,3 +2746,25 @@ input:focus, select:focus { border-color: #278e83; box-shadow: 0 0 0 3px rgba(39
 .mq-appback svg { width: 20px; height: 20px; }
 .mq-appbar + .mq-bar { top: 54px; }
 .mq-homeimg { width: 26px; height: 26px; border-radius: 7px; }
+
+/* Profil siswa di kanan atas (menggantikan tombol Aku di menu bawah) */
+.mq-appbar .mq-appback { margin-left: auto; }
+.mq-mechip { display: flex; align-items: center; gap: 6px; min-height: 44px; padding: 3px 12px 3px 4px; border: 2px solid #dbeee9; border-radius: 999px; background: #fff; color: #21463f; text-decoration: none; font-size: .85rem; }
+.mq-mechip .av { flex: none; width: 34px; height: 34px; }
+.mq-mechip:hover, .mq-mechip.on { border-color: #8fe6d2; background: #e9f4ed; color: #185f5b; }
+.ol-cta b { font-weight: 900; }
+.ol-cta.ready { border-color: #e8b93c; background: linear-gradient(110deg, #ffefbd, #fffaf0); }
+
+/* Daftar Metiq Lab */
+.lab-entry .em svg { display: block; width: 32px; height: 32px; color: #2f6fc9; }
+.labs-head { display: flex; align-items: center; gap: 14px; padding: 16px 4px 12px; }
+.labs-head h1 { margin: 0; font-weight: 900; font-size: 1.45rem; } .labs-head p { margin: 2px 0 0; color: #4d625d; font-weight: 700; }
+.labs-ic { display: grid; place-items: center; flex: none; width: 60px; height: 60px; border-radius: 18px; background: #e3efff; color: #2f6fc9; }
+.labs-ic svg { width: 38px; height: 38px; }
+.labs { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr)); gap: 12px; margin: 0; padding: 0; list-style: none; }
+.labs-card { display: flex; align-items: center; gap: 12px; box-sizing: border-box; height: 100%; padding: 14px; border-radius: 20px; background: #dff5ee; color: var(--mq-ink); text-decoration: none; }
+.labs-card.w-tito { background: #ffe6dd; } .labs-card.w-nahla { background: #fff1cc; }
+.labs-card .grow { flex: 1; min-width: 0; } .labs-card b { display: block; margin: 2px 0; font-size: 1.1rem; font-weight: 900; }
+.labs-card small { display: block; color: #40564f; font-size: .82rem; font-weight: 700; }
+.labs-who { flex: none; } .labs-card u { flex: none; font-size: 1.5rem; font-weight: 900; text-decoration: none; } .labs-card u svg { display: block; width: 26px; height: 26px; color: #147e73; }
+.labs-card:active { transform: scale(.99); }
