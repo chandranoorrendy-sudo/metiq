@@ -1293,7 +1293,53 @@
     P = { sid: st.id, sk, rid: 'r' + Date.now().toString(36) + Math.random().toString(36).slice(2, 6), score: p.score, score0: p.score, count: 0, correct: 0, combo: 0, start: Date.now(), msSum: 0, q: null, input: '', sel: -1, locked: false, daily: dailyRun, len: roundLen(sk, dailyRun), formatQueue: mixedPracticeFormats() };
     if (P.score >= 100 && !again && !P.daily) return renderMastered(true);
     app.innerHTML = lessonShell(0, 'quit', false);
+    const ex = CT && CT.get(sk);
+    // soal contoh dianggap sudah muncul, supaya tidak langsung ditanyakan lagi
+    if (ex) P.seen = new Set([qKey(ex.q)]);
+    if (ex && p.score < 80 && !ctSeen(st.id).includes(id)) { P.ex = { c: ex, step: -1 }; return drawContoh(); }
     nextQ();
+  }
+  /* ---------- Contoh sebelum latihan (js/contoh.js) ----------
+     Pertama kali membuka subbab, anak melihat arti materinya dan satu soal yang dikerjakan bersama, lalu baru berlatih.
+     Selama latihan, contoh yang sama bisa dibuka lagi lewat tombol "Contoh". */
+  const CT = window.METIQ_CONTOH, ctKey = (sid) => 'metiq_contoh_' + sid;
+  function ctSeen(sid) { try { return JSON.parse(localStorage.getItem(ctKey(sid))) || []; } catch (e) { return []; } }
+  function ctMark(sid, id) { try { localStorage.setItem(ctKey(sid), JSON.stringify([...new Set(ctSeen(sid).concat(id))])); } catch (e) { /* mode privat */ } }
+  const ctBuddy = (sk) => { const b = unitBuddy(UNITS.find((u) => u.id === sk.unit)); return !b || b === 'meti' ? undefined : b; };
+  const ctIdea = (c, sk) => `<div class="mq-say"><div>${MQ.svg('ask', { size: 84, who: ctBuddy(sk), motion: 'question' })}</div><div class="mq-bubble ct-idea"><button class="mq-spk" data-act="ctsay" data-i="-1" aria-label="Dengarkan penjelasan">${IC.spk}</button><span>${c.idea}</span></div></div>${c.pic}`;
+  // n = banyak langkah yang sudah dibuka; jawaban tampil bersama langkah terakhir
+  function ctSample(c, sk, n) {
+    const q = c.q, end = n >= c.steps.length, opts = q.options ? [...new Set(q.options.map(String))] : [];
+    return `<section class="ct-card"><p class="ct-q"><button class="mq-spk" data-act="ctsay" data-i="${n}" aria-label="Dengarkan penjelasan">${IC.spk}</button><span>${q.text}</span></p>${q.vis ? `<div class="mq-vis">${q.vis}</div>` : ''}
+      ${opts.length ? `<div class="ct-opts">${opts.map((o) => `<span${end && o === String(q.answer) ? ' class="on"' : ''}>${o}</span>`).join('')}</div>` : ''}</section>
+      ${n ? `<ol class="ct-steps">${c.steps.slice(0, n).map((s, i) => `<li${i === n - 1 ? ' class="new"' : ''}><span>${s}</span></li>`).join('')}</ol>` : ''}
+      ${end ? `${kolomOf(q, sk)}<p class="ct-ans"><span>Jawabannya</span><b>${q.answer}${q.unit ? ' ' + q.unit : ''}</b></p>` : ''}`;
+  }
+  function drawContoh() {
+    const { c, step } = P.ex, box = document.getElementById('pq'), fb = document.getElementById('fb'), end = step >= c.steps.length;
+    box.innerHTML = `<p class="ct-kick">${step < 0 ? 'Kenalan dulu' : 'Contoh soal'}</p><h2 class="mq-title">${esc(P.sk.name)}</h2>${step < 0 ? ctIdea(c, P.sk) : ctSample(c, P.sk, step)}`;
+    fb.className = 'mq-foot';
+    fb.innerHTML = `<div class="mq-foot-in"><button class="mq-btn" data-act="ctnext">${step < 0 ? 'Lihat contoh soal' : end ? 'Sekarang giliranmu!' : step ? 'Langkah berikutnya' : 'Lihat caranya'}</button>${end ? '' : '<button class="ct-skip" data-act="ctskip">Langsung ke soal</button>'}</div>`;
+    box.style.paddingBottom = fb.offsetHeight + 24 + 'px';
+    const last = end ? box.querySelector('.ct-ans') : box.querySelector('.ct-steps .new');
+    if (last) { last.style.scrollMarginBottom = fb.offsetHeight + 16 + 'px'; last.scrollIntoView({ block: 'nearest', behavior: 'smooth' }); } else window.scrollTo(0, 0);
+  }
+  function ctStep(skip) {
+    if (!P || !P.ex) return;
+    if ('speechSynthesis' in window) speechSynthesis.cancel();
+    if (!skip && P.ex.step < P.ex.c.steps.length) { P.ex.step++; return drawContoh(); }
+    ctMark(P.sid, P.sk.id); P.ex = null; P.start = Date.now(); window.scrollTo(0, 0); nextQ();
+  }
+  function ctSay(i) {
+    const c = P && P.sk && CT.get(P.sk); if (!c) return;
+    const br = (s) => String(s).replace(/<table class="mtbl mv">[\s\S]*?<\/table>/g, '');
+    speak(i < 0 ? c.idea : [br(c.q.text)].concat(c.steps.slice(0, i)).join(' '));
+  }
+  function openContohOver() {
+    if (!P || !P.sk || document.getElementById('mqover')) return;
+    const c = CT.get(P.sk); if (!c) return;
+    P.exAt = Date.now(); // waktu melihat contoh tidak dihitung sebagai waktu menjawab
+    openOver(`<div class="ct-over"><p class="ct-kick">Contoh soal</p><h2 class="mq-title">${esc(P.sk.name)}</h2>${ctIdea(c, P.sk)}${ctSample(c, P.sk, c.steps.length)}</div>`);
   }
   // Mode adab: berdoa sekali per sesi sebelum latihan. Teks doa hanya dari iman.js yang sudah diperiksa.
   function viewDoa() {
@@ -1427,7 +1473,7 @@
       : P.mode === 'draw' ? '<div id="mqdraw" class="mq-draw"></div>'
       : `<div class="mq-ans">${q.unit ? `<span class="u">${q.unit}</span>` : ''}<input class="mq-disp mq-entry" id="indisp" type="text" inputmode="${practiceInteger(q.answer) === null ? 'text' : 'numeric'}" autocomplete="off" spellcheck="false" aria-label="Ketik jawaban" value="${P.input}"></div>`;
     const buddy = unitBuddy(UNITS.find((u) => u.id === P.sk.unit)) || 'meti';
-    box.innerHTML = `<h2 class="mq-title">${P.mode === 'choice' ? 'Pilih jawaban' : P.mode === 'slide' || P.mode === 'slideChoice' ? 'Geser untuk menjawab' : P.mode === 'digits' ? 'Susun angka' : P.mode === 'draw' ? 'Gambar jawaban' : P.mode === 'hold' ? 'Tekan dan tahan' : P.mode === 'dragChoice' ? 'Seret jawaban' : 'Ketik jawaban'}</h2>
+    box.innerHTML = `<h2 class="mq-title">${P.mode === 'choice' ? 'Pilih jawaban' : P.mode === 'slide' || P.mode === 'slideChoice' ? 'Geser untuk menjawab' : P.mode === 'digits' ? 'Susun angka' : P.mode === 'draw' ? 'Gambar jawaban' : P.mode === 'hold' ? 'Tekan dan tahan' : P.mode === 'dragChoice' ? 'Seret jawaban' : 'Ketik jawaban'}${!P.test && !P.diag && CT && CT.has(P.sk.id) ? '<button class="ct-open" data-act="ctopen">💡 Contoh</button>' : ''}</h2>
       ${P.diag && D && D.n === 0 ? '<p class="mq-hint">Tidak apa-apa kalau belum tahu. Tebak saja ya!</p>' : ''}
       <div class="mq-say"><div id="mqm"${buddy === 'lumo' ? ' class="mq-water-stage"' : ''}>${MQ.svg('ask', { size: choice ? 92 : 76, who: buddy === 'meti' ? undefined : buddy, motion: 'question' })}</div><div class="mq-bubble"><button class="mq-spk${q.audio ? ' aud' : ''}" data-act="say" aria-label="Dengarkan soal">${IC.spk}</button><span>${q.text}</span></div></div>
       ${q.vis ? `<div class="mq-vis">${q.vis}</div>` : ''}
@@ -4113,17 +4159,21 @@ Ketik nama untuk konfirmasi: ${x.name}`);
   function openLessonOver(uid) {
     if (!UNITS.find((x) => x.id === uid) || !LESSONS[uid]) return toast('Materi bab ini belum tersedia');
     if (document.getElementById('mqover')) return;
+    openOver(lessonInner(uid, true));
+    window.METIQ_ANIM.mount(document.getElementById('anim-box'), uid);
+  }
+  function openOver(html) {
     const el = document.createElement('div'); el.id = 'mqover'; el.className = 'mq-over';
     el.innerHTML = `<div class="mq-over-top"><button class="mq-btn sm" data-act="lclose">← Kembali ke soal</button></div>
-      <div class="mq-over-body">${lessonInner(uid, true)}</div>
+      <div class="mq-over-body">${html}</div>
       <div class="mq-foot"><div class="mq-foot-in"><button class="mq-btn pulse" data-act="lclose">Kembali ke soal</button></div></div>`;
     document.body.appendChild(el); document.body.classList.add('mq-noscroll');
     // tombol kembali di HP menutup materi dulu, bukan keluar dari latihan
     try { history.pushState({ mqover: 1 }, ''); } catch (e) { /* tidak wajib */ }
-    window.METIQ_ANIM.mount(document.getElementById('anim-box'), uid);
   }
   function closeLessonOver(fromPop) {
     const el = document.getElementById('mqover');
+    if (el && P && P.exAt) { if (P.qStart) P.qStart += Date.now() - P.exAt; P.exAt = 0; }
     if (el) { window.METIQ_ANIM.stop(); if ('speechSynthesis' in window) speechSynthesis.cancel(); el.remove(); document.body.classList.remove('mq-noscroll'); }
     if (!fromPop && history.state && history.state.mqover) history.back();
   }
@@ -4967,6 +5017,10 @@ Ketik nama untuk konfirmasi: ${x.name}`);
     else if (act === 'drawadd') { if (!P || P.locked || P.drawCount >= 20) return; P.drawCount++; P.drawTouched = true; renderDrawInput(); refreshCheck(); }
     else if (act === 'drawzero') { if (!P || P.locked) return; P.drawCount = 0; P.drawTouched = true; renderDrawInput(); refreshCheck(); }
     else if (act === 'next') nextQ();
+    else if (act === 'ctnext') ctStep(false);
+    else if (act === 'ctskip') ctStep(true);
+    else if (act === 'ctsay') ctSay(+el.dataset.i);
+    else if (act === 'ctopen') openContohOver();
     else if (act === 'labg') { labG = +el.dataset.g; viewLabs(); const b = document.querySelector('.labs-tabs [aria-pressed="true"]'); if (b) b.focus(); }
     else if (act === 'pznext') pzNext();
     else if (act === 'again') viewPractice(P.sk.id, true);
@@ -5105,7 +5159,7 @@ Ketik nama untuk konfirmasi: ${x.name}`);
     if (!P || !document.getElementById('pq') || e.target.tagName === 'INPUT') return;
     if (document.getElementById('mqover')) return;
     if (e.key === 'Enter') {
-      const nx = document.querySelector('#fb [data-act="next"]'); if (nx) return nx.click();
+      const nx = document.querySelector('#fb [data-act="next"], #fb [data-act="ctnext"]'); if (nx) return nx.click();
       const ck = document.getElementById('mqcheck'); if (ck && !ck.disabled) return ck.click();
       return;
     }

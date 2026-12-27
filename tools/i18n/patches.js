@@ -4,10 +4,17 @@ module.exports = {
   exact: [
   // 'Rasio' di kamus = 'Common ratio' (deret geometri, algebra2); judul bab kelas 5 berarti perbandingan
   ['grade5.js', "id: '5I', grade: 5, name: 'Rasio'", "id: '5I', grade: 5, name: 'Ratios'"],
+    // kata pendek yang di tempat lain diterjemahkan berbeda (atau belum), jadi diganti langsung di sumbernya
+    ['curriculum.js', "[['⚽', 'bola'], ['🏀', 'bola'], ['🌍', 'bola']", "[['⚽', 'sphere'], ['🏀', 'sphere'], ['🌍', 'sphere']"],
+    ['curriculum.js', "['bola', 'kubus', 'tabung', 'balok', 'kerucut'], s, `${e} berbentuk <b>${s}</b>.`", "['sphere', 'kubus', 'tabung', 'balok', 'kerucut'], s, `${e} berbentuk <b>${s}</b>.`"],
+    ['curriculum.js', "`Mana yang lebih ${heavy ? 'berat' : 'ringan'}?`", "`Which one is ${heavy ? 'heavier' : 'lighter'}?`"],
+    ['grade3.js', "k === 10 ? 'satu' : 'dua'", "k === 10 ? 'one zero' : 'two zeros'"],
+    ['grade3.js', '<b>${good.slice(6)}</b>', "<b>${good.split(' ')[0]}</b>"],
     ['olimpiade.js', "'N', 1, 'KPK', ()", "'N', 1, 'LCM', ()"],
     ['games.js', "'GENAP'", "'EVEN'"], ['games.js', "'GANJIL'", "'ODD'"], ['games.js', "'LANCIP'", "'ACUTE'"], ['games.js', "'TUMPUL'", "'OBTUSE'"],
     ['kit-hs.js', "'∫ dari $2 sampai $1 '", "'∫ from $2 to $1 '"], ['kit-hs.js', "' pangkat $1'", "' to the power of $1'"],
     ['app.js', ': latihan bersama"', ': practice together"'],
+    ['app.js', '<span>Jawabannya</span>', '<span>The answer is</span>'],
     ['curriculum.js', 'tags[`pukul ${nx}.30`]', 'tags[`${nx}:30`]'],
     ['jobs-real.js', "['SDM', 1]", "['HR', 1]"],
     ['lessons-b.js', "['FPB', [", "['GCF', ["], ['lessons-b.js', "['KPK', [", "['LCM', ["],
