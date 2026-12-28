@@ -2809,3 +2809,22 @@ input:focus, select:focus { border-color: #278e83; box-shadow: 0 0 0 3px rgba(39
 .jtile .art .jart, .mq-ggrid .jtile .art .jart { width: auto; max-width: none; height: 78%; margin-top: 16px; }
 .jhero-art .jart { width: 84%; max-width: 172px; height: auto; }
 .jtopicart .jart { width: 92%; height: 92%; }
+
+/* ---------- Modul Olimpiade (js/olim-modul.js) ---------- */
+.om-banner { display: flex; align-items: center; gap: 12px; margin-top: 16px; padding: 14px 16px; border: 2px solid #8fe6d2; border-radius: 16px; background: #e9f9f4; color: var(--mq-ink); text-decoration: none; }
+.om-banner b, .om-banner small { display: block; } .om-banner small { font-weight: 700; color: #47615b; } .om-banner u, .om-item u { text-decoration: none; font-size: 1.5rem; font-weight: 900; color: #0f7f6b; }
+.om-book { display: grid; place-items: center; flex: none; width: 48px; height: 48px; border-radius: 15px; background: #0f7f6b; color: #fff; }
+.om-list { display: grid; gap: 8px; }
+.om-item { display: flex; align-items: center; gap: 12px; min-height: 60px; padding: 8px 14px; border: 2px solid var(--mq-line); border-radius: 16px; background: #fff; color: var(--mq-ink); text-decoration: none; }
+.om-item b, .om-item small { display: block; } .om-item small { font-weight: 700; color: #5c7570; }
+.om-item i { flex: none; display: grid; place-items: center; width: 36px; height: 36px; border-radius: 50%; background: #e8f8f4; color: #0f7f6b; font-style: normal; font-weight: 900; } .om-item.done i { background: #0f7f6b; color: #fff; }
+.om-item:focus-visible, .om-banner:focus-visible { outline: 3px solid #19b796; outline-offset: 2px; }
+.om-pic { display: flex; justify-content: center; margin: 10px 0 14px; } .om-pic svg { width: 100%; height: auto; font-family: Nunito, system-ui, sans-serif; }
+.om-row { flex-wrap: wrap; align-items: center; gap: 6px; font-size: 1.12rem; } .om-row > b { display: inline-flex; align-items: center; min-height: 40px; padding: 3px 10px; border: 2px solid var(--mq-line); border-radius: 12px; background: #fff; font-weight: 800; }
+.om-row > .on { border-color: #19b796; background: #d9f6ea; } .om-row > .off { color: #8a9a96; background: linear-gradient(to top right, transparent 47%, #ff8a4c 48%, #ff8a4c 52%, transparent 53%), #fff; } .om-row u { width: 8px; } .om-row em { font-style: normal; font-weight: 900; color: #0f7f6b; }
+.om-tab { border-collapse: separate; border-spacing: 4px; font-weight: 800; font-size: 1.02rem; text-align: center; } .om-tab th, .om-tab td { padding: 6px 10px; border-radius: 10px; } .om-tab td:not(:first-child), .om-tab th:not(:first-child) { white-space: nowrap; } .om-tab th { background: #e8eeec; font-weight: 800; } .om-tab td { background: #fff; border: 2px solid var(--mq-line); } .om-tab .on { background: #d9f6ea; border-color: #19b796; }
+.om-key { display: grid; gap: 2px; margin: 0 0 10px; padding: 12px 16px; border-radius: 16px; background: #fff3d7; } .om-key small { font-weight: 900; color: #8a5a00; } .om-key b { font-size: 1.12rem; line-height: 1.5; overflow-wrap: anywhere; }
+.om-sign { margin: 0 0 6px; font-weight: 700; line-height: 1.5; } .om-sign b { color: #0f7f6b; }
+@media (max-width: 400px) { .om-tab { font-size: .9rem; border-spacing: 3px; } .om-tab th, .om-tab td { padding: 5px 6px; } }
+.om-say .mq-bubble p { font-size: 1rem; line-height: 1.45; font-weight: 700; }
+@media (max-width: 480px) { .om-grid { grid-template-columns: 1fr; } .om-grid .ol-card { min-height: 72px; } .ol-card b { font-size: .95rem; } }

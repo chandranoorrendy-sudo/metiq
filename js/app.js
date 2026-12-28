@@ -4578,11 +4578,82 @@ Ketik nama untuk konfirmasi: ${x.name}`);
   const olPool = (level, field, tier) => OLM.P.filter((p) => p.level === level && (!field || p.field === field) && (!tier || p.tier === tier));
   const olKey = (level, field) => 'o' + level + field;
   const olStat = (kid, level, field) => { const p = kid ? S.progress(kid.id, 'g:' + olKey(level, field)) : null; return p && p.att ? p.score : 0; };
+  /* ---------- Modul Olimpiade (js/olim-modul.js): penjelasan dan contoh sebelum latihan ----------
+     Dibuka dari #/olimpiade/modul, dan muncul sendiri saat satu jenis soal ditemui pertama kali di latihan (tidak di simulasi). */
+  const OM = window.METIQ_OLMODUL, OMU = OM.ui, omKey = () => 'metiq_olmodul_' + ((gameKid() || {}).id || 'tamu');
+  let OML = null;
+  function omSeen() { try { return JSON.parse(localStorage.getItem(omKey())) || []; } catch (e) { return []; } }
+  function omMark(id) { try { localStorage.setItem(omKey(), JSON.stringify([...new Set(omSeen().concat(id))])); } catch (e) { /* mode privat */ } }
+  const omIcons = { A: 'abacus', N: 'prime', G: 'geometry', K: 'combine' };
+  const omSay = (n) => `<button class="mq-spk" data-act="omsay" data-i="${n}" aria-label="${OMU.listen}">${IC.spk}</button>`;
+  const omIdea = (c) => `<div class="mq-say"><div>${MQ.svg('ask', { size: 84, motion: 'question' })}</div><div class="mq-bubble ct-idea">${omSay(-1)}<span>${c.idea}</span></div></div>${c.pic}
+    <p class="om-key"><small>${OMU.key}</small><b>${c.key}</b></p><p class="om-sign"><b>${OMU.sign}:</b> ${c.sign}</p>`;
+  // n = banyak langkah yang sudah dibuka; jawaban tampil bersama langkah terakhir
+  const omSample = (c, n) => `<section class="ct-card"><p class="ct-q">${omSay(n)}<span>${c.q.text}</span></p></section>
+    ${n ? `<ol class="ct-steps">${c.steps.slice(0, n).map((s, i) => `<li${i === n - 1 ? ' class="new"' : ''}><span>${s}</span></li>`).join('')}</ol>` : ''}
+    ${n >= c.steps.length ? `<p class="ct-ans"><span>${OMU.answer}</span><b>${olAns(c.q)}</b></p>` : ''}`;
+  const omLevels = (L) => `<div class="ol-seg" role="tablist" aria-label="${OMU.level}">${Object.keys(OLM.LEVELS).map((x) => `<button class="${x === L ? 'on' : ''}" data-act="ollevel" data-v="${x}">${x}</button>`).join('')}</div>`;
+  const omHead = (href, say) => `<div class="mq-ghead"><a class="mq-ico" href="${href}" aria-label="${OMU.exit}">${IC.back}</a><div class="mq-gsay om-say">${MQ.svg('think', { size: 74 })}<div class="mq-bubble"><p>${say}</p></div></div></div>`;
+  const omBanner = (L) => { const all = OLM.P.filter((p) => p.level === L), seen = omSeen(); return `<a class="om-banner" href="#/olimpiade/modul"><span class="om-book"><svg viewBox="0 0 32 32" width="28" height="28" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M16 8c-3-2.5-7-3-12-3v19c5 0 9 .5 12 3 3-2.5 7-3 12-3V5c-5 0-9 .5-12 3zM16 8v19"/></svg></span><span class="grow"><b>${OMU.home}</b><small>${OMU.homeSub} · ${OMU.done(all.filter((p) => seen.includes(p.id)).length, all.length)}</small></span><u>›</u></a>`; };
+  function viewOlModul(arg) {
+    if (arg && OM.has(arg)) return viewOlLesson(arg);
+    const seen = omSeen(), count = (list) => list.filter((p) => seen.includes(p.id)).length;
+    if (!arg || !OM.open(arg)) {
+      const L = olLevel();
+      app.innerHTML = mqPage(`${omHead('#/olimpiade', OMU.lead)}<div class="ol-wrap"><h1>${OMU.home}</h1>${omLevels(L)}<h2>${OMU.pick}</h2>
+        <div class="ol-grid om-grid">${Object.entries(OLM.FIELDS).map(([k, [name]]) => { const list = OM.list(L, k); return `<a class="ol-card" href="#/olimpiade/modul/${L}-${k}"><span class="ol-card-icon">${IC[omIcons[k]]}</span><b>${name}</b><small>${OMU.done(count(list), list.length)}</small></a>`; }).join('')}</div></div>`, 'belajar');
+      return;
+    }
+    const [level, field] = arg.split('-'), list = OM.list(level, field), nextP = list.find((p) => !seen.includes(p.id)), n = count(list);
+    app.innerHTML = mqPage(`${omHead('#/olimpiade/modul', OM.open(arg))}<div class="ol-wrap"><h1>${OLM.FIELDS[field][0]} ${level}</h1><p class="ol-lead">${OMU.done(n, list.length)}</p>
+      <a class="mq-btn" href="${nextP ? `#/olimpiade/modul/${nextP.id}` : `#/olimpiade/latih/${level}-${field}-1`}">${nextP ? (n ? OMU.next : OMU.first) : OMU.practice}</a>
+      <h2>${OMU.lessons}</h2><div class="om-list">${list.map((p, i) => `<a class="om-item ${seen.includes(p.id) ? 'done' : ''}" href="#/olimpiade/modul/${p.id}"><i>${seen.includes(p.id) ? '✓' : i + 1}</i><span class="grow"><b>${esc(p.strat)}</b><small>${OMU.tier} ${p.tier}</small></span><u>›</u></a>`).join('')}</div>
+      <details class="ol-info"><summary>${OMU.summary}</summary>${list.map((p) => `<p><b>${esc(p.strat)}</b><br>${OM.tip(p.id)}</p>`).join('')}</details></div>`, 'belajar');
+  }
+  function viewOlLesson(id) {
+    const c = OM.get(id), { level, field } = c.p;
+    OL = null; P = null; OML = { c, step: -1, solo: true };
+    app.innerHTML = `<div class="mq-top"><a class="mq-ico" href="#/olimpiade/modul/${level}-${field}" aria-label="${OMU.exit}">${IC.x}</a><span class="mq-gtitle">${OLM.FIELDS[field][0]} ${level}</span></div><main class="mq-screen" id="pq"></main><div class="mq-foot" id="fb"></div>`;
+    omPaint();
+  }
+  function omPaint() {
+    const { c, step, solo } = OML, box = document.getElementById('pq'), fb = document.getElementById('fb'), end = step >= c.steps.length;
+    closeCoret(true); document.body.classList.remove('ol-keypad-open');
+    box.innerHTML = `<p class="ct-kick">${step < 0 ? OMU.kick : OMU.sample}</p><h2 class="mq-title">${esc(c.p.strat)}</h2>${step < 0 ? omIdea(c) : omSample(c, step)}`;
+    const list = OM.list(c.p.level, c.p.field), nx = list[list.findIndex((p) => p.id === c.id) + 1];
+    if (end) omMark(c.id);
+    fb.className = 'mq-foot';
+    fb.innerHTML = end && solo ? `<div class="mq-foot-in"><a class="mq-btn" href="#/olimpiade/latih/${c.p.level}-${c.p.field}-${c.p.tier}-${c.id}">${OMU.tryIt}</a><a class="mq-btn ghost" href="#/olimpiade/modul/${nx ? nx.id : `${c.p.level}-${c.p.field}`}">${nx ? OMU.nextL : OMU.back}</a></div>`
+      : `<div class="mq-foot-in"><button class="mq-btn" data-act="omnext">${step < 0 ? OMU.see : end ? OMU.turn : step ? OMU.step : OMU.how}</button>${end || solo ? '' : `<button class="ct-skip" data-act="omskip">${OMU.skip}</button>`}</div>`;
+    box.style.paddingBottom = fb.offsetHeight + 24 + 'px';
+    const last = end ? box.querySelector('.ct-ans') : box.querySelector('.ct-steps .new');
+    if (last) { last.style.scrollMarginBottom = fb.offsetHeight + 16 + 'px'; last.scrollIntoView({ block: 'nearest', behavior: 'smooth' }); } else window.scrollTo(0, 0);
+  }
+  function omStep(skip) {
+    if (!OML || !document.getElementById('pq')) return;
+    if ('speechSynthesis' in window) speechSynthesis.cancel();
+    if (!skip && OML.step < OML.c.steps.length) { OML.step++; return omPaint(); }
+    omMark(OML.step < OML.c.steps.length ? '-' + OML.c.id : OML.c.id); OML = null; if (!OL) return; OL.t0 = Date.now(); window.scrollTo(0, 0); olPaint();
+  }
+  // Pelajaran yang sedang tampil: di layar modul, atau jenis soal yang sedang dikerjakan
+  const omNow = () => (OML ? OML.c : OL && OL.cur ? OM.get(OL.cur.t.id) : null);
+  function omSpeak(i) { const c = omNow(); if (c) speak(i < 0 ? c.idea : [c.q.text].concat(c.steps.slice(0, i)).join(' ')); }
+  function omOver() {
+    const c = omNow(); if (!c || document.getElementById('mqover')) return;
+    openOver(`<div class="ct-over"><h2 class="mq-title">${esc(c.p.strat)}</h2>${omIdea(c)}<p class="ct-kick">${OMU.sample}</p>${omSample(c, c.steps.length)}</div>`);
+  }
+  // Soal latihan berikutnya; jenis soal yang belum pernah ditemui dibuka dengan pelajarannya dulu
+  function olShow() {
+    const id = OL.cur.t.id; OML = null;
+    if (OM.has(id) && !omSeen().some((x) => x === id || x === '-' + id)) { // '-id' = pelajarannya dilewati, tidak dihitung selesai
+      OML = { c: OM.get(id), step: -1 }; return omPaint(); }
+    olPaint();
+  }
   function viewOlimpiade() {
     const back = gameKid() ? '#/belajar' : '#/';
     if (innerWidth < 700 && !ss.get('olPhone', false)) {
       app.innerHTML = mqPage(`<div class="mq-ghead"><a class="mq-ico" href="${back}" aria-label="Kembali">${IC.back}</a></div>
-        <section class="ol-gate"><div class="bigemoji">🏅</div><h1>Olimpiade</h1><p>Soal olimpiade butuh banyak coretan. Bagian ini paling nyaman di <b>tablet atau komputer</b>, dengan kertas coret besar di samping soal.</p><button class="mq-btn ghost" data-act="olphone">Tetap buka di HP</button></section>`, 'belajar');
+        <section class="ol-gate"><div class="bigemoji">🏅</div><h1>Olimpiade</h1><p>Soal olimpiade butuh banyak coretan. Bagian ini paling nyaman di <b>tablet atau komputer</b>, dengan kertas coret besar di samping soal.</p><button class="mq-btn ghost" data-act="olphone">Tetap buka di HP</button><a class="mq-btn" href="#/olimpiade/modul">${OMU.phone}</a></section>`, 'belajar');
       return;
     }
     const kid = gameKid(), L = olLevel(), tier = ss.get('olTier', 1);
@@ -4591,6 +4662,7 @@ Ketik nama untuk konfirmasi: ${x.name}`);
     app.innerHTML = mqPage(`<div class="mq-ghead"><a class="mq-ico" href="${back}" aria-label="Kembali">${IC.back}</a><div class="mq-gsay">${MQ.svg('think', { size: 74 })}<div class="mq-bubble"><p>Tantang dirimu!</p></div></div></div>
       <div class="ol-wrap"><h1><span class="ol-title-icon">${IC.medal}</span>Olimpiade</h1><p class="ol-lead">Latihan soal non-rutin untuk persiapan OSN dan kompetisi matematika. Bandingkan dengan rekormu sendiri.</p>
       <div class="ol-seg" role="tablist" aria-label="Jenjang">${Object.keys(OLM.LEVELS).map((x) => `<button class="${x === L ? 'on' : ''}" data-act="ollevel" data-v="${x}">${x}</button>`).join('')}</div>
+      ${omBanner(L)}
       <h2>Latihan per bidang</h2>
       <div class="ol-seg small" role="tablist" aria-label="Tingkat">${[1, 2, 3].map((t) => `<button class="${t === tier ? 'on' : ''}" data-act="oltier" data-v="${t}">Tingkat ${t}</button>`).join('')}</div>
       <div class="ol-grid">${Object.entries(OLM.FIELDS).map(card).join('')}</div>
@@ -4617,7 +4689,7 @@ Ketik nama untuk konfirmasi: ${x.name}`);
       <div class="mq-ans"><div class="mq-disp" id="indisp">${esc(OL.input) || '&nbsp;'}</div></div>
       <button class="mq-coretcta ol-scratch" data-act="coret">✏️ Buka kertas coret</button>
       ${OL.sim ? `<div class="ol-dots">${OL.items.map((x, i) => `<button class="${i === OL.i ? 'on' : ''} ${x.input ? 'done' : ''}" data-act="olgo" data-i="${i}">${i + 1}</button>`).join('')}</div><button class="link small" data-act="olend">Selesai dan lihat hasil</button>`
-    : `<p class="ol-hintw"><button class="mq-link" data-act="olhint">💡 Petunjuk</button><button class="mq-link" data-act="olshow">Lihat pembahasan</button></p><p class="jhint" id="olh" hidden>💡 ${q.hint}</p>`}`;
+    : `<p class="ol-hintw"><button class="mq-link" data-act="olhint">💡 Petunjuk</button><button class="mq-link" data-act="omopen">📖 ${OMU.open}</button><button class="mq-link" data-act="olshow">Lihat pembahasan</button></p><p class="jhint" id="olh" hidden>💡 ${q.hint}</p>`}`;
     const keysOpen = innerHeight > 780;
     document.body.classList.toggle('ol-keypad-open', keysOpen);
     fb.className = 'mq-foot compact ol-keys' + (keysOpen ? ' kshow' : ''); fb.innerHTML = olFoot(); olSync();
@@ -4627,12 +4699,12 @@ Ketik nama untuk konfirmasi: ${x.name}`);
   const olSync = () => { const d = document.getElementById('indisp'), m = document.getElementById('indisp2'), b = document.getElementById('olcheck'); if (d) { d.innerHTML = esc(OL.input) || '&nbsp;'; d.classList.toggle('has', OL.input !== ''); } if (m) m.textContent = OL.input || '–'; if (b && !OL.locked) b.disabled = OL.sim ? false : isNaN(olVal(OL.input)); };
   const olNew = (pool) => { let t, g = 0; do t = pool[Math.floor(Math.random() * pool.length)]; while (OL && OL.cur && t === OL.cur.t && pool.length > 1 && g++ < 5); return { t, q: t.gen() }; };
   function viewOlLatih(arg) {
-    const [level, field, tier] = String(arg || '').split('-');
-    let pool = olPool(level, field, +tier); if (!pool.length) return go('#/olimpiade');
+    const [level, field, tier, only] = String(arg || '').split('-');
+    let pool = olPool(level, field, +tier).filter((p) => !only || p.id === only); if (!pool.length) return go('#/olimpiade');
     OL = { sim: false, level, field, pool, input: '', tries: 0, hint: false, seen: false, locked: false, solved: 0, t0: Date.now() };
     OL.cur = olNew(pool);
-    app.innerHTML = `<div class="mq-top"><a class="mq-ico" href="#/olimpiade" aria-label="Keluar">${IC.x}</a><span class="mq-gtitle">${OLM.FIELDS[field][0]} ${level}</span><span class="ol-count" id="olcount">✓ 0</span></div><main class="mq-screen" id="pq"></main><div class="mq-foot compact" id="fb"></div>`;
-    olPaint();
+    app.innerHTML = `<div class="mq-top"><a class="mq-ico" href="#/olimpiade${only ? `/modul/${level}-${field}` : ''}" aria-label="${OMU.exit}">${IC.x}</a><span class="mq-gtitle">${OLM.FIELDS[field][0]} ${level}</span><span class="ol-count" id="olcount">✓ 0</span></div><main class="mq-screen" id="pq"></main><div class="mq-foot compact" id="fb"></div>`;
+    olShow();
   }
   function olFeedback(ok) {
     const fb = document.getElementById('fb'), { t, q } = OL.cur; OL.locked = true;
@@ -4657,7 +4729,7 @@ Ketik nama untuk konfirmasi: ${x.name}`);
     if (!OLM.LEVELS[level]) return go('#/olimpiade');
     const all = olPool(level), byF = Object.keys(OLM.FIELDS).map((f) => all.filter((p) => p.field === f).sort(() => Math.random() - 0.5)), pick2 = [];
     for (let i = 0; pick2.length < OL_SIM_N; i++) byF.forEach((a) => { if (pick2.length < OL_SIM_N) pick2.push(a[i % a.length]); });
-    OL = { sim: true, level, items: pick2.sort((a, b) => a.tier - b.tier).map((t) => ({ t, q: t.gen(), input: '' })), i: 0, input: '', locked: false, end: Date.now() + OL_SIM_MIN * 60000 };
+    OML = null; OL = { sim: true, level, items: pick2.sort((a, b) => a.tier - b.tier).map((t) => ({ t, q: t.gen(), input: '' })), i: 0, input: '', locked: false, end: Date.now() + OL_SIM_MIN * 60000 };
     OL.cur = OL.items[0];
     app.innerHTML = `<div class="mq-top"><a class="mq-ico" href="#/olimpiade" aria-label="Keluar">${IC.x}</a><span class="mq-gtitle">Simulasi ${level}</span><span class="ol-count" id="oltime"></span></div><main class="mq-screen" id="pq"></main><div class="mq-foot compact" id="fb"></div>`;
     olPaint();
@@ -4827,7 +4899,7 @@ Ketik nama untuk konfirmasi: ${x.name}`);
       case 'asesmen': return b === 'hasil' ? viewDiagResult('a') : b === 'akhir' ? (c === 'hasil' ? viewDiagResult('b') : viewDiag('b')) : viewDiag('a');
       case 'permainan': return viewGames();
       case 'harga': return viewPricing();
-      case 'olimpiade': return b === 'latih' ? viewOlLatih(c) : b === 'simulasi' ? viewOlSim(c) : viewOlimpiade();
+      case 'olimpiade': return b === 'latih' ? viewOlLatih(c) : b === 'simulasi' ? viewOlSim(c) : b === 'modul' ? viewOlModul(c) : viewOlimpiade();
       case 'profesi': return b === 'topik' ? viewJobTopic(c) : b ? viewProfession(b) : viewJobs();
       case 'misi': return viewMission(b);
       case 'lab': return b ? viewLab(b, c) : viewLabs();
@@ -4962,9 +5034,13 @@ Ketik nama untuk konfirmasi: ${x.name}`);
     if (act === 'oltier') { ss.set('olTier', +el.dataset.v); return route(); }
     if (act === 'olkey') { if (!OL || OL.locked) return; const k = el.dataset.k; OL.input = k === 'del' ? OL.input.slice(0, -1) : (OL.input + k).slice(0, 12); return olSync(); }
     if (act === 'olcheck') return olCheck();
+    if (act === 'omnext') return omStep(false);
+    if (act === 'omskip') return omStep(true);
+    if (act === 'omsay') return omSpeak(+el.dataset.i);
+    if (act === 'omopen') return omOver();
     if (act === 'olhint') { const h = document.getElementById('olh'); if (h) h.hidden = false; el.hidden = true; return; }
     if (act === 'olshow') { if (OL) { OL.seen = true; olFeedback(false); } return; }
-    if (act === 'olnext') { OL.input = ''; OL.tries = 0; OL.seen = false; OL.locked = false; OL.cur = olNew(OL.pool); return olPaint(); }
+    if (act === 'olnext') { OL.input = ''; OL.tries = 0; OL.seen = false; OL.locked = false; OL.cur = olNew(OL.pool); return olShow(); }
     if (act === 'olgo') return olGo(+el.dataset.i);
     if (act === 'olend') return olEnd();
     if (act === 'kolomplay') { const k = el.closest('.kolom, .lk'); if (k) k.replaceWith(k.cloneNode(true)); return; }
