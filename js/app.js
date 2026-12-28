@@ -1519,13 +1519,14 @@
     // Cerita TK dibacakan otomatis saat soal muncul
     if (q.audio) playClips(q.audio, 350); else stopClips();
   }
+  // titik ribuan dan spasi diabaikan; tanda minus dan koma desimal dibakukan
+  const answerNorm = (x) => String(x).trim().toLowerCase().replace(/[−–]/g, '-').replace(/[.\s]/g, '');
+  const answerOk = (q, given) => (q.type === 'choice' ? String(given).trim() === String(q.answer).trim() : answerNorm(given) === answerNorm(q.answer));
   function submit(given) {
     if (P.locked) return;
     const q = P.q;
     if (q.type === 'input' && given === '') return toast('Tulis jawabanmu dulu ya');
-    // titik ribuan dan spasi diabaikan; tanda minus dan koma desimal dibakukan
-    const norm = (x) => String(x).trim().toLowerCase().replace(/[−–]/g, '-').replace(/[.\s]/g, '');
-    const ok = q.type === 'choice' ? String(given).trim() === String(q.answer).trim() : norm(given) === norm(q.answer);
+    const ok = answerOk(q, given);
     if (P.diag) return diagAnswer(ok);
     tlog('answer', { s: P.sk.id, ok, ms: Date.now() - P.qStart });
     P.locked = true; P.count++; P.msSum += Date.now() - P.qStart;
@@ -1770,7 +1771,7 @@
   // Analitik dan data penelitian: hanya akun super admin sungguhan (bukan mode coba, bukan guru, bukan admin sekolah)
   const canResearch = (ctx) => !!(ctx.t.isAdmin && !session.get().demo);
   const RESEARCH_SCHOOL = [['data', '📥 Data penelitian'], ['asesmen', '🧭 Asesmen awal–akhir'], ['grafik', '📊 Grafik'], ['guru', '👩‍🏫 Per guru'], ['ulasan', '⭐ Ulasan'], ['coba', '🧪 Mode coba']];
-  const RESEARCH_GROUP = ['riset', '🔬 Riset', [['analitik', 'Analitik'], ['semua', 'Semua kemajuan'], ['peta', 'Peta kemajuan'], ['keterampilan', 'Keterampilan'], ['kelompok', 'Kelompok level'], ['peringkat', 'Peringkat'], ['riset/tanpa', '🧺 Tanpa kelas'], ...RESEARCH_SCHOOL.map(([k, l]) => ['riset/' + k, l])]];
+  const RESEARCH_GROUP = ['riset', '🔬 Riset', [['analitik', 'Analitik'], ['semua', 'Semua kemajuan'], ['peta', 'Peta kemajuan'], ['keterampilan', 'Keterampilan'], ['kelompok', 'Kelompok level'], ['peringkat', 'Peringkat'], ['riset/tanpa', '🧺 Tanpa kelas'], ['riset/jalur', '🗺️ Petualangan atau Belajar'], ...RESEARCH_SCHOOL.map(([k, l]) => ['riset/' + k, l])]];
   const RESEARCH_TABS = new Set(['riset', ...RESEARCH_GROUP[2].map(([k]) => k)]);
   const groupOf = (tab) => [...TAB_GROUPS, RESEARCH_GROUP].find((g) => g[2].some(([k]) => k === tab));
   // Angka siswa tanpa kelas untuk admin (disimpan sebentar agar tidak memanggil server setiap pindah tab)
@@ -1988,6 +1989,7 @@
     const { kids } = ctx;
     if (RESEARCH_TABS.has(tab) && !canResearch(ctx)) return go('#/guru/ringkasan');
     if (tab === 'riset' && arg === 'tanpa') { if (!cloudOn()) return go('#/guru/analitik'); teacherShell(ctx, 'riset/tanpa', rangeBar() + `<div id="ugs-box">${loadingHTML}</div>`); return loadUngStats(); }
+    if (tab === 'riset' && arg === 'jalur') { if (!cloudOn()) return go('#/guru/analitik'); teacherShell(ctx, 'riset/jalur', rangeBar() + `<div id="jalur-box">${loadingHTML}</div>`); return loadPathStats(); }
     if (tab === 'riset') { const sub = RESEARCH_SCHOOL.some(([k]) => k === arg) ? arg : 'data'; teacherShell(ctx, 'riset/' + sub, schoolHTML(ctx, sub, true)); if (sub === 'coba') loadTrialStats(); return; }
     if (tab === 'siswa' && arg) return viewTeacherStudent(ctx, arg);
     if (tab === 'kelola') return teacherShell(ctx, tab, manageHTML(ctx));
@@ -2393,6 +2395,39 @@
         <li>Keterampilan mahir/tuntas dan hadiah dihitung dari SmartScore yang tersimpan permanen.</li>
         <li>Untuk mengukur dampak, gunakan tes pretest–posttest tersendiri (bukan soal Metiq), lalu gabungkan dengan file "Ringkasan per siswa" memakai kode siswa.</li>
         <li>Komentar ulasan bisa memuat nama. Periksa sebelum dikutip di tesis.</li></ul></section>`;
+  }
+
+  /* ---------- Riset: Petualangan atau Belajar, jalan mana yang dipilih anak (SQL 044), tanpa nama atau kode ---------- */
+  async function loadPathStats() {
+    if (!document.getElementById('jalur-box')) return;
+    const g = getRange(); let html;
+    try { html = pathStatsHTML(await Cloud.rpc('admin_path_stats', { p_token: session.get().token, p_from: Math.round(g.from), p_to: Math.round(g.to), p_off: -new Date().getTimezoneOffset() * 60000 }), g); }
+    catch (e) { html = e.status === 404 ? emptyCard('Perlu menjalankan SQL 044', 'Jalankan supabase/044_petualangan_atau_belajar.sql di SQL Editor Supabase.') : emptyCard('Tidak bisa memuat', e.status ? esc(e.message) : 'Tidak bisa terhubung ke server'); }
+    const box = document.getElementById('jalur-box'); if (box) box.innerHTML = html;
+  }
+  function pathStatsHTML(d, g) {
+    if (!d.first) return emptyCard('Petualangan belum pernah dipakai', 'Perbandingan muncul setelah ada anak yang menjawab soal di Petualangan.');
+    const per = d.per || []; if (!per.length) return emptyCard('Belum ada latihan di periode ini', 'Pilih periode yang lebih panjang.');
+    const sum = (i) => per.reduce((t, x) => t + x[i], 0), L = per.filter((x) => x[0]), A = per.filter((x) => x[5]), both = per.filter((x) => x[0] && x[5]);
+    // Kesukaan dihitung dari hari: jalan yang lebih sering didatangi anak. Banyak soal tidak adil karena di Petualangan anak juga berjalan.
+    const pa = both.filter((x) => x[8] > x[3]).length, pl = both.filter((x) => x[3] > x[8]).length, same = both.length - pa - pl;
+    const verdict = both.length < 20 ? `Baru ${fmtNum(both.length)} anak yang mencoba keduanya. Tunggu sampai sedikitnya 20 anak sebelum menyimpulkan.`
+      : pa + pl && Math.abs(pa - pl) / (pa + pl) >= 0.2 ? (pa > pl ? 'Anak yang mencoba keduanya lebih sering kembali ke Petualangan.' : 'Anak yang mencoba keduanya lebih sering kembali ke Belajar.') : 'Keduanya hampir sama disukai.';
+    const one = (l, i) => { const n = l.length || 1, s = (k) => l.reduce((t, x) => t + x[i + k], 0); return { kids: l.length, back: pct(l.filter((x) => x[i + 3] > 1).length, l.length), n: s(0), acc: ugAcc(s(1), s(0)), med: median(l.map((x) => x[i])), min: dec(s(2) / 60000 / n), days: dec(s(3) / n), sk: dec(s(4) / n), first: per.filter((x) => x[10] === (i ? 'a' : 'r')).length }; };
+    const a = one(A, 5), l = one(L, 0), row = (t, f) => `<tr><td class="wrap">${t}</td><td>${f(a)}</td><td>${f(l)}</td></tr>`;
+    const off = -new Date().getTimezoneOffset() * 60000, days = d.daily || [], d0 = days[0].d, step = days[days.length - 1].d - d0 > 45 ? 7 : 1, B = [];
+    for (let i = d0; i <= days[days.length - 1].d; i += step) { const x = days.filter((y) => y.d >= i && y.d < i + step), avg = (k) => x.reduce((t, y) => t + y[k], 0) / step; B.push({ t: i * DAY - off, a: avg('a'), r: avg('r') }); }
+    const mx = Math.max(1, ...B.map((b) => Math.max(b.a, b.r))), W = 640, H = 150, bw = W / B.length, w = Math.min(18, bw * 0.38), bar = (x, v, c) => `<rect x="${x.toFixed(1)}" y="${(H - (v / mx) * H).toFixed(1)}" width="${w.toFixed(1)}" height="${((v / mx) * H).toFixed(1)}" rx="2" fill="${c}"/>`;
+    const key = `<p class="small vizkey"><span style="color:${VZ.s2}">■</span> Petualangan &nbsp; <span style="color:${VZ.s1}">■</span> Belajar</p>`;
+    return `<section class="card"><h2>Jalan mana yang lebih disukai?</h2><p><b>${verdict}</b></p>
+      ${hbars([['Lebih sering di Petualangan', pa, ''], ['Lebih sering di Belajar', pl, ''], ['Sama sering', same, '']])}
+      <p class="muted small">Hanya anak yang mencoba keduanya (${fmtNum(both.length)} dari ${fmtNum(per.length)} anak). Dihitung dari banyaknya hari anak datang ke tiap jalan. Dihitung sejak ${fdate(d.from)}${d.from > g.from ? ', saat Petualangan pertama kali dipakai' : ''}.</p></section>
+      <section class="card"><h2>Perbandingan</h2><div class="tscroll"><table class="tbl"><thead><tr><th></th><th>Petualangan</th><th>Belajar</th></tr></thead><tbody>
+      ${row('Anak yang memakai', (x) => fmtNum(x.kids))}${row('Jalan pertama yang dipilih', (x) => `${fmtNum(x.first)} anak`)}${row('Kembali di hari lain', (x) => (x.kids ? x.back + '%' : '–'))}${row('Hari belajar per anak', (x) => x.days)}${row('Soal dijawab', (x) => fmtNum(x.n))}${row('Soal per anak (nilai tengah)', (x) => fmtNum(x.med))}${row('Menit menjawab per anak', (x) => x.min)}${row('Keterampilan dilatih per anak', (x) => x.sk)}${row('Jawaban benar', (x) => x.acc)}
+      </tbody></table></div></section>
+      <section class="card"><h2>Anak per hari</h2>${key}<svg viewBox="0 0 ${W} ${H + 22}" width="100%" role="img" aria-label="Anak per hari di Petualangan dan Belajar"><line x1="0" x2="${W}" y1="${H}" y2="${H}" stroke="${VZ.grid}"/>${B.map((b, i) => `<g><title>${fdate(b.t)}: Petualangan ${dec(b.a)}, Belajar ${dec(b.r)}</title>${bar(i * bw + bw / 2 - w - 1, b.a, VZ.s2)}${bar(i * bw + bw / 2 + 1, b.r, VZ.s1)}</g>`).join('')}<text x="0" y="${H + 17}" font-size="13" fill="${VZ.ink2}">${fdate(B[0].t)}</text>${B.length > 1 ? `<text x="${W}" y="${H + 17}" font-size="13" text-anchor="end" fill="${VZ.ink2}">${fdate(B[B.length - 1].t)}</text>` : ''}</svg><p class="muted small">Paling banyak ${dec(mx)} anak sehari${step > 1 ? ' (rata-rata per minggu)' : ''}.</p></section>
+      <section class="card"><h2>Per kelas</h2><div class="tscroll"><table class="tbl"><thead><tr><th>Kelas</th><th>Anak di Petualangan</th><th>Anak di Belajar</th><th>Benar di Petualangan</th><th>Benar di Belajar</th></tr></thead><tbody>${(d.grades || []).map((x) => `<tr><td>${gname(x.g)}</td><td>${fmtNum(x.as)}</td><td>${fmtNum(x.rs)}</td><td>${ugAcc(x.aok, x.an)}</td><td>${ugAcc(x.rok, x.rn)}</td></tr>`).join('')}</tbody></table></div></section>
+      <section class="card"><h2>Cara membaca</h2><ul class="small"><li>Hanya latihan kelas 1–6 yang dihitung, karena Petualangan baru ada di kelas itu. Tes dan asesmen tidak dihitung.</li><li>Tugas dari guru dikerjakan di Belajar, jadi sebagian angka Belajar bukan pilihan anak sendiri.</li><li>Menit menjawab tidak termasuk waktu berjalan di Petualangan.</li><li>Hal baru biasanya ramai di minggu pertama. Lihat lagi setelah beberapa minggu.</li></ul></section>`;
   }
 
   /* ---------- Riset: statistik gabungan siswa tanpa kelas (SQL 032), tanpa nama atau kode ---------- */
@@ -3511,6 +3546,7 @@ Ketik nama untuk konfirmasi: ${x.name}`);
     } else {
       body = `<div class="mq-ggrid">${G.GAMES.filter((x) => x.grade === g && !(adabOn() && x.type === 'kilat')).map(tile).join('')}</div>`;
     }
+    body = advCard() + body;
     app.innerHTML = mqPage(`
       <div class="mq-gtop">${kid ? '' : `<a class="mq-ico" href="#/" aria-label="Kembali">${IC.back}</a>`}
         <label class="jsel on"><select data-act="ggrade" aria-label="Pilih kelas">${GRADES.map(opt).join('')}</select></label>
@@ -3534,6 +3570,69 @@ Ketik nama untuk konfirmasi: ${x.name}`);
           <details class="mq-gmore"><summary>Cara main lengkap</summary><p>${x.desc}</p></details></div></main>
       <div class="mq-foot" id="gfoot"><div class="mq-foot-in"><button class="mq-btn pulse" data-act="gstart">Mulai</button></div></div>`;
   }
+  // Simpan hasil permainan; bintang hanya bertambah sebanyak selisih dari bintang terbaik sebelumnya
+  function saveGame(kid, id, points, stars, prevStars, ms) {
+    const res = S.recordGame(kid.id, id, points, stars, ms), gain = Math.max(0, stars - prevStars), code = session.get().code;
+    if (gain) { const sr = S.addStars(kid.id, gain); if (cloudOn() && sr.entry) Cloud.queueProgress(kid.id, code, sr.key, sr.entry); }
+    tlog('game', { g: id, p: points, st: stars });
+    if (cloudOn()) Cloud.queueProgress(kid.id, code, 'g:' + id, res);
+    if (STARS_SRV && cloudOn()) Cloud.queueClaim(kid.id, code, { id: 'g' + Date.now().toString(36) + Math.random().toString(36).slice(2, 5), kind: 'game', game: id, points, stars, d: S.todayKey() });
+    return gain;
+  }
+
+  /* ---------- Petualangan: dunia 3D dengan misi (js/petualangan.js, dimuat saat dibuka) ---------- */
+  const EN_UI = window.METIQ_LANG === 'en', ADV_GAME = { meti: 'advlaut', tito: 'advtito', nahla: 'advnahla', lumo: 'advlumo' };
+  const advGrade = getGrade; // kelas yang sama dengan Belajar, karena petualangan adalah jalan lain untuk bab yang sama
+  const advOn = () => { const g = advGrade(); return g >= 1 && g <= 6; }; // tahap awal: kelas 1 sampai 6
+  let stopAdv = null, advLoad = null;
+  const advCard = () => (advOn() ? `<a class="adv-card" href="#/petualangan"><span class="fr" aria-hidden="true">${['meti', 'tito', 'nahla', 'lumo'].map((w) => MQ.svg('happy', { size: 62, who: w === 'meti' ? undefined : w })).join('')}</span><span class="tx"><b>${EN_UI ? 'Metiq Adventure' : 'Petualangan Metiq'}</b><small>${EN_UI ? 'Learn while you explore: island, desert, mountain and deep sea' : 'Belajar sambil menjelajah pulau, gurun, gunung, dan laut dalam'}</small><u>${EN_UI ? 'Explore' : 'Jelajahi'}</u></span></a>` : '');
+  function advFiles() {
+    if (window.METIQ_PETUALANGAN) return Promise.resolve();
+    const v = '?v=' + window.METIQ_ASSET_VERSION;
+    if (!advLoad) advLoad = Promise.all([['link', { rel: 'stylesheet', href: 'css/petualangan.css' + v }], ['script', { src: 'js/petualangan.js' + v }]].map(([tag, at]) => new Promise((ok, no) => { const el = Object.assign(document.createElement(tag), at); el.onload = ok; el.onerror = () => { el.remove(); no(new Error('petualangan')); }; document.head.appendChild(el); }))).catch((e) => { advLoad = null; throw e; });
+    return advLoad;
+  }
+  // Soal misi di satu wilayah: bab dunia itu di Belajar yang sudah terbuka, ditambah langkah yang sedang dipelajari supaya misi juga membuka bab baru.
+  // Langkah yang masih terkunci di Belajar tidak pernah muncul.
+  function advPool(kid, g, world) {
+    const units = unitsOf(g); if (!kid) return { unit: units[0], pool: units[0].skills.slice(0, 3) };
+    const m = pathModel(kid.id, g), st = (s) => m.st(s.id), begun = (s) => st(s).att > 0 || st(s).state === 'cur', cur = units.flatMap((u) => u.skills).find((s) => st(s).state === 'cur');
+    const own = units.filter((u) => mapWorldOf(u) === world && u.skills.some(begun)), now = cur ? units.find((u) => u.skills.includes(cur)) : units[units.length - 1], from = own.length ? own : [now];
+    let list = from.flatMap((u) => u.skills.filter(begun)); if (cur && !list.includes(cur)) list.push(cur);
+    if (list.length < 3) list = [...new Set([...list, ...units.flatMap((u) => u.skills.filter((s) => st(s).att > 0)).slice(-3)])]; // anak baru: langkah sebelumnya menjadi selingan
+    return { unit: from.find((u) => u.skills.includes(cur)) || from[from.length - 1], pool: list.flatMap((s) => (s === cur ? [s, s, s, s] : st(s).sc >= 80 ? [s] : [s, s, s])) }; // yang belum mahir lebih sering muncul
+  }
+  async function viewAdventure() {
+    if (!advOn()) return go('#/permainan');
+    const seq = routeSeq; app.innerHTML = loadingHTML;
+    try { await advFiles(); } catch (e) { if (seq !== routeSeq) return; toast(EN_UI ? 'Could not open the adventure. Check your internet connection.' : 'Petualangan belum bisa dibuka. Periksa internetmu, ya.'); return go('#/permainan'); }
+    if (seq !== routeSeq) return;
+    const kid = gameKid(), g = advGrade(), rid = 'a' + Date.now().toString(36) + Math.random().toString(36).slice(2, 6), t0 = Date.now(), recent = [], seen = new Set(), taught = new Set(), who = (w) => (w === 'meti' ? undefined : w);
+    const mini = G.GAMES.find((x) => x.grade === g && x.type === 'pasangan');
+    stopAdv = window.METIQ_PETUALANGAN.mount(app, {
+      en: EN_UI, grade: gname(g), kid: kid ? { id: kid.id, name: kid.name.split(' ')[0] } : null, flat: /[?&]datar\b/.test(location.search), low: /[?&]ringan\b/.test(location.search), debug: /[?&]uji\b/.test(location.search) && location.hostname === 'localhost', level: { 0: 0, 1: 1, 2: 2, 3: 3 }[(/[?&]mutu=([0-3])/.exec(location.search) || [])[1]],
+      asset: (f) => `assets/generated/${f}`, svg: (w, pose, size) => MQ.svg(pose, { size, who: who(w) }), name: (w) => buddyName(who(w)), say: (w, line) => { if (!EN_UI && window.SFX.enabled()) MQ.sayText(w, line); }, speak: (q) => speak(q.speak || q.text), sfx: window.SFX, soundOn: () => window.SFX.enabled(), toast,
+      toggleSound: () => { const on = window.SFX.toggle(); if (!on && 'speechSynthesis' in window) speechSynthesis.cancel(); return on; }, quiet: (on) => window.MUSIC.setQuestionMode(on), exit: () => go('#/permainan'),
+      chapter: (world) => advPool(kid, g, world).unit.name,
+      next(world, same) {
+        const { pool } = advPool(kid, g, world), fresh = pool.filter((s) => !recent.includes(s.id)), sk = same || (fresh.length ? fresh : pool)[Math.floor(Math.random() * (fresh.length || pool.length))]; recent.push(sk.id); if (recent.length > 2) recent.shift();
+        const hist = kid ? qHistGet(kid.id, sk.id) : new Set(); let q, h, n = 0; do { q = sk.gen(); h = qKey(q); } while ((seen.has(h) || hist.has(h)) && n++ < 12); seen.add(h); if (kid) qHistPush(kid.id, sk.id, h);
+        const first = !taught.has(sk.id) && !(kid && S.progress(kid.id, sk.id).att); taught.add(sk.id); return { sk, q, fresh: first && !same }; // pelajaran baru didahului contoh
+      },
+      // hanya jawaban pertama setiap soal yang masuk SmartScore dan laporan
+      answer(sk, q, given, ms, first) {
+        const ok = answerOk(q, given), tag = ok ? null : classify(q, given); if (!first) return { ok, tag }; tlog('answer', { s: sk.id, ok, ms }); if (!kid) return { ok, tag };
+        const was = pathModel(kid.id, sk.grade).cur, res = S.record(kid.id, sk.id, { ok, given: strip(given), answer: strip(q.answer), text: strip(q.log || q.text), tag, ms, rid, kind: 'practice', unit: null });
+        if (cloudOn()) Cloud.queue(kid.id, session.get().code, S.lastAnswer(), Object.assign({}, res));
+        const m = pathModel(kid.id, sk.grade), next = m.cur > was ? SKILLS[m.flat[m.cur]] : null, ch = next && m.units.find((u) => u.skills.includes(next)), opened = next ? { skill: next.name, chapter: ch.skills[0] === next ? ch.name : null } : null;
+        S.assignmentsFor(kid.id).filter((a) => a.skills.includes(sk.id) && a.skills.filter((k) => SKILLS[k]).every((k) => S.progress(kid.id, k).score >= 80)).forEach((a) => markDone(a.id, kid.id, 'siswa'));
+        return { ok, tag, opened };
+      },
+      game: { name: mini.name, art: G.art(mini.type, 190, mini), how: G.HOW[mini.type](mini).map(([e, t]) => `<div><span class="e">${e}</span>${t}</div>`).join(''),
+        play: (el, done) => G.start(el, mini, ({ points, ms }) => { if (kid && mini.grade <= gameGradeMax(kid.id)) { const b = S.progress(kid.id, 'g:' + mini.id); saveGame(kid, mini.id, points, G.starsFor(mini, points), b.att ? G.starsFor(mini, b.score) : 0, ms); } done(points); }) },
+      finish(w) { if (!kid) return { gain: 0 }; const id = ADV_GAME[w], before = S.progress(kid.id, 'g:' + id); window.SFX.mastered(); return { gain: saveGame(kid, id, 100, 3, before.att ? 3 : 0, Date.now() - t0) }; },
+    });
+  }
   function startGame() {
     const x = G.byId(location.hash.split('/')[2]), area = document.getElementById('garea'); if (!x || !area) return;
     if (stopGame) stopGame();
@@ -3542,14 +3641,7 @@ Ketik nama untuk konfirmasi: ${x.name}`);
       stopGame = null;
       const kid = gameKid(), stars = G.starsFor(x, points);
       const before = kid ? S.progress(kid.id, 'g:' + x.id) : null, prevBest = before && before.att ? before.score : 0;
-      if (kid) {
-        const res = S.recordGame(kid.id, x.id, points, stars, ms);
-        const gainStars = Math.max(0, stars - (prevBest ? G.starsFor(x, prevBest) : 0));
-        if (gainStars) { const sr = S.addStars(kid.id, gainStars); if (cloudOn() && sr.entry) Cloud.queueProgress(kid.id, session.get().code, sr.key, sr.entry); }
-        tlog('game', { g: x.id, p: points, st: stars });
-        if (cloudOn()) Cloud.queueProgress(kid.id, session.get().code, 'g:' + x.id, res);
-        if (STARS_SRV && cloudOn()) Cloud.queueClaim(kid.id, session.get().code, { id: 'g' + Date.now().toString(36) + Math.random().toString(36).slice(2, 5), kind: 'game', game: x.id, points, stars, d: S.todayKey() });
-      }
+      if (kid) saveGame(kid, x.id, points, stars, prevBest ? G.starsFor(x, prevBest) : 0, ms);
       if (stars >= 3) window.SFX.mastered(); else if (stars) window.SFX.levelUp();
       area.innerHTML = `<div class="mq-gend">${MQ.svg(stars ? 'cheer' : 'think', { size: 150, who: G.buddy(x) || undefined })}
         <div class="mq-gstars">${[0, 1, 2].map((i) => gStar(i < stars)).join('')}</div>
@@ -4845,7 +4937,7 @@ Ketik nama untuk konfirmasi: ${x.name}`);
     gMount();
   }
 
-  const GATED = new Set(['belajar', 'bab', 'latihan', 'ujian', 'asesmen', 'tugas', 'aku', 'hadiah', 'laporanku', 'permainan', 'main', 'profesi', 'misi', 'olimpiade', 'pelajaran', 'lab']);
+  const GATED = new Set(['belajar', 'bab', 'latihan', 'ujian', 'asesmen', 'tugas', 'aku', 'hadiah', 'laporanku', 'permainan', 'main', 'petualangan', 'profesi', 'misi', 'olimpiade', 'pelajaran', 'lab']);
   // Setelah daftar/masuk, sisipkan beranda tepat di belakang halaman tujuan agar
   // tombol Back (termasuk tombol Android) langsung kembali ke beranda, bukan ke
   // formulir login/daftar.
@@ -4860,6 +4952,7 @@ Ketik nama untuk konfirmasi: ${x.name}`);
     clearInterval(timer);
     { const ov = document.getElementById('mqover'); if (ov) { ov.remove(); document.body.classList.remove('mq-noscroll'); } }
     if (stopGame) { stopGame(); stopGame = null; }
+    if (stopAdv) { stopAdv(); stopAdv = null; }
     if (stopKelas) { stopKelas(); stopKelas = null; }
     window.METIQ_SESI.stopAll();
     closeCoret(true);
@@ -4872,7 +4965,7 @@ Ketik nama untuk konfirmasi: ${x.name}`);
     const seq = ++routeSeq;
     S.setMode(cloudOn());
     if (session.get().demo) tlog('view', { p: a === 'guru' ? 'guru/' + (b || '') : a || 'beranda', ...(a === 'latihan' || a === 'main' || a === 'pelajaran' ? { s: b } : {}) });
-    const needsData = a === 'kelas' || a === 'sesi' || a === 'belajar' || a === 'asesmen' || a === 'permainan' || a === 'main' || a === 'hadiah' || a === 'laporanku' || a === 'latihan' || (a === 'ortu' && (b === 'laporan' || b === 'anak')) || (a === 'guru' && b && b !== 'masuk' && b !== 'daftar') || a === 'avatar' || a === 'notifikasi' || a === 'tugas' || a === 'aku' || a === 'ujian' || a === 'profesi' || a === 'misi' || a === 'lab' || (a === 'harga' && session.get().role === 'ortu' && session.get().ptoken) || (!a && cloudOn() && ['guru', 'ortu', 'siswa'].includes(session.get().role));
+    const needsData = a === 'kelas' || a === 'sesi' || a === 'belajar' || a === 'asesmen' || a === 'permainan' || a === 'main' || a === 'petualangan' || a === 'hadiah' || a === 'laporanku' || a === 'latihan' || (a === 'ortu' && (b === 'laporan' || b === 'anak')) || (a === 'guru' && b && b !== 'masuk' && b !== 'daftar') || a === 'avatar' || a === 'notifikasi' || a === 'tugas' || a === 'aku' || a === 'ujian' || a === 'profesi' || a === 'misi' || a === 'lab' || (a === 'harga' && session.get().role === 'ortu' && session.get().ptoken) || (!a && cloudOn() && ['guru', 'ortu', 'siswa'].includes(session.get().role));
     if (needsData && !(await ensure())) return;
     if (seq !== routeSeq) return;
     // Anak tanpa kelas: Ayah/Bunda masuk dengan Gmail sekali di HP ini sebelum lanjut belajar
@@ -4882,7 +4975,7 @@ Ketik nama untuk konfirmasi: ${x.name}`);
     }
     window.METIQ_CURRICULUM.setKonteks(curSettings().konteks);
     window.scrollTo(0, 0);
-    document.body.classList.toggle('mq-body', ['', undefined, 'siswa', 'siswa-baru', 'kode', 'mulai', 'belajar', 'asesmen', 'latihan', 'tugas', 'aku', 'ujian', 'permainan', 'main', 'pengaturan', 'hadiah'].includes(a) || (a === 'lab' && !b));
+    document.body.classList.toggle('mq-body', ['', undefined, 'siswa', 'siswa-baru', 'kode', 'mulai', 'belajar', 'asesmen', 'latihan', 'tugas', 'aku', 'ujian', 'permainan', 'main', 'petualangan', 'pengaturan', 'hadiah'].includes(a) || (a === 'lab' && !b));
     switch (a) {
       case '': case undefined: return appWelcomeNeeded() ? viewAppWelcome() : viewHome();
       case 'kurikulum': if (b !== undefined && anyGrade(+b)) { setGrade(+b); ss.set('strand', ''); history.replaceState(null, '', '#/kurikulum'); } return viewCurriculum();
@@ -4898,6 +4991,7 @@ Ketik nama untuk konfirmasi: ${x.name}`);
       case 'gmail': return b === 'anak' ? viewGKids() : viewGmailStart();
       case 'asesmen': return b === 'hasil' ? viewDiagResult('a') : b === 'akhir' ? (c === 'hasil' ? viewDiagResult('b') : viewDiag('b')) : viewDiag('a');
       case 'permainan': return viewGames();
+      case 'petualangan': return viewAdventure();
       case 'harga': return viewPricing();
       case 'olimpiade': return b === 'latih' ? viewOlLatih(c) : b === 'simulasi' ? viewOlSim(c) : b === 'modul' ? viewOlModul(c) : viewOlimpiade();
       case 'profesi': return b === 'topik' ? viewJobTopic(c) : b ? viewProfession(b) : viewJobs();
