@@ -16,3 +16,5 @@ poster/pembaruan2/
 # Berkas alat
 .vercel/
 supabase/.temp/
+
+tools/petualangan/node_modules/

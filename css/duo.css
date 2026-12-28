@@ -2822,3 +2822,11 @@ input:focus, select:focus { border-color: #278e83; box-shadow: 0 0 0 3px rgba(39
 @media (max-width: 400px) { .om-tab { font-size: .9rem; border-spacing: 3px; } .om-tab th, .om-tab td { padding: 5px 6px; } }
 .om-say .mq-bubble p { font-size: 1rem; line-height: 1.45; font-weight: 700; }
 @media (max-width: 480px) { .om-grid { grid-template-columns: 1fr; } .om-grid .ol-card { min-height: 72px; } .ol-card b { font-size: .95rem; } }
+
+/* Kartu Petualangan di halaman Main */
+.adv-card { display: flex; align-items: center; gap: 12px; margin: 4px clamp(14px, 2vw, 24px) 16px; padding: 14px 16px; border-radius: 24px; background: linear-gradient(120deg, #0b7f82, #1489b8); color: #fff; text-decoration: none; box-shadow: 0 5px 0 #075a5d; }
+.adv-card:active { transform: translateY(3px); box-shadow: 0 2px 0 #075a5d; }
+.adv-card .fr { flex: none; display: flex; } .adv-card .fr svg { display: block; } .adv-card .fr svg + svg { margin-left: -26px; }
+@media (max-width: 560px) { .adv-card .fr { display: grid; grid-template-columns: 1fr 1fr; } .adv-card .fr svg { width: 58px; height: 58px; } .adv-card .fr svg + svg { margin-left: 0; } }
+.adv-card .tx { min-width: 0; display: grid; gap: 2px; } .adv-card b { font-size: 1.25rem; font-weight: 900; line-height: 1.2; } .adv-card small { font-size: .98rem; font-weight: 700; line-height: 1.35; }
+.adv-card u { justify-self: start; margin-top: 6px; padding: 7px 16px; border-radius: 999px; background: #fff; color: #0b5f63; font-weight: 900; text-decoration: none; }
