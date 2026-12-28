@@ -3472,7 +3472,7 @@
   function viewGames() {
     const kid = gameKid(), max = kid ? gameGradeMax(kid.id) : GRADES[GRADES.length - 1].id, g = gameGrade(max);
     const best = (id) => { const p = kid ? S.progress(kid.id, 'g:' + id) : null; return p && p.att ? p : null; };
-    const pill = (x) => { const lock = x.id > max; return `<button class="mq-gg ${x.id === g ? 'on' : ''} ${lock ? 'lock' : ''}" data-act="ggrade" data-g="${x.id}" aria-label="${gname(x.id)}${lock ? ' (locked)' : ''}"><b>${x.short || x.id}</b>${lock ? `<i>${IC.lock}</i>` : ''}</button>`; };
+    const opt = (x) => `<option value="${x.id}" ${x.id === g ? 'selected' : ''}>${x.id > max ? '🔒 ' : ''}${gname(x.id)}</option>`;
     const tile = (x) => {
       const b = best(x.id), st = b ? G.starsFor(x, b.score) : 0, [c, bg] = G.LOOK[x.type];
       return `<a class="mq-gt" href="#/main/${x.id}" style="--c:${c};--bg:${bg}" aria-label="${esc(x.name)}, ${st} stars">${x.isNew && !b ? '<span class="new">New</span>' : ''}<span class="art">${G.art(x.type, 120, x)}</span><b>${esc(x.name)}</b><small class="gt-detail">${esc(G.TYPES[x.type] || '')}</small><span class="st">${[0, 1, 2].map((i) => gStar(i < st)).join('')}</span></a>`;
@@ -3487,10 +3487,10 @@
       body = `<div class="mq-ggrid">${G.GAMES.filter((x) => x.grade === g && !(adabOn() && x.type === 'kilat')).map(tile).join('')}</div>`;
     }
     app.innerHTML = mqPage(`
-      <div class="mq-ghead">${kid ? '' : `<a class="mq-ico" href="#/" aria-label="Back">${IC.back}</a>`}
-        <div class="mq-gsay">${MQ.svg('happy', { size: 74 })}<div class="mq-bubble"><p>Let's play!</p></div></div>
+      <div class="mq-gtop">${kid ? '' : `<a class="mq-ico" href="#/" aria-label="Back">${IC.back}</a>`}
+        <label class="jsel on"><select data-act="ggrade" aria-label="Choose a grade">${GRADES.map(opt).join('')}</select></label>
         ${kid ? `<button class="mq-gchip" data-act="tip" data-t="⭐ Stars from the best score in each game (up to 3)">${gStar(true)}${S.starsOf(kid.id)}</button>` : ''}</div>
-      <div class="mq-ggs" role="tablist" aria-label="Grade">${GRADES.map(pill).join('')}</div>
+      <div class="mq-ghead"><div class="mq-gsay">${MQ.svg('happy', { size: 74 })}<div class="mq-bubble"><p>Let's play!</p></div></div></div>
       ${body}`, 'main');
   }
   function viewGame(id) {
@@ -4943,7 +4943,6 @@
     if (act === 'coret') return openCoret();
     if (act === 'album') return openAlbum(+el.dataset.i);
     if (act === 'albclose') { if (e.target === el || el.tagName === 'BUTTON') { const sh = document.getElementById('albsheet'); if (sh) sh.hidden = true; } return; }
-    if (act === 'ggrade') { sessionStorage.setItem('metiq_ggrade', el.dataset.g); return route(); }
     if (act === 'obcls') { OB.cls = +el.dataset.g; document.querySelectorAll('.mq-choice').forEach((b) => b.classList.toggle('sel', b === el)); document.getElementById('obbtn').disabled = false; window.SFX.step(); return; }
     if (act === 'obage') { OB.age = +el.dataset.a; document.querySelectorAll('.mq-age').forEach((b) => b.classList.toggle('sel', b === el)); document.getElementById('obbtn').disabled = false; window.SFX.step(); return; }
     if (act === 'obgoal') { OB.goal = +el.dataset.m; ls.set('metiq_goal_' + OB.sid, OB.goal); document.querySelectorAll('.mq-choice').forEach((b) => b.classList.toggle('sel', b === el)); window.SFX.step(); return; }
@@ -5190,6 +5189,7 @@
     const el = e.target;
     if (el.dataset.fam) { if (el.checked) UNG_SEL.add(el.dataset.fam); else UNG_SEL.delete(el.dataset.fam); return; }
     if (el.dataset.act === 'ungsel') { ss.set(el.dataset.k, el.value); ss.set('ungp', 1); const ctx = teacherCtx(); if (ctx) renderUngList(ctx); return; }
+    if (el.dataset.act === 'ggrade') { sessionStorage.setItem('metiq_ggrade', el.value); return Promise.resolve(route()).then(() => { const x = document.querySelector('.mq-gtop select'); if (x) x.focus({ preventScroll: true }); }); }
     if (el.dataset.act === 'jband' || el.dataset.act === 'jfilter') {
       if (el.dataset.act === 'jband') ls.set('metiq_jband', el.value); else ls.set('metiq_jfilter', { ...ls.get('metiq_jfilter', {}), [el.dataset.k]: el.value });
       const back = `.jsels [data-k="${el.dataset.k}"]`; return Promise.resolve(route()).then(() => { const x = document.querySelector(back); if (x) x.focus({ preventScroll: true }); });
