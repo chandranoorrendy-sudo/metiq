@@ -985,12 +985,10 @@ body.ol-keypad-open .mq-say { margin: 2px 0 6px; }
 .mq-coret .qcopy { padding: 4px 12px; border-bottom: 2px dashed #f6e7ad; font-weight: 900; font-size: 1.05rem; color: #04382e; white-space: nowrap; overflow-x: auto; }
 
 /* ---------- Sehari Bekerja (misi profesi): memakai gaya Permainan ---------- */
-.jbands { display: flex; gap: 6px; margin: 10px 14px 8px; overflow-x: auto; }
-.jbands button, .jfilters button { flex: none; padding: 7px 13px; border: 2px solid #d9efe9; border-bottom-width: 4px; border-radius: 999px; background: #fff; font: inherit; font-weight: 900; font-size: .9rem; color: #04382e; cursor: pointer; }
-.jbands button.on, .jfilters button.on { background: #35e0bd; border-color: #1db796; }
-.jfilters { display: grid; gap: 6px; margin: 0 14px 14px; }
-.jfilters > div { display: flex; gap: 6px; overflow-x: auto; padding-bottom: 2px; }
-.jfilters button { padding: 4px 11px; font-size: .8rem; border-bottom-width: 2px; }
+.jsels { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr) minmax(0, 1fr); gap: 8px; margin: 10px 0 16px; }
+.jsel { display: grid; gap: 3px; min-width: 0; } .jsel small { padding-left: 4px; color: #5c7570; font-size: .76rem; font-weight: 800; }
+.jsel select { box-sizing: border-box; width: 100%; min-height: 46px; padding: 8px 26px 8px 11px; border: 2px solid #d9efe9; border-radius: 14px; background: #fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 8' fill='none' stroke='%23287b72' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m1.5 1.5 4.5 4.5 4.5-4.5'/%3E%3C/svg%3E") no-repeat right 10px center / 11px; appearance: none; -webkit-appearance: none; font: inherit; font-size: .88rem; font-weight: 900; color: #04382e; text-overflow: ellipsis; cursor: pointer; }
+.jsel.on select { border-color: #8fe6d2; background-color: #e9f9f4; }
 .jtile small { color: #5c7570; font-weight: 700; font-size: .78rem; text-align: center; line-height: 1.25; }
 .jpeople { font-size: 2.4rem; letter-spacing: -.1em; line-height: 1; } .jpeople.big { font-size: 3.4rem; }
 .jtile .jdone { background: #1db796; }
@@ -1443,7 +1441,6 @@ body.coret-open #pq { -webkit-user-select: none; user-select: none; }
 }
 
 /* ---------- Sehari Bekerja: saringan dan kartu profesi ---------- */
-.jfilters > div { flex-wrap: wrap; overflow-x: visible; row-gap: 6px; }
 .jtile { transition: transform .16s ease, box-shadow .16s ease; }
 .jtile .art { position: relative; overflow: hidden; }
 .jtile .art::before { content: ''; position: absolute; inset: 6% 8%; border-radius: 50%; background: radial-gradient(closest-side, color-mix(in srgb, var(--c) 24%, #fff), transparent 70%); }
@@ -2245,10 +2242,6 @@ input:focus, select:focus { border-color: #278e83; box-shadow: 0 0 0 3px rgba(39
 .ol-sim b { display: flex; align-items: center; gap: 9px; }
 .ol-sim-icon { display: grid; place-items: center; width: 34px; height: 34px; flex: none; border-radius: 11px; background: rgba(255,255,255,.13); }
 .ol-sim-icon svg { width: 22px; height: 22px; }
-.jfilters button { display: inline-flex; align-items: center; gap: 6px; }
-.jfilter-ic { display: grid; place-items: center; width: 18px; height: 18px; flex: none; color: #287b72; }
-.jfilter-ic svg { width: 17px; height: 17px; }
-.jfilters button.on .jfilter-ic { color: #075d55; }
 .isles { background-image: linear-gradient(180deg,rgba(239,249,255,.38),rgba(246,250,255,.48)),url("../assets/generated/map-sky-archipelago.png"); background-size: 100% 100%, 100% 100%; background-position: center; background-repeat: no-repeat; }
 .isles::before, .isles::after { opacity: .16; }
 .isle-row::before { opacity: .28; }
@@ -2811,3 +2804,8 @@ input:focus, select:focus { border-color: #278e83; box-shadow: 0 0 0 3px rgba(39
 .ct-f { display: grid; justify-items: center; gap: 3px; font-size: 1.5rem; line-height: 1; } .ct-f i { width: 26px; height: 3px; border-radius: 2px; background: currentColor; } .ct-fl { display: grid; gap: 12px; }
 @media (max-width: 359px) { .ct-card { padding: 12px 10px; } .ct-tp { gap: 3px; } .ct-tp small { font-size: .66rem; letter-spacing: -.02em; } .ct-tp > span { padding: 8px 1px; } .ct-dot { font-size: 1.5rem; } }
 @media (prefers-reduced-motion: reduce) { .ct-steps .new { animation: none; } }
+
+/* Sampul profesi baru (SVG berbayang), seukuran dengan gambar sprite */
+.jtile .art .jart, .mq-ggrid .jtile .art .jart { width: auto; max-width: none; height: 78%; margin-top: 16px; }
+.jhero-art .jart { width: 84%; max-width: 172px; height: auto; }
+.jtopicart .jart { width: 92%; height: 92%; }

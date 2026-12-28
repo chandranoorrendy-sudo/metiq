@@ -18,6 +18,7 @@ module.exports = {
     ['curriculum.js', 'tags[`pukul ${nx}.30`]', 'tags[`${nx}:30`]'],
     ['jobs-real.js', "['SDM', 1]", "['HR', 1]"],
     ['lessons-b.js', "['FPB', [", "['GCF', ["], ['lessons-b.js', "['KPK', [", "['LCM', ["],
+    ['jobs.js', "name: 'TK'", "name: 'Pre-K'"], ['jobs.js', "name: 'SMP'", "name: 'Middle school'"], ['jobs.js', "name: 'SMA'", "name: 'High school'"],
     ['jobs.js', "style: 'Bantu pekerja dengan gambar dan suara'", "style: 'Help workers with pictures and sound'"],
     ['jobs.js', "style: 'Satu tugas singkat'", "style: 'One short task'"],
     ['jobs.js', "style: 'Tugas dua atau tiga langkah'", "style: 'Tasks with two or three steps'"],

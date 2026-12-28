@@ -1,13 +1,13 @@
 // node tools/i18n/check.js : bandingkan bundel ID dan EN. Angka harus sama, teks EN tidak boleh menyisakan bahasa Indonesia.
 const fs = require('fs'), path = require('path'), vm = require('vm');
 process.chdir(path.join(__dirname, '..', '..'));
-const LOAD = ['curriculum', 'kolom', 'pola', 'grade2', 'kit-upper', 'grade3', 'grade4', 'grade5', 'grade6', 'kit-hs', 'grade0', 'stories-tk', 'grade7', 'grade8', 'algebra1', 'geometry', 'algebra2', 'precalculus', 'calculus', 'pola-hs', 'olimpiade', 'iman-units', 'lessons-a', 'lessons-b', 'lessons-iman', 'jobs-vis', 'jobs', 'jobs-real'];
+const LOAD = ['curriculum', 'kolom', 'pola', 'grade2', 'kit-upper', 'grade3', 'grade4', 'grade5', 'grade6', 'kit-hs', 'grade0', 'stories-tk', 'grade7', 'grade8', 'algebra1', 'geometry', 'algebra2', 'precalculus', 'calculus', 'pola-hs', 'olimpiade', 'iman-units', 'lessons-a', 'lessons-b', 'lessons-iman', 'jobs-vis', 'jobs', 'jobs-real', 'jobs-new'];
 function bundle(dir) {
   let seed = 1; const rnd = () => { seed = (seed * 16807) % 2147483647; return (seed - 1) / 2147483646; };
   const M = Object.create(Math); M.random = rnd;
   const ctx = { console, Math: M, setTimeout() {}, Intl };
-  ctx.window = ctx; ctx.document = { createElement: () => ({}), addEventListener() {}, documentElement: {} }; vm.createContext(ctx);
-  for (const f of LOAD) { const p = (dir === 'en' && f !== 'jobs-vis' ? 'js/en/' : 'js/') + f + '.js'; try { vm.runInContext(fs.readFileSync(p, 'utf8'), ctx, { filename: p }); } catch (e) { console.log('LOAD', p, e.message); } }
+  ctx.window = ctx; ctx.METIQ_LANG = dir; ctx.document = { createElement: () => ({}), addEventListener() {}, documentElement: {} }; vm.createContext(ctx);
+  for (const f of LOAD) { const p = (dir === 'en' && !/^jobs-(vis|new)$/.test(f) ? 'js/en/' : 'js/') + f + '.js'; try { vm.runInContext(fs.readFileSync(p, 'utf8'), ctx, { filename: p }); } catch (e) { console.log('LOAD', p, e.message); } }
   if (dir === 'en') vm.runInContext(fs.readFileSync('js/en/en-fix.js', 'utf8'), ctx);
   return { ctx, reseed: (s) => { seed = s; } };
 }

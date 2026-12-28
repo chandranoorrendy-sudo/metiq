@@ -4214,7 +4214,8 @@ Ketik nama untuk konfirmasi: ${x.name}`);
   const missionDone = (kid, m) => !!kid && (S.progress(kid.id, 'm:' + m.key).att || 0) > 0;
   const missionStars = (kid, m) => (kid ? S.progress(kid.id, 'm:' + m.key).ok || 0 : 0);
   const unitLink = (uid) => { const u = UNITS.find((x) => x.id === uid); return u ? `<a class="jtopic" href="${LESSONS[uid] ? '#/pelajaran/' + uid : '#/kurikulum'}">${u.icon} ${esc(u.name)}</a>` : ''; };
-  const bandPills = (band) => `<div class="jbands" role="tablist" aria-label="Jenjang">${J.BANDS.map((b) => `<button class="${b.id === band ? 'on' : ''}" data-act="jband" data-b="${b.id}" role="tab" aria-selected="${b.id === band}">${b.name}</button>`).join('')}</div>`;
+  // Jenjang, minat, dan topik sebagai tiga menu pilihan supaya kartu profesi langsung terlihat
+  const jSelect = (label, act, k, cur, opts) => `<label class="jsel ${cur && act === 'jfilter' ? 'on' : ''}"><small>${label}</small><select data-act="${act}" data-k="${k}">${opts.map(([v, l]) => `<option value="${v}" ${v === cur ? 'selected' : ''}>${l}</option>`).join('')}</select></label>`;
 
   function viewJobs() {
     const kid = gameKid(), band = jobBand();
@@ -4224,19 +4225,17 @@ Ketik nama untuk konfirmasi: ${x.name}`);
       return;
     }
     const f = ls.get('metiq_jfilter', {}), inBand = J.MISSIONS.filter((m) => m.level === band);
-    const profs = J.PROFESSIONS.filter((p) => (!f.i || p.interest === f.i) && inBand.some((m) => m.profession === p.id && (!f.t || m.topics.includes(f.t))));
-    const interestIcons = { bangun: IC.geometry, makanan: IC.food, alam: IC.leaf, teknologi: IC.tech, data: IC.chart, usaha: IC.job, orang: IC.people, olahraga: IC.sport, keluarga: IC.home };
-    const chip = (k, v, label, icon = '') => `<button class="${(f[k] || '') === v ? 'on' : ''}" data-act="jfilter" data-k="${k}" data-v="${v}">${icon ? `<span class="jfilter-ic">${icon}</span>` : ''}${label}</button>`;
+    const profs = J.PROFESSIONS.filter((p) => (!f.i || (f.i === 'baru' ? p.isNew : p.interest === f.i)) && inBand.some((m) => m.profession === p.id && (!f.t || m.topics.includes(f.t)))).sort((a, b) => !!b.isNew - !!a.isNew); // profesi baru di depan
     const tile = (p) => {
       const m = inBand.find((x) => x.profession === p.id), done = m && missionDone(kid, m), st = m ? missionStars(kid, m) : 0;
-      return `<a class="mq-gt jtile" href="#/profesi/${p.id}" style="--c:${p.color};--bg:${JV.light(p.color, 0.88)}" aria-label="${esc(p.name)}${done ? ', selesai' : ''}">${done ? '<span class="new jdone">✓</span>' : ''}${m ? `<span class="jlvl">${(J.BANDS.find((b) => b.id === m.level) || {}).name}</span>` : ''}<span class="art">${JV.icon(p.id, p.color) || `<span class="jpeople">${p.people}</span>`}</span><b>${esc(p.name)}</b><small>${m ? esc(m.title) : ''}</small>${done ? `<span class="st">${[0, 1, 2].map((i) => gStar(i < st)).join('')}</span>` : ''}</a>`;
+      return `<a class="mq-gt jtile" href="#/profesi/${p.id}" style="--c:${p.color};--bg:${JV.light(p.color, 0.88)}" aria-label="${esc(p.name)}${done ? ', selesai' : ''}">${done ? '<span class="new jdone">✓</span>' : p.isNew ? '<span class="new">Baru</span>' : ''}${m ? `<span class="jlvl">${(J.BANDS.find((b) => b.id === m.level) || {}).name}</span>` : ''}<span class="art">${JV.icon(p.id, p.color) || `<span class="jpeople">${p.people}</span>`}</span><b>${esc(p.name)}</b><small>${m ? esc(m.title) : ''}</small>${done ? `<span class="st">${[0, 1, 2].map((i) => gStar(i < st)).join('')}</span>` : ''}</a>`;
     };
     app.innerHTML = mqPage(`
       <div class="mq-ghead">${kid ? '' : `<a class="mq-ico" href="#/" aria-label="Kembali">${IC.back}</a>`}
         <div class="mq-gsay">${MQ.svg('happy', { size: 74 })}<div class="mq-bubble"><p>Sehari jadi apa hari ini?</p></div></div></div>
-      ${bandPills(band)}
-      <div class="jfilters"><div>${chip('i', '', 'Semua minat')}${Object.entries(J.INTERESTS).map(([k, v]) => chip('i', k, v.replace(/^[^\p{L}\p{N}]+/u, ''), interestIcons[k])).join('')}</div>
-        <div>${chip('t', '', 'Semua topik')}${Object.entries(J.TOPICS).map(([k, v]) => chip('t', k, v)).join('')}</div></div>
+      <div class="jsels">${jSelect('Jenjang', 'jband', 'b', band, J.BANDS.map((b) => [b.id, b.name]))}
+        ${jSelect('Minat', 'jfilter', 'i', f.i || '', [['', 'Semua'], ['baru', 'Profesi baru'], ...Object.entries(J.INTERESTS).map(([k, v]) => [k, v.replace(/^[^\p{L}\p{N}]+/u, '')])])}
+        ${jSelect('Topik', 'jfilter', 't', f.t || '', [['', 'Semua'], ...Object.entries(J.TOPICS)])}</div>
       ${profs.length ? `<div class="mq-ggrid">${profs.map(tile).join('')}</div>` : `<p class="mq-note">Belum ada misi untuk pilihan ini. Coba minat atau topik lain.</p>`}
       <p class="mq-note">${kid ? `Misi selesai: <b>${J.MISSIONS.filter((m) => missionDone(kid, m)).length}</b> dari ${J.MISSIONS.length}` : 'Masuk sebagai siswa agar misimu tersimpan.'}</p>`, 'profesi');
   }
@@ -4877,7 +4876,7 @@ Ketik nama untuk konfirmasi: ${x.name}`);
       return go(to);
     }
     if (act === 'lang') { location.href = location.pathname + '?lang=' + (window.METIQ_LANG === 'en' ? 'id' : 'en') + location.hash; return; }  // ?lang berbeda selalu memuat ulang halaman; index.html menyimpan pilihannya
-    if (act === 'jband') { ls.set('metiq_jband', el.dataset.b); return route(); }
+    if (act === 'jband' && el.dataset.b) { ls.set('metiq_jband', el.dataset.b); return route(); }
     if (act === 'todocx') return exportTaskDocx(el);
     if (act === 'asgdocx') {
       const ctx = teacherCtx(); if (!ctx) return;
@@ -4885,7 +4884,6 @@ Ketik nama untuk konfirmasi: ${x.name}`);
       if (a) taskDocx(el, a.skills, a.note || '', a.due ? fdue(a.due) : '');
       return;
     }
-    if (act === 'jfilter') { const f = ls.get('metiq_jfilter', {}); f[el.dataset.k] = el.dataset.v; ls.set('metiq_jfilter', f); return route(); }
     if (act === 'apstu') return;
     if (act === 'ungp') { ss.set('ungp', +el.dataset.p); const ctx = teacherCtx(); if (ctx) renderUngrouped(ctx); const t = document.querySelector('.ungtbl'); if (t) t.closest('.card').scrollIntoView({ block: 'start', behavior: 'smooth' }); return; }
     if (act === 'ungreset') { ['ungq', 'ungg'].forEach((k) => ss.set(k, '')); ss.set('ungf', 'semua'); ss.set('ungp', 1); const ctx = teacherCtx(); if (ctx) renderUngrouped(ctx); return; }
@@ -5141,6 +5139,10 @@ Ketik nama untuk konfirmasi: ${x.name}`);
     const el = e.target;
     if (el.dataset.fam) { if (el.checked) UNG_SEL.add(el.dataset.fam); else UNG_SEL.delete(el.dataset.fam); return; }
     if (el.dataset.act === 'ungsel') { ss.set(el.dataset.k, el.value); ss.set('ungp', 1); const ctx = teacherCtx(); if (ctx) renderUngList(ctx); return; }
+    if (el.dataset.act === 'jband' || el.dataset.act === 'jfilter') {
+      if (el.dataset.act === 'jband') ls.set('metiq_jband', el.value); else ls.set('metiq_jfilter', { ...ls.get('metiq_jfilter', {}), [el.dataset.k]: el.value });
+      const back = `.jsels [data-k="${el.dataset.k}"]`; return Promise.resolve(route()).then(() => { const x = document.querySelector(back); if (x) x.focus({ preventScroll: true }); });
+    }
     if (el.dataset.act === 'teacherset') return superTeacherSet(el);
     if (el.dataset.act === 'classteacher') return superClassTeacher(el);
     if (el.dataset.act === 'apstu') { ss.set('apStu', el.value); return route(); }

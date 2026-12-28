@@ -9,11 +9,11 @@
  */
 (function () {
   const BANDS = [
-    { id: 'TK', name: 'TK', grades: [-2, -1], style: 'Help workers with pictures and sound' },
+    { id: 'TK', name: 'Pre-K', grades: [-2, -1], style: 'Help workers with pictures and sound' },
     { id: 'SD 1-3', name: 'Grades 1–3', grades: [1, 2, 3], style: 'One short task' },
     { id: 'SD 4-6', name: 'Grades 4–6', grades: [4, 5, 6], style: 'Tasks with two or three steps' },
-    { id: 'SMP', name: 'SMP', grades: [7, 8], style: 'Real decisions at work' },
-    { id: 'SMA', name: 'SMA', grades: [9, 10, 11, 12, 13], style: 'Small real problems, several steps' },
+    { id: 'SMP', name: 'Middle school', grades: [7, 8], style: 'Real decisions at work' },
+    { id: 'SMA', name: 'High school', grades: [9, 10, 11, 12, 13], style: 'Small real problems, several steps' },
   ];
   const INTERESTS = { bangun: '🏗️ Building', makanan: '🍳 Food', alam: '🌾 Nature', teknologi: '💻 Technology', data: '📊 Science and data' };
   const TOPICS = { bilangan: 'Numbers and counting', ukur: 'Measurement', geometri: 'Geometry', aljabar: 'Algebra and functions', data: 'Data and probability' };
