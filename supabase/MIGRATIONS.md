@@ -51,6 +51,8 @@ select version, name, applied_at from public.schema_migrations order by version;
 | 035 | `035_ulasan_orang_tua.sql` | Ulasan orang tua dengan sesi/kode orang tua |
 | 036 | `036_satu_student_sync.sql` | Hapus `student_sync` 4 argumen (hindari PGRST203) |
 | 044 | `044_petualangan_atau_belajar.sql` | Riset: Petualangan atau Belajar (super admin) |
+| 045a | `045a_main_berdua_ruang.sql` | Main berdua: tabel, ruang, dan kode |
+| 045b | `045b_main_berdua_misi.sql` | Main berdua: kemajuan bersama, sakelar guru/orang tua |
 
 ## Catatan 014a–014c, 034, dan 035
 
