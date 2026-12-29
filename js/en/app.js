@@ -3585,7 +3585,9 @@
     const kid = gameKid(), g = advGrade(), rid = 'a' + Date.now().toString(36) + Math.random().toString(36).slice(2, 6), t0 = Date.now(), recent = [], seen = new Set(), taught = new Set(), who = (w) => (w === 'meti' ? undefined : w);
     const mini = G.GAMES.find((x) => x.grade === g && x.type === 'pasangan');
     stopAdv = window.METIQ_PETUALANGAN.mount(app, {
-      en: EN_UI, grade: gname(g), kid: kid ? { id: kid.id, name: kid.name.split(' ')[0] } : null, flat: /[?&]datar\b/.test(location.search), low: /[?&]ringan\b/.test(location.search), debug: /[?&]uji\b/.test(location.search) && location.hostname === 'localhost', level: { 0: 0, 1: 1, 2: 2, 3: 3 }[(/[?&]mutu=([0-3])/.exec(location.search) || [])[1]],
+      en: EN_UI, grade: gname(g), kid: kid ? { id: kid.id, name: kid.name.split(' ')[0] } : null, flat: /[?&]datar\b/.test(location.search), low: /[?&]ringan\b/.test(location.search), debug: /[?&]uji\b/.test(location.search) && /^(localhost|127\.0\.0\.1)$/.test(location.hostname), level: { 0: 0, 1: 1, 2: 2, 3: 3 }[(/[?&]mutu=([0-3])/.exec(location.search) || [])[1]],
+      // main berdua (SQL 045a dan 045b): hanya siswa yang masuk, dan hanya bila guru atau orang tua menyalakannya
+      duo: kid && cloudOn() && session.get().code && !session.get().demo ? (() => { const c = window.METIQ_CONFIG, call = (fn, x) => Cloud.rpc(fn, { p_code: session.get().code, p_student_id: kid.id, ...x }); return { live: `${c.supabaseUrl.replace(/\/$/, '').replace(/^http/, 'ws')}/realtime/v1/websocket?apikey=${encodeURIComponent(c.supabaseKey)}&vsn=1.0.0`, state: () => call('duo_state'), open: (quest) => call('duo_open', { p_quest: quest }), join: (code) => call('duo_join', { p_room_code: code }), sync: (room, hero, add) => call('duo_sync', { p_room: room, p_hero: hero, p_add: add }), leave: (room) => call('duo_leave', { p_room: room }) }; })() : null,
       asset: (f) => `assets/generated/${f}`, svg: (w, pose, size) => MQ.svg(pose, { size, who: who(w) }), name: (w) => buddyName(who(w)), say: (w, line) => { if (!EN_UI && window.SFX.enabled()) MQ.sayText(w, line); }, speak: (q) => speak(q.speak || q.text), sfx: window.SFX, soundOn: () => window.SFX.enabled(), toast,
       toggleSound: () => { const on = window.SFX.toggle(); if (!on && 'speechSynthesis' in window) speechSynthesis.cancel(); return on; }, quiet: (on) => window.MUSIC.setQuestionMode(on), exit: () => go('#/permainan'),
       chapter: (world) => advPool(kid, g, world).unit.name,
@@ -3856,6 +3858,15 @@
         <button class="btn ghost sm">Save settings</button></form>
       <p class="small muted">Applies to this class only. If both are off, Metiq looks as usual.</p></section>`;
   }
+  // Sakelar "main berdua" di Petualangan (SQL 045a dan 045b). Bawaannya mati; kartu disembunyikan bila server belum mengenalnya.
+  const DUO_FN = { class: (id, on) => Cloud.rpc('duo_class', { p_token: session.get().token, p_class_id: id, p_on: on }), parent: (id, on) => Cloud.rpc('duo_parent', { p_token: session.get().ptoken, p_on: on }) };
+  function duoCard(kind, id) {
+    setTimeout(() => { const el = document.querySelector('[data-duocard] input'); if (el) DUO_FN[kind](id, null).then((on) => { el.checked = !!on; el.disabled = false; el.closest('[data-duocard]').hidden = false; }).catch(() => {}); });
+    return `<section class="card" data-duocard hidden><h2>👥 Playing together</h2>
+      <label class="cb"><input type="checkbox" data-act="duoswitch" data-kind="${kind}" data-id="${esc(id || '')}" disabled> <span>${kind === 'class' ? 'Students in this class may play together in Adventure' : 'My children may play together in Adventure'}</span></label>
+      <p class="small muted">${kind === 'class' ? 'Two classmates finish one quest from two devices. They join with a 4-digit code.' : 'Brothers and sisters in this account finish one quest from two devices. They join with a 4-digit code.'}</p>
+      <p class="small muted">There is no chat: children can only send 8 pictures, such as hello and help. The other player sees a first name. Other children cannot join.</p></section>`;
+  }
   function manageHTML(ctx) {
     return `<p class="small muted kelnote">Adding students and parent codes are in the <a href="#/guru/siswa">🧒 Students</a> tab. How topics were chosen is in the <a href="#/guru/referensi">📚 Curriculum reference</a>.</p>
     <div class="grid2">
@@ -3863,6 +3874,7 @@
         <form data-form="newclass" class="form inline"><input name="name" placeholder="New class name" required><button class="btn ghost">Add class</button></form>
         <p class="small"><button class="link danger" data-act="delclass" data-id="${ctx.c.id}">🗑️ Delete "${esc(ctx.c.name)}"</button></p></section>
       ${settingsCard(ctx)}
+      ${cloudOn() && session.get().token && !session.get().demo ? duoCard('class', ctx.c.id) : ''}
       ${cloudOn() ? `<section class="card"><h2>Data</h2><p class="muted small">Class data is stored on the server and syncs automatically to student, parent, and teacher phones.</p><div class="row-btn"><button class="btn ghost sm" data-act="export">Download backup</button></div></section>`
       : `<section class="card"><h2>Data backup</h2><p class="muted small">Data is stored on this device. Download a backup regularly, or merge data from another device.</p><div class="row-btn"><button class="btn ghost sm" data-act="export">Download backup</button><label class="btn ghost sm">Merge file<input type="file" accept=".json" data-act="import" hidden></label></div></section>`}
     </div>`;
@@ -4007,6 +4019,7 @@
       ${codeKids ? '' : demoKids ? `<section class="card"><h2>Add a child</h2><p class="muted small">In demo mode, add another child by trying as a student on this device (Log out → Try as a student → child's name), then log in again as a parent.</p></section>${realParentCard(kids[0] || {})}`
         : `<section class="card"><h2>Add a child</h2><p class="muted small">Enter the parent code from the teacher.</p>
         <form data-form="plink" class="form inline"><input name="code" class="codein sm" maxlength="6" autocomplete="off" autocapitalize="characters" placeholder="ABC123" required><button class="btn">Add</button></form></section>`}
+      ${ses.ptoken && !demoKids && !codeKids && kids.length > 1 ? duoCard('parent') : ''}
       <p class="small muted center" style="margin:14px 0 0"><a class="link" href="#/hapus-akun">Delete account</a></p>
     `, { right: topRight() });
   }
@@ -5287,6 +5300,10 @@
     if (el.dataset.act === 'jband' || el.dataset.act === 'jfilter') {
       if (el.dataset.act === 'jband') ls.set('metiq_jband', el.value); else ls.set('metiq_jfilter', { ...ls.get('metiq_jfilter', {}), [el.dataset.k]: el.value });
       const back = `.jsels [data-k="${el.dataset.k}"]`; return Promise.resolve(route()).then(() => { const x = document.querySelector(back); if (x) x.focus({ preventScroll: true }); });
+    }
+    if (el.dataset.act === 'duoswitch') {
+      const on = el.checked; el.disabled = true;
+      DUO_FN[el.dataset.kind](el.dataset.id, on).then((v) => { el.checked = !!v; toast(v ? 'Playing together is on' : 'Playing together is off'); }).catch((e) => { el.checked = !on; toast(esc(e.message)); }).finally(() => { el.disabled = false; }); return;
     }
     if (el.dataset.act === 'teacherset') return superTeacherSet(el);
     if (el.dataset.act === 'classteacher') return superClassTeacher(el);

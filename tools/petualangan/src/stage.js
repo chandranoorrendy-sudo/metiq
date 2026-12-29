@@ -41,7 +41,7 @@ export function createStage(host, { who, tone, low, force, onSlow, onLost }) {
 
   /* ---------- Keadaan ---------- */
   const me = { pos: new T.Vector3(), y: 0, dir: 0, speed: 0, phase: 0, target: null, path: [], idle: 0, cheer: 0, wave: 0, lift: 0, jump: 0, best: 1e9, stuck: 0, swim: 0, wet: 0 };
-  let t = 0, items = [], npcs = [], paused = true, close = false, onTouch = () => {}, onMove = () => {}, moved = 0, aim = null, dead = false, ready = false, focus = null, bub = 0, extra = [], woke = {};
+  let t = 0, items = [], npcs = [], paused = true, close = false, onTouch = () => {}, onMove = () => {}, moved = 0, aim = null, dead = false, ready = false, focus = null, bub = 0, extra = [], woke = {}, bud = null;
 
   /* ---------- Jalur: garis lurus bila bebas, jika tidak lewat kisi 0,5 satuan ---------- */
   const un = (i) => i * STEP - HALF, cell = (v) => min(N - 1, max(0, Math.round((v + HALF) / STEP)));
@@ -105,6 +105,22 @@ export function createStage(host, { who, tone, low, force, onSlow, onLost }) {
     if ((moved += dt) > 0.2) { moved = 0; onMove(p.x, p.z, regionAt(p.x, p.z)); }
   }
 
+  /* ---------- Teman bermain (HP lain): mengikuti jalur yang dikirim, sedikit lebih cepat bila tertinggal ---------- */
+  const plate = (text, big) => { const c = document.createElement('canvas'), x = c.getContext('2d'), f = big ? '84px system-ui, sans-serif' : '900 44px system-ui, sans-serif'; x.font = f; c.width = big ? 150 : Math.ceil(x.measureText(text).width) + 56; c.height = big ? 150 : 72; x.font = f; x.textAlign = 'center'; x.textBaseline = 'middle'; if (big) { x.fillStyle = '#ffffff'; x.beginPath(); x.arc(75, 66, 62, 0, 7); x.fill(); x.beginPath(); x.moveTo(56, 118); x.lineTo(75, 148); x.lineTo(94, 118); x.fill(); x.fillStyle = '#0b4a4d'; x.fillText(text, 75, 72); } else { x.fillStyle = '#0b4a4d'; x.beginPath(); x.roundRect(2, 2, c.width - 4, 68, 34); x.fill(); x.fillStyle = '#ffffff'; x.fillText(text, c.width / 2, 38); }
+    const t2 = new T.CanvasTexture(c); t2.colorSpace = T.SRGBColorSpace; const s = veil(new T.Sprite(new T.SpriteMaterial({ map: t2, depthWrite: false, fog: false, toneMapped: false }))); s.scale.set(c.width / c.height, 1, 1).multiplyScalar(big ? 1.7 : 0.62); s.renderOrder = 7; return s; };
+  const drop = (s) => { if (!s) return; s.removeFromParent(); s.material.map.dispose(); s.material.dispose(); };
+  const budPlace = (x, z) => { bud.pos.set(x, 0, z); bud.path = []; bud.wet = smooth(-0.9, -2.3, height(x, z)); bud.swim = SWIMS[bud.who] ? bud.wet : 0; bud.y = height(x, z) + bud.swim * 1.15; };
+  function buddy(id, name, x, z) { if (bud) { drop(bud.say); drop(bud.tag); dispose(bud.m.root); dispose(bud.spot); bud = null; } if (!id) return; bud = { who: id, m: makeMascot(id), pos: new T.Vector3(), path: [], y: 0, dir: 0, phase: 0, speed: 0, cheer: 0, lift: 0, jump: 0, sayT: 0, say: null, away: false, spot: mkSpot(), tag: plate(name) }; scene.add(bud.m.root, bud.tag); budPlace(x, z); }
+  function buddyTo(v) { if (!bud) return; const [x, z] = v, d = hypot(x - bud.pos.x, z - bud.pos.z); if (d > 16) budPlace(x, z); const p = []; if (d > 1.2 && d <= 16) p.push({ x, z }); for (let i = 2; i + 1 < v.length; i += 2) p.push({ x: v[i], z: v[i + 1] }); if (!p.length && d > 0.25) p.push({ x, z }); bud.path = p; }
+  function moveBud(dt) {
+    const b = bud, p = b.pos; let way = 0, q = p; for (const n of b.path) { way += hypot(n.x - q.x, n.z - q.z); q = n; } let want = 0;
+    if (b.path.length) { const to = b.path[0], dx = to.x - p.x, dz = to.z - p.z, d = hypot(dx, dz); want = SPEED * mix(1, 0.88, b.wet) * min(1, 0.35 + way / 1.2); b.speed += (want - b.speed) * min(1, dt * 9); if (d < 0.12) b.path.shift(); else { const st = min(b.speed * dt, d); p.x += dx / d * st; p.z += dz / d * st; b.dir += turnTo(b.dir, atan2(dx, dz)) * min(1, dt * 11); } }
+    else { b.speed += (0 - b.speed) * min(1, dt * 9); const f = atan2(me.pos.x - p.x, me.pos.z - p.z); if (hypot(me.pos.x - p.x, me.pos.z - p.z) < 8) b.dir += turnTo(b.dir, f) * min(1, dt * 3); }
+    const w = min(1, b.speed / SPEED), fl = height(p.x, p.z); b.phase += dt * 11.5 * w; b.wet = smooth(-0.9, -2.3, fl); b.swim += ((SWIMS[b.who] ? b.wet : 0) - b.swim) * min(1, dt * 5); b.y += (fl + b.swim * 1.15 - b.y) * min(1, dt * 12); b.cheer += ((t < b.jump ? 1 : 0) - b.cheer) * min(1, dt * 9); b.lift = t < b.jump ? abs(sin((b.jump - t) * 7)) * 0.55 * b.cheer : b.lift * 0.8;
+    const far = hypot(p.x - me.pos.x, p.z - me.pos.z), on = far < 60; b.m.root.visible = b.tag.visible = b.spot.visible = on; if (b.say) { b.say.visible = on; if (t > b.sayT) { drop(b.say); b.say = null; } } if (!on) return;
+    b.m.root.position.set(p.x, b.y, p.z); b.m.root.rotation.y = b.dir; b.m.update(t + 0.7, dt, { phase: b.phase, walk: w, cheer: b.cheer, wave: b.sayT > t ? 1 : 0, lift: b.lift, swim: b.swim }); b.spot.position.set(p.x, top(p.x, p.z) + 0.05, p.z); b.tag.position.set(p.x, b.y + b.lift + 2.95, p.z); b.tag.material.opacity = b.away ? 0.5 : 1; if (b.say) b.say.position.set(p.x, b.y + 4.1 + sin(t * 4) * 0.08, p.z);
+  }
+
   /* ---------- Benda misi ---------- */
   const lift = (m) => { m.scale.setScalar(1.15); return m; };
   const KINDS = {
@@ -114,11 +130,11 @@ export function createStage(host, { who, tone, low, force, onSlow, onLost }) {
   };
   function add(it) { const k = KINDS[it.kind](it), m = new T.Group(); m.add(k.spin || k.still); if (k.glow) { const g = glow(k.glow); k.g = g; m.add(g); } const [x, z] = it.at, s = { ...it, ...k, m, x, z, on: true, armed: true, fly: 0, y: top(x, z) }; m.position.set(x, s.y + (k.float || 0), z); scene.add(m); items.push(s); return s; }
   const get = (id) => items.find((s) => s.id === id);
-  function collect(id) { const s = get(id); if (!s) return; s.on = false; s.fly = 0.0001; me.jump = t + 0.45; burst(16, 1.6); dust.burst(26, [s.x, s.y + 0.6, s.z], { color: s.color || '#ffd873', up: 2.2, out: 1.6, size: 0.3, life: 1.1, kind: 1, grav: -1.5 }); }
+  function collect(id, mate) { const s = get(id); if (!s || s.fly) return; s.on = false; s.fly = 0.0001; s.mate = !!(mate && bud); if (s.mate) bud.jump = t + 0.45; else { me.jump = t + 0.45; burst(16, 1.6); } dust.burst(26, [s.x, s.y + 0.6, s.z], { color: s.color || '#ffd873', up: 2.2, out: 1.6, size: 0.3, life: 1.1, kind: 1, grav: -1.5 }); }
   function dress(dt) {
     const p = me.pos; items = items.filter((s) => !s.gone);
     for (let i = 0; i < items.length; i++) { const s = items[i];
-      if (s.fly) { s.fly += dt * 1.7; const k = min(1, s.fly); s.m.position.set(mix(s.x, p.x, k), s.y + 0.6 + sin(k * PI * 0.6) * 2.3, mix(s.z, p.z, k)); s.m.scale.setScalar(max(0.001, 1 - k ** 3)); if (s.spin) s.spin.rotation.y += dt * 14; if (k >= 1) { s.fly = 0; s.gone = true; dispose(s.m); } continue; }
+      if (s.fly) { s.fly += dt * 1.7; const k = min(1, s.fly), p = s.mate && bud ? bud.pos : me.pos; s.m.position.set(mix(s.x, p.x, k), s.y + 0.6 + sin(k * PI * 0.6) * 2.3, mix(s.z, p.z, k)); s.m.scale.setScalar(max(0.001, 1 - k ** 3)); if (s.spin) s.spin.rotation.y += dt * 14; if (k >= 1) { s.fly = 0; s.gone = true; dispose(s.m); } continue; }
       const d = hypot(p.x - s.x, p.z - s.z); s.m.visible = d < 70; if (d > 70) continue; if (s.spin) { s.m.position.y = s.y + s.float + sin(t * 2.2 + i) * 0.09; s.spin.rotation.y = sin(t * 1.1 + i) * 0.55; } if (s.g) s.g.scale.setScalar(s.glow * (1 + sin(t * 3 + i) * 0.1));
       if (!s.on || paused) continue; if (d < s.r) { if (s.armed) { s.armed = false; me.target = null; onTouch(s.id); } } else if (d > s.r + 0.35) s.armed = true;
     }
@@ -157,7 +173,7 @@ export function createStage(host, { who, tone, low, force, onSlow, onLost }) {
     bad = info.fps < 27 ? bad + 1 : 0; awful = level === 3 && info.fps < 14 ? awful + 1 : 0; if (awful >= 4) { awful = -1e9; onSlow(); return; }
     if (bad >= 2 && level < 3 && force === undefined) { level++; bad = 0; warm = 0; try { sessionStorage.setItem(LEVEL, level); } catch (e) { /* abaikan */ } relight(); }
   }
-  const step = (dt) => { t += dt; time.value = t; drag(); move(dt); dress(dt); follow(dt); land.update(t, dt, me.pos, cam.position, wide, dist); if (woke.meti === 2 && who === 'meti') land.gem(hit.set(me.pos.x + 1.15, me.y + me.lift + 2.35 + sin(t * 2) * 0.06, me.pos.z + 0.2)); dust.center.copy(me.pos).setY(me.y); dust.update(); };
+  const step = (dt) => { t += dt; time.value = t; drag(); move(dt); if (bud) moveBud(dt); dress(dt); follow(dt); land.update(t, dt, me.pos, cam.position, wide, dist); if (woke.meti === 2 && who === 'meti') land.gem(hit.set(me.pos.x + 1.15, me.y + me.lift + 2.35 + sin(t * 2) * 0.06, me.pos.z + 0.2)); dust.center.copy(me.pos).setY(me.y); dust.update(); };
   // Partikel khas setiap wilayah; posisinya relatif terhadap tokoh
   function ambience() {
     const R = (a, b) => a + Math.random() * (b - a), box = (lo, hi) => () => [R(-14, 14), R(lo, hi), R(-14, 14)], calm = (k) => () => [R(-k, k), R(-k, k) * 0.5, R(-k, k)], mote = (n, color, size = 0.07) => ({ n, at: box(0.4, 5), v: calm(0.18), color, life: 9, size, kind: 0 });
@@ -179,7 +195,8 @@ export function createStage(host, { who, tone, low, force, onSlow, onLost }) {
     },
     travel(x, z) { place(x, z); onMove(x, z, regionAt(x, z)); }, add, collect, aim(p) { aim = p; }, lit: (w, n) => land.lit(w, n), mark(id, sign, auto) { const n = npcs.find((x) => x.id === id); if (n) { n.sign.material = signM(sign); n.auto = auto; } },
     // tengara hidup kembali: kamera menoleh ke sana sebentar, lalu tokoh bersorak
-    wake(w, f) { const [x, z] = SPOT.mark[w]; woke[w] = 2; blocks(); land.wake(w); focus = [x, height(x, z) + { lumo: 6, tito: 2.4, nahla: 2.4, meti: 1.4 }[w], z]; const id = setTimeout(() => { if (dead) return; focus = null; close = true; me.jump = t + 3.4; me.idle = 1; burst(NB, 3.2); f(); }, 2600); off.signal.addEventListener('abort', () => clearTimeout(id)); },
+    wake(w, f) { const [x, z] = SPOT.mark[w]; woke[w] = 2; blocks(); land.wake(w); focus = [x, height(x, z) + { lumo: 6, tito: 2.4, nahla: 2.4, meti: 1.4 }[w], z]; const id = setTimeout(() => { if (dead) return; focus = null; close = true; me.jump = t + 3.4; if (bud) bud.jump = t + 3.4; me.idle = 1; burst(NB, 3.2); f(); }, 2600); off.signal.addEventListener('abort', () => clearTimeout(id)); },
+    buddy, buddyTo, get bud() { return bud; }, buddyAway(on) { if (bud) bud.away = on; }, say(k, mine) { if (mine || !bud) return; drop(bud.say); bud.say = plate(k, true); scene.add(bud.say); bud.sayT = t + 4; },
     off(id) { const s = get(id); if (s) s.on = false; }, cheer(big) { me.jump = t + (big ? 3.6 : 0.9); burst(big ? NB : 24, big ? 3.2 : 2); }, wide() { close = false; focus = null; }, pause(on) { paused = on; if (on) { me.target = null; holding = false; for (const k in keys) delete keys[k]; } },
     destroy() { dead = true; off.abort(); gl.setAnimationLoop(null); dispose(scene); if (post) post.dispose(); mirror.dispose(); glowTex.dispose(); Object.values(signs).forEach((m) => { m.map.dispose(); m.dispose(); }); gl.dispose(); gl.forceContextLoss(); canvas.remove(); },
   };
